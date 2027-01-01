@@ -28,7 +28,7 @@
   } catch (_) {}
 
   const isDemo = /googl-(us-ta|valuation)\.html$/i.test(window.location.pathname);
-  const backHref = isDemo ? '/zh/demos/' : '/zh/reports/';
+  const backHref = isDemo ? '/zh/demos/' : '/zh/articles/';
 
   // If the report already has a .topbar-left (like coss-ui reports), inject a crisp back button seamlessly
   const existingTopbarLeft = document.querySelector('.topbar-left');
