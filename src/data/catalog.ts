@@ -68,6 +68,21 @@ export const DEMOS: DemoItem[] = [
 
 export const REPORTS: ReportItem[] = [
   {
+    id: 'googl-spacex-anthropic-research',
+    href: '/reports/googl-spacex-anthropic-research.html',
+    date: 'Data as of 2026-12-24',
+    tags: ['GOOGL', 'SpaceX', 'Anthropic', 'SOTP', 'BLPAPI', 'ASKB'],
+    format: 'Interactive Research HTML',
+    zh: {
+      title: 'Alphabet (GOOGL) 投资 SpaceX 与 Anthropic 深度复盘：含与不含投资 EPS 拆解、SOTP 核心 P/E 与历史估值分位',
+      summary: '【SEC 13F/424B4 + Bloomberg BLPAPI & ASKB 闭环核验 · 数据截至 2026-12-24】实名核验 5.55 亿股 SpaceX ($86.12B) 与 17.75 亿股 Anthropic ($278.76B)，拆解 FY26/FY27 含与不含投资 EPS、内置交互式 SOTP 估值试算器、10 年历史 P/E 分位及 Mag 7 横评。'
+    },
+    en: {
+      title: 'Alphabet (GOOGL) SpaceX & Anthropic Deep Dive: Incl./Excl. EPS, SOTP Core P/E & 10Y Valuation Percentile',
+      summary: '[SEC 13F/424B4 + Bloomberg BLPAPI & ASKB · Data as of 2026-12-24] Verifies 555.0M SpaceX ($86.12B) & 1.775B Anthropic ($278.76B) stakes, decomposes FY26/FY27 EPS distortions, includes an interactive SOTP Core P/E calculator, 10Y P/E percentiles, and Mag 7 peer comps.'
+    }
+  },
+  {
     id: 'fed-rate-cycles-1990-2026',
     href: '/reports/fed-rate-cycles-1990-2026.html',
     date: '2026-12',

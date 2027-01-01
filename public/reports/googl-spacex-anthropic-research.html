@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alphabet (GOOGL) 投资 SpaceX 与 Anthropic 深度复盘：含与不含投资 EPS 拆解、SOTP 核心 P/E 与历史估值分位</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --bg-muted: #f4f4f5;
+      --bg-hover: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      --success-text: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+
+      --destructive-text: #b91c1c;
+      --destructive-bg: #fef2f2;
+      --destructive-border: #fecaca;
+
+      --warning-text: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+
+      --info-text: #3730a3;
+      --info-bg: #eef2ff;
+      --info-border: #c7d2fe;
+
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --sidebar-width: 260px;
+      --topbar-height: 56px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-subtle: #111113;
+      --bg-muted: #18181b;
+      --bg-hover: #27272a;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+
+      --success-text: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.28);
+
+      --destructive-text: #f87171;
+      --destructive-bg: rgba(239, 68, 68, 0.12);
+      --destructive-border: rgba(239, 68, 68, 0.28);
+
+      --warning-text: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(245, 158, 11, 0.28);
+
+      --info-text: #818cf8;
+      --info-bg: rgba(99, 102, 241, 0.12);
+      --info-border: rgba(99, 102, 241, 0.28);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-height) + 20px); }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .num, td, th, .kpi-value, .badge-mono { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-size: 0.9em; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50; height: var(--topbar-height);
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mobile-menu-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer;
+    }
+    .topbar-brand { font-weight: 600; font-size: 13.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 32px; padding: 0 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+      border-radius: 9999px; font-size: 11.5px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary); white-space: nowrap;
+    }
+    .badge-success { color: var(--success-text); background: var(--success-bg); border-color: var(--success-border); }
+    .badge-destructive { color: var(--destructive-text); background: var(--destructive-bg); border-color: var(--destructive-border); }
+    .badge-warning { color: var(--warning-text); background: var(--warning-bg); border-color: var(--warning-border); }
+    .badge-info { color: var(--info-text); background: var(--info-bg); border-color: var(--info-border); }
+
+    /* Layout */
+    .layout { display: flex; min-height: calc(100vh - var(--topbar-height)); }
+    .sidebar {
+      width: var(--sidebar-width); flex-shrink: 0; position: sticky; top: var(--topbar-height);
+      height: calc(100vh - var(--topbar-height)); overflow-y: auto;
+      background: var(--bg-subtle); border-right: 1px solid var(--border); padding: 20px 14px;
+    }
+    .sidebar-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0 10px 8px; }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .toc-link { display: block; padding: 6px 10px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-size: 13px; line-height: 1.4; }
+    .toc-link:hover { background: var(--bg-hover); color: var(--text); }
+    .toc-link.active { background: var(--bg-muted); color: var(--text); font-weight: 600; box-shadow: inset 2px 0 0 var(--text); }
+    .toc-sub { padding-left: 22px; font-size: 12.2px; color: var(--text-muted); }
+
+    .main { flex: 1; min-width: 0; padding: 32px 36px 80px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 1040px; }
+
+    /* Header & Sections */
+    .report-header { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .report-title { margin: 0 0 10px; font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+    .report-subtitle { margin: 0 0 16px; font-size: 15px; color: var(--text-secondary); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    section.module { margin-bottom: 48px; }
+    .section-kicker { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    h2.section-title { margin: 0 0 18px; font-size: 21px; font-weight: 700; letter-spacing: -0.015em; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    h3.subsection-title { margin: 26px 0 12px; font-size: 16px; font-weight: 600; color: var(--text); }
+    p { margin: 0 0 12px; color: var(--text-secondary); }
+    strong { color: var(--text); font-weight: 600; }
+
+    /* KPIs & Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 20px 0 24px; }
+    .kpi-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi-value { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 4px; }
+    .kpi-note { font-size: 11.5px; color: var(--text-secondary); line-height: 1.4; }
+
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+    .card-subtle { background: var(--bg-subtle); }
+    .lead-box { background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--text); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 20px; font-size: 14.5px; color: var(--text); }
+    .alert-box { background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: var(--radius-md); padding: 18px 20px; margin: 20px 0; }
+    .alert-title { font-size: 14px; font-weight: 700; color: var(--warning-text); margin: 0 0 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .clean-list { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+    .clean-list li { margin-bottom: 8px; }
+    .clean-list li:last-child { margin-bottom: 0; }
+
+    /* Controls & Tabs */
+    .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 14px 0 12px; }
+    .segmented { display: inline-flex; flex-wrap: wrap; background: var(--bg-muted); padding: 3px; border-radius: var(--radius-md); border: 1px solid var(--border); gap: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 6px; cursor: pointer; }
+    .seg-btn.active { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+    .tabs-nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: 16px 0; }
+    .tab-btn { border: none; background: transparent; color: var(--text-muted); font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab-btn.active { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); margin: 12px 0 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; text-align: left; }
+    thead th { background: var(--bg-subtle); color: var(--text); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; line-height: 1.5; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-subtle); }
+    tr.hidden-row { display: none; }
+    tr.hl-row { background: var(--info-bg); }
+    .val-pos { color: var(--success-text); font-weight: 600; }
+    .val-neg { color: var(--destructive-text); font-weight: 600; }
+    .val-warn { color: var(--warning-text); font-weight: 600; }
+    .table-note { font-size: 12px; color: var(--text-muted); margin: -8px 0 18px; line-height: 1.55; }
+
+    /* Interactive SOTP Calculator */
+    .sim-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; margin: 16px 0 20px; }
+    .sim-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 16px; }
+    .sim-slider label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--text-secondary); }
+    .sim-slider input[type="range"] { width: 100%; accent-color: var(--text); }
+    .sim-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .sim-cell { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .sim-cell .k { font-size: 11.5px; color: var(--text-muted); }
+    .sim-cell .v { font-family: var(--font-mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+
+    details.ref-details { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-subtle); padding: 12px 16px; }
+    details.ref-details summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--text); }
+    .ref-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; font-size: 12.5px; color: var(--text-secondary); }
+
+    .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sim-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 860px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar-badges { display: none; }
+      .sidebar { position: fixed; left: 0; top: var(--topbar-height); bottom: 0; z-index: 60; transform: translateX(-100%); transition: transform 0.22s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 20px 16px 60px; }
+      .kpi-grid, .grid-2, .grid-3, .sim-controls, .ref-grid { grid-template-columns: 1fr; }
+      .report-title { font-size: 22px; }
+    }
+    @media print {
+      .topbar, .sidebar, .toolbar-row, .tabs-nav, .mobile-menu-btn { display: none !important; }
+      .main { padding: 0; }
+      .tab-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开目录">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <span class="topbar-brand">Alphabet 投资 SpaceX 与 Anthropic 深度估值复盘</span>
+      <div class="topbar-badges">
+        <span class="badge badge-mono">数据截点：2026-12-24</span>
+        <span class="badge badge-info">SEC 13F / 424B4 · Bloomberg BLPAPI · ASKB</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggleBtn" type="button"><span id="themeLabel">深色模式</span></button>
+      <button class="btn" id="printBtn" type="button">打印 / 导出 PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">报告目录</div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#sec-exec">0. 核心结论 (Executive Summary)</a></li>
+        <li><a class="toc-link" href="#sec-m1">1. 持股核验、股权性质与投资路径</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m1-1">1.1 SpaceX vs. Anthropic 权益对比</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m1-2">1.2 投资时间轴与商业/会计绑定</a></li>
+        <li><a class="toc-link" href="#sec-m2">2. OI&amp;E 季度浮盈与卖方预期拆解</a></li>
+        <li><a class="toc-link" href="#sec-m3">3. FY1/FY2 含与不含投资 EPS 与 P/E</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m3-1">3.1 完整多口径核心 P/E 对照表</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m3-2">3.2 交互式 SOTP 估值敏感性试算</a></li>
+        <li><a class="toc-link" href="#sec-m4">4. 历史 P/E 分位与 Mag 7 横向对比</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m4-1">4.1 GOOGL 1Y–10Y 历史 P/E 分布</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m4-2">4.2 Mag 7 与 SPX/NDX 同业估值表</a></li>
+        <li><a class="toc-link" href="#sec-m5">5. 2027 胜负手、口径排雷与审计备注</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="container">
+        <div class="report-header">
+          <h1 class="report-title">Alphabet (GOOGL) 投资 SpaceX 与 Anthropic 深度复盘：含与不含投资 EPS 拆解、SOTP 核心 P/E 与历史估值分位</h1>
+          <p class="report-subtitle">基于 SEC Form 13F-HR / 424B4 官方原文核验、Bloomberg Desktop API (`blpapi`) 10 年历史估值底座与 `ASKB` 交叉审计</p>
+          <div class="meta-row">
+            <span class="badge badge-info badge-mono">数据截点：2026-12-24 收盘</span>
+            <span class="badge badge-mono">GOOGL: $292.91 · 市值 $3.579T</span>
+            <span class="badge badge-success">13F-HR &amp; 424B4 官方股数闭环核验</span>
+            <span class="badge">研究底稿 / 非投资建议</span>
+          </div>
+        </div>
+
+        <!-- Module 0 -->
+        <section class="module" id="sec-exec">
+          <div class="section-kicker">Module 00 · Executive Summary</div>
+          <h2 class="section-title">核心结论（Executive Summary）</h2>
+
+          <div class="lead-box">
+            <strong>一句话总论：</strong>截至 2026 年 12 月 24 日收盘（GOOGL = <strong>$292.91</strong>，总市值 <strong>$3,578.80B</strong>），Alphabet 实名持有 <strong>5.55 亿股 SpaceX Class A</strong>（$86.12B）与 <strong>17.75 亿股 Anthropic Class N</strong>（$278.76B），两项战略股权税前总市值高达 <strong>$364.87B</strong>（占 GOOGL 市值 <strong>10.20%</strong>），扣除 22.1% 递延所得税负债后税后净值 <strong>$291.73B（$23.59/股）</strong>。剥离这两项投资的损益扭曲与股权资产后，Google 核心业务 <strong>FY2027E / 1BF 前瞻 P/E 仅 17.01x</strong>（GAAP 扣优先股息 + 股权打 75 折保守口径 <strong>18.33x</strong>），不仅处于自身过去 10 年 <strong>22% 偏低分位</strong>，甚至低于标普 500 指数（17.56x）。
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">GOOGL 最新收盘价</div>
+              <div class="kpi-value">$292.91</div>
+              <div class="kpi-note">总市值 $3.579T · 净现金 $118.4B</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">SPCX + ANT 税前市值</div>
+              <div class="kpi-value val-pos">$364.87B</div>
+              <div class="kpi-note">SPCX $86.12B + ANT $278.76B</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">税后净值 (22.1% DTL)</div>
+              <div class="kpi-value">$23.59/sh</div>
+              <div class="kpi-note">$291.73B · 75折保守 $17.69/sh</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">FY27E 核心 P/E (SOTP)</div>
+              <div class="kpi-value val-pos">17.01x</div>
+              <div class="kpi-note">表观 18.52x · GAAP 75折 18.33x</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">10Y 1BF 历史分位</div>
+              <div class="kpi-value">22.0%</div>
+              <div class="kpi-note">10Y 均值 20.57x · Z-Score -0.73</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">1. FY2026E（FY1）EPS 存在巨额浮盈扭曲</h3>
+              <p>2026 前三季度 Alphabet 已通过利润表 <code>OI&amp;E</code> 确认 <strong>+$8.06/股</strong> 的权益证券公允价值变动收益（Q1 +$2.35、Q2 +$6.26、Q3 -$0.55）。彭博/FactSet 表观 FY2026E GAAP 一致预期 <strong>$19.56</strong>（<code>BEST_EPS</code> $16.47）<strong>已经包含</strong>这笔 YTD 浮盈；剔除后的 FY2026E 核心业务 EPS 实际约 <strong>$11.45</strong>，核心口径 FY26E P/E 为 <strong>23.49x–25.58x</strong>（而非表观的 15.0x–17.8x）。</p>
+            </div>
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">2. FY2027E（FY2）一致预期已自然回归核心业务</h3>
+              <p>华尔街卖方对未来季度（Q4 2026 及 FY2027）的权益证券 MTM 浮盈均按 <strong>$0</strong> 建模——因此 Q4 2026E 共识尚未计入 Anthropic 11 月 IPO 带来的潜在巨额账面浮盈（估算税前 ~$151B / 税后约 +$9.52/股），而 <strong>FY2027E <code>BEST_EPS</code> $15.81（GAAP $15.09）本身即为不含未来浮盈的核心盈利口径</strong>。</p>
+            </div>
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">3. SOTP 剔除股权后，核心估值处于 10 年低位区</h3>
+              <p>若仅剔除盈利分母，GOOGL 的 FY27E / 1BF 表观 P/E 为 <strong>18.52x</strong>（10 年 22.0% 分位）；若进一步在分子端扣除两项上市公司股权税后净值（$291.73B，隐含核心业务股价 <strong>$269.03</strong>），核心业务 1BF P/E 降至 <strong>17.01x</strong>，较 Mag 5 中位数（21.16x）折价 <strong>19.6%</strong>，亦低于标普 500（17.56x）。</p>
+            </div>
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">4. 为什么便宜？市场在给 2027 天量 CapEx 定价</h3>
+              <p>经 Bloomberg <code>ASKB</code> 确认，一致预期预计 Alphabet FY2027E 资本开支高达 <strong>$326.0B</strong>、FY2028E 达 <strong>$372.9B</strong>（D&amp;A 从 $53.1B 跃升至 $83.8B），FY2027E 自由现金流或转负至 <strong>-$50.3B</strong>；叠加 UBS 指出 Anthropic 占 FY27E Google Cloud 收入约 <strong>44%</strong>，云利润率与 AI CapEx 回报率是 2027 年估值能否修复至卖方目标价（$384.82）的真正胜负手。</p>
+            </div>
+          </div>
+
+          <div class="alert-box">
+            <div class="alert-title">关键审计纠偏：为什么我们的官方股权估值比部分外部报告高出 $84B？</div>
+            <ul class="clean-list">
+              <li><strong>Anthropic 少算 $75.2B 乌龙：</strong>Anthropic 最终招股书 Form 424B4（2026-11-19）明确披露 Google LLC 持有 <strong>1,774,959,745 股 Class N</strong>（基本股本 <strong>13.3%–13.4%</strong> / 完全稀释 <strong>~10%</strong>）。部分卖方/外部报告误把完全稀释比例（9.7%）去乘基本股本市值（$2.099T），凭空少算了约 4.79 亿股 / <strong>$75.2B</strong>。</li>
+              <li><strong>SpaceX 少算 $8.8B 漏项：</strong>Alphabet Q3 10-Q 仅披露 <strong>$75.2B</strong> 短期受限 SpaceX 股份（~4.985 亿股），但 Q3 2026 <strong>Form 13F-HR（2026-11-06 提交）</strong>信息表亲眼核验唯一持仓条目为 <strong>555,043,560 股 Class A</strong>（Q3 末值 $83.73B，12/24 按 $155.15 计 <strong>$86.12B</strong>），多出 5,650 万股 / <strong>$8.8B</strong>。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Module 1 -->
+        <section class="module" id="sec-m1">
+          <div class="section-kicker">Module 01 · Equity Holdings & Structure</div>
+          <h2 class="section-title">一、持股核验、股权性质与投资路径全景</h2>
+
+          <h3 class="subsection-title" id="sec-m1-1">1.1 SpaceX vs. Anthropic 官方持仓与权益对比总表</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>核心维度</th>
+                  <th>SpaceX（NASDAQ: SPCX）</th>
+                  <th>Anthropic（NASDAQ: ANT）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>官方实名持股数</strong></td>
+                  <td><strong class="mono">555,043,560</strong> 股 Class A（Q3 2026 Form 13F-HR 亲眼核验）</td>
+                  <td><strong class="mono">1,774,959,745</strong> 股 Class N（2026-11-19 Form 424B4 招股书）</td>
+                </tr>
+                <tr>
+                  <td><strong>占总股本比例</strong></td>
+                  <td><strong>4.09%</strong>（已发行总股本 13.579B，12/24 市值 $2.107T）</td>
+                  <td>基本股本 <strong>13.3%–13.4%</strong>（完全稀释约 <strong>~10%</strong>）</td>
+                </tr>
+                <tr>
+                  <td><strong>Alphabet 持有主体</strong></td>
+                  <td><code>XXVI Holdings Inc.</code>（CIK 0001900264）</td>
+                  <td><code>Google LLC</code></td>
+                </tr>
+                <tr>
+                  <td><strong>表决权（Voting）</strong></td>
+                  <td><strong>1 股 1 票</strong>（同公众股；马斯克 Class B 1 股 10 票控 82%–85% 投票权）</td>
+                  <td><strong>无一般表决权</strong>（战略伙伴专用类，防反垄断控制设计）</td>
+                </tr>
+                <tr>
+                  <td><strong>经济权与转股机制</strong></td>
+                  <td>同股同权分红清算；常规 180 天 IPO 锁定期已于 2026-12-08 到期</td>
+                  <td>与 Class A 经济权完全相同；<strong>售予非关联第三方时自动 1:1 转为 Class A</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>估算累计现金成本</strong></td>
+                  <td><strong>~$0.90B</strong>（折合现价约 $1.62/股，约 <strong>96×</strong> 回报）</td>
+                  <td><strong>~$23B–$33B</strong>（含直投、历次可转债转股及 IPO $10B 私募配售）</td>
+                </tr>
+                <tr class="hl-row">
+                  <td><strong>2026-12-24 税前市值</strong></td>
+                  <td class="val-pos"><strong>$86.12B</strong>（收盘 $155.15/股）</td>
+                  <td class="val-pos"><strong>$278.76B</strong>（收盘 $157.05/股）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subsection-title" id="sec-m1-2">1.2 投资路径、商业绑定与 ASC 321 会计机制</h3>
+          <div class="tabs-nav" data-tab-group="m1tabs">
+            <button class="tab-btn active" data-tab="t-spx" type="button">SpaceX 投资与上市历程</button>
+            <button class="tab-btn" data-tab="t-ant" type="button">Anthropic 分阶段建仓路径</button>
+            <button class="tab-btn" data-tab="t-acc" type="button">ASC 321 会计与商业绑定</button>
+          </div>
+
+          <div class="card">
+            <div class="tab-panel active" id="t-spx" data-tab-group="m1tabs">
+              <ul class="clean-list">
+                <li><strong>2015 年 1 月早期入股：</strong>Google 联合 Fidelity 向 SpaceX 合计投资 $10 亿（Google 占 ~$9 亿），持股略低于 10%，支持 Starlink 早期基础设施建设。</li>
+                <li><strong>上市前拆股调整：</strong>2022 年 2 月实施 <strong>10 拆 1</strong>；2026 年 5 月 IPO 前实施 <strong>5 拆 1</strong>，全部持股折算为现行 555,043,560 股 Class A。</li>
+                <li><strong>2026 年 6 月 12 日史诗级 IPO：</strong>SpaceX 以代码 <code>SPCX</code> 登陆纳斯达克，发行价 <strong>$135/股</strong>（估值 ~$1.78T，募资 ~$86B）。Q3 末收盘 $150.86（持仓值 $83.73B），12 月 24 日收盘 <strong>$155.15</strong>（持仓值 <strong>$86.12B</strong>）。</li>
+              </ul>
+            </div>
+            <div class="tab-panel" id="t-ant" data-tab-group="m1tabs">
+              <ul class="clean-list">
+                <li><strong>2023–2024 可转债布局：</strong>2023 年 9 月达成 $20 亿可转债投资协议（首期 $5 亿），2024 年追加约 $13 亿票据，约定在合格融资轮自动转股。</li>
+                <li><strong>2025–2026 初加速加注：</strong>2025 年 1 月追加 $10 亿战略投资；2026 年 2 月 Anthropic 完成 $300 亿 Series G（投后估值 $380B）；2026 年 3–4 月 Google 签署新票据协议注入 $100 亿（并附带 Q3 10-Q 披露的 $200 亿附条件未来承诺）。</li>
+                <li><strong>2026 年 11 月 19 日 IPO 与同步配售：</strong>Anthropic 以代码 <code>ANT</code> 登陆纳斯达克，发行价 <strong>$83/股</strong>（初始估值 ~$1.5T）。同步 $260 亿战略私募配售池中（含 Nvidia/AMD/Broadcom/Microsoft/TSMC 等），Google 按发行价再认购 <strong>$100 亿</strong>，全部仓位最终合并为 <strong>1,774,959,745 股 Class N</strong>（12/24 收盘 $157.05 → <strong>$278.76B</strong>）。</li>
+              </ul>
+            </div>
+            <div class="tab-panel" id="t-acc" data-tab-group="m1tabs">
+              <ul class="clean-list">
+                <li><strong>商业护城河绑定：</strong>Anthropic 在 424B4 招股书中承诺，截至 <strong>2033 年 7 月</strong>至少在 <strong>Google Cloud</strong> 采购 <strong>$121.3B</strong> 算力基础设施（以自研 TPU 为主）——股权投资深度绑定了最大 AI 锚定客户。</li>
+                <li><strong>ASC 321 / ASU 2022-03 利润表冲击：</strong>两家公司上市后即便存在锁定期或无表决权，Alphabet 必须<strong>每季末按未折价的公开收盘价</strong>将市值波动全额计入利润表 <code>OI&amp;E</code>（其他收益），造成 GAAP EPS 剧烈摆动。</li>
+                <li><strong>递延所得税（DTL）特征：</strong>账面浮盈仅计提约 <strong>22.1% 非现金递延所得税负债</strong>（不卖出不产生现金纳税），形成真资产负债表财富，但并非核心经营自由现金流。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 2 -->
+        <section class="module" id="sec-m2">
+          <div class="section-kicker">Module 02 · Quarterly OI&E & Consensus Mechanics</div>
+          <h2 class="section-title">二、FY2025–FY2026 季度 OI&amp;E 浮盈与卖方预期拆解</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>财报期间</th>
+                  <th>GAAP 报告 EPS</th>
+                  <th>权益证券 MTM 贡献</th>
+                  <th>剔除权益后核心 EPS</th>
+                  <th>核心驱动事件与卖方一致预期口径说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>FY2025 全年</strong></td>
+                  <td>已报告</td>
+                  <td class="val-pos">+$1.53 / sh</td>
+                  <td>核心基准</td>
+                  <td>Q1 +$0.62 (~$8B SpaceX 估值重估)、Q2 +$0.08、Q3 +$0.68 ($10.7B 税前)、Q4 +$0.15 ($2.3B)</td>
+                </tr>
+                <tr>
+                  <td><strong>Q1 2026A</strong></td>
+                  <td class="mono">$5.11</td>
+                  <td class="val-pos">+$2.35 / sh</td>
+                  <td class="mono"><strong>$2.76</strong></td>
+                  <td>权益证券税前收益 $36.9B（总 OI&amp;E $37.7B），SpaceX / Anthropic 上市前重估</td>
+                </tr>
+                <tr>
+                  <td><strong>Q2 2026A</strong></td>
+                  <td class="mono">$9.11</td>
+                  <td class="val-pos">+$6.26 / sh</td>
+                  <td class="mono"><strong>$2.85</strong></td>
+                  <td>权益证券税前收益 $99.0B（SpaceX 6月 IPO 重估主导）；FactSet 指出单 Alphabet 贡献标普 500 当季 92% 盈利增量</td>
+                </tr>
+                <tr>
+                  <td><strong>Q3 2026A</strong></td>
+                  <td class="mono">$2.12</td>
+                  <td class="val-neg">-$0.55 / sh</td>
+                  <td class="mono"><strong>$2.67</strong></td>
+                  <td>权益证券税前浮亏 -$8.7B（Q3 10-Q 明确归因于 SpaceX 股价波动）</td>
+                </tr>
+                <tr class="hl-row">
+                  <td><strong>9M 2026A 合计</strong></td>
+                  <td class="mono"><strong>$16.34</strong></td>
+                  <td class="val-pos"><strong>+$8.06 / sh</strong></td>
+                  <td class="mono"><strong>$8.28</strong></td>
+                  <td>前三个季度已落袋利润表的非经常性浮盈合计 +$8.06/股</td>
+                </tr>
+                <tr>
+                  <td><strong>Q4 2026E 共识</strong></td>
+                  <td class="mono">~$3.17–$3.22</td>
+                  <td class="val-warn">$0.00 (卖方建模)</td>
+                  <td class="mono"><strong>~$3.17</strong></td>
+                  <td>卖方不对未来 MTM 建模；未计入 Anthropic 11 月 IPO 带来的潜在税前 ~$151B（税后约 +$9.52/股）Q4 浮盈</td>
+                </tr>
+                <tr class="hl-row">
+                  <td><strong>FY2026E 汇总</strong></td>
+                  <td class="mono"><strong>$19.56 (GAAP)</strong></td>
+                  <td class="val-pos"><strong>+$8.06 (仅含9M)</strong></td>
+                  <td class="mono"><strong>$11.45</strong></td>
+                  <td>彭博 <code>BEST_EPS</code> 为 $16.47（18 家混口径），核心业务真实盈利约 $11.45/股</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><strong>卖方一致预期机制总结：</strong>Bloomberg / FactSet / LSEG 透传券商预测。FY2026E（FY1）GAAP 共识 = 9M 2026 实际 GAAP（已含 +$8.06 浮盈）+ Q4E 核心预测；而 <strong>FY2027E（FY2）与 FY2028E 全部按 $0 未来 MTM 建模</strong>，天然反映核心经营盈利。</p>
+        </section>
+
+        <!-- Module 3 -->
+        <section class="module" id="sec-m3">
+          <div class="section-kicker">Module 03 · Core EPS & SOTP P/E Impact</div>
+          <h2 class="section-title">三、FY1 / FY2 含与不含投资 EPS 与核心 P/E 完整对照</h2>
+
+          <h3 class="subsection-title" id="sec-m3-1">3.1 完整多口径核心 P/E 对照表（GOOGL = $292.91）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>盈利期间 / EPS 口径</th>
+                  <th>核心 EPS</th>
+                  <th>只剔分母盈利<br><span style="font-weight:400;color:var(--text-muted)">(分子 $292.91)</span></th>
+                  <th>SOTP 分子分母全剔<br><span style="font-weight:400;color:var(--text-muted)">(无折价 · $269.03)</span></th>
+                  <th>SOTP 75 折保守<br><span style="font-weight:400;color:var(--text-muted)">(25% 折价 · $275.00)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>TTM（过去 12 个月，BBG 标准化）</strong></td>
+                  <td class="mono">$10.84</td>
+                  <td class="mono">27.01x</td>
+                  <td class="mono"><strong>24.81x</strong></td>
+                  <td class="mono">25.36x</td>
+                </tr>
+                <tr>
+                  <td><strong>FY2026E（9M Ex-Eq + Q4E）</strong></td>
+                  <td class="mono">$11.45</td>
+                  <td class="mono">25.58x</td>
+                  <td class="mono"><strong>23.49x</strong></td>
+                  <td class="mono">24.02x</td>
+                </tr>
+                <tr class="hl-row">
+                  <td><strong>FY2027E（2FY，BEST_EPS）</strong></td>
+                  <td class="mono"><strong>$15.81</strong></td>
+                  <td class="mono">18.52x</td>
+                  <td class="mono val-pos"><strong>17.01x</strong></td>
+                  <td class="mono">17.38x</td>
+                </tr>
+                <tr class="hl-row">
+                  <td><strong>未来 12M 混合（1BF，BEST_EPS）</strong></td>
+                  <td class="mono"><strong>$15.82</strong></td>
+                  <td class="mono">18.51x</td>
+                  <td class="mono val-pos"><strong>17.01x</strong></td>
+                  <td class="mono">17.38x</td>
+                </tr>
+                <tr>
+                  <td><strong>FY2027E（GAAP 扣优先股息）</strong></td>
+                  <td class="mono">$15.00</td>
+                  <td class="mono">19.53x</td>
+                  <td class="mono"><strong>17.94x</strong></td>
+                  <td class="mono">18.33x</td>
+                </tr>
+                <tr>
+                  <td><strong>FY2028E（3FY，BEST_EPS）</strong></td>
+                  <td class="mono">$19.95</td>
+                  <td class="mono">14.68x</td>
+                  <td class="mono val-pos"><strong>13.48x</strong></td>
+                  <td class="mono">13.78x</td>
+                </tr>
+                <tr>
+                  <td><strong>FY2028E（GAAP 扣优先股息）</strong></td>
+                  <td class="mono">$18.51</td>
+                  <td class="mono">15.82x</td>
+                  <td class="mono"><strong>14.53x</strong></td>
+                  <td class="mono">14.86x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><strong>注：</strong>SOTP 剥离公式为 <code>Core P/E = (GOOGL 市值 - SPCX&amp;ANT 税后净值 × (1 - 控股折价)) / (股本 × 核心 EPS)</code>。Q3 备考核心净现金扣除 2026 年 6 月发行的强制可转优先股后约等于 $0，故不再重复扣减现金。</p>
+
+          <h3 class="subsection-title" id="sec-m3-2">3.2 交互式 SOTP 估值敏感性试算器</h3>
+          <div class="sim-box">
+            <div class="sim-controls">
+              <div class="sim-slider">
+                <label><span>股权控股/流动性折价率（Haircut）</span><strong class="mono" id="lblDisc">0%</strong></label>
+                <input id="slDisc" type="range" min="0" max="40" step="5" value="0" />
+              </div>
+              <div class="sim-slider">
+                <label><span>递延所得税有效税率（DTL Rate）</span><strong class="mono" id="lblTax">22.1%</strong></label>
+                <input id="slTax" type="range" min="15" max="28" step="0.5" value="22.1" />
+              </div>
+            </div>
+            <div class="sim-out">
+              <div class="sim-cell"><div class="k">两项股权税后净值 / 股</div><div class="v val-pos" id="outStake">$23.59</div></div>
+              <div class="sim-cell"><div class="k">隐含核心业务股价</div><div class="v" id="outCorePx">$269.32</div></div>
+              <div class="sim-cell"><div class="k">FY27E Core P/E (BEST)</div><div class="v val-pos" id="outPeBest">17.03x</div></div>
+              <div class="sim-cell"><div class="k">FY27E Core P/E (GAAP)</div><div class="v" id="outPeGaap">17.95x</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 4 -->
+        <section class="module" id="sec-m4">
+          <div class="section-kicker">Module 04 · Historical Percentile & Mag 7 Peers</div>
+          <h2 class="section-title">四、历史 P/E 分位（1Y–10Y）与 Mag 7 / 指数横向对比</h2>
+
+          <h3 class="subsection-title" id="sec-m4-1">4.1 GOOGL 与指数历史 P/E 分布（Bloomberg 10 年日频底座）</h3>
+          <div class="toolbar-row">
+            <div class="segmented" id="peFilter">
+              <button class="seg-btn active" data-win="all" type="button">全部窗口</button>
+              <button class="seg-btn" data-win="10Y" type="button">10Y 长周期</button>
+              <button class="seg-btn" data-win="5Y" type="button">5Y 中周期</button>
+              <button class="seg-btn" data-win="1Y" type="button">1Y 近一年</button>
+            </div>
+            <span class="badge badge-mono">来源：blpapi 2016-12-27 至 2026-12-25</span>
+          </div>
+
+          <div class="table-wrap">
+            <table id="peTable">
+              <thead>
+                <tr>
+                  <th>估值序列与回看窗口</th>
+                  <th>当前值</th>
+                  <th>均值</th>
+                  <th>中位数</th>
+                  <th>P25 – P75</th>
+                  <th>历史分位</th>
+                  <th>Z-Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-win="10Y" class="hl-row"><td><strong>GOOGL Forward P/E (1BF) [10Y]</strong></td><td class="mono"><strong>18.51x</strong></td><td class="mono">20.57x</td><td class="mono">20.40x</td><td class="mono">18.71x – 22.21x</td><td class="mono val-pos"><strong>22.0%</strong></td><td class="mono">-0.73</td></tr>
+                <tr data-win="5Y"><td>GOOGL Forward P/E (1BF) [5Y]</td><td class="mono">18.51x</td><td class="mono">19.77x</td><td class="mono">19.49x</td><td class="mono">17.39x – 21.34x</td><td class="mono">36.5%</td><td class="mono">-0.40</td></tr>
+                <tr data-win="1Y"><td>GOOGL Forward P/E (1BF) [1Y]</td><td class="mono">18.51x</td><td class="mono">22.85x</td><td class="mono">23.50x</td><td class="mono">20.27x – 25.83x</td><td class="mono val-pos">13.9%</td><td class="mono">-1.30</td></tr>
+                <tr data-win="10Y"><td>GOOGL Forward P/E (2BF) [10Y]</td><td class="mono">14.74x</td><td class="mono">17.61x</td><td class="mono">17.37x</td><td class="mono">16.11x – 19.13x</td><td class="mono val-pos"><strong>12.9%</strong></td><td class="mono">-1.19</td></tr>
+                <tr data-win="5Y"><td>GOOGL Forward P/E (2BF) [5Y]</td><td class="mono">14.74x</td><td class="mono">17.13x</td><td class="mono">16.76x</td><td class="mono">14.77x – 18.72x</td><td class="mono">24.8%</td><td class="mono">-0.86</td></tr>
+                <tr data-win="10Y"><td>GOOGL Trailing P/E (PE_RATIO) [10Y]</td><td class="mono">27.01x</td><td class="mono">27.84x</td><td class="mono">27.46x</td><td class="mono">23.91x – 31.71x</td><td class="mono">47.9%</td><td class="mono">-0.16</td></tr>
+                <tr data-win="5Y"><td>GOOGL Trailing P/E (PE_RATIO) [5Y]</td><td class="mono">27.01x</td><td class="mono">25.48x</td><td class="mono">24.50x</td><td class="mono">21.72x – 27.58x</td><td class="mono">72.5%</td><td class="mono">+0.29</td></tr>
+                <tr data-win="10Y"><td>SPX Index Forward P/E (1BF) [10Y]</td><td class="mono">17.58x</td><td class="mono">19.23x</td><td class="mono">19.04x</td><td class="mono">17.40x – 21.28x</td><td class="mono">27.9%</td><td class="mono">-0.76</td></tr>
+                <tr data-win="10Y"><td>NDX Index Forward P/E (1BF) [10Y]</td><td class="mono">19.04x</td><td class="mono">23.08x</td><td class="mono">23.25x</td><td class="mono">19.90x – 25.92x</td><td class="mono val-pos">8.6%</td><td class="mono">-1.23</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subsection-title" id="sec-m4-2">4.2 Mag 7 与美股基准指数估值对比（截至 2026-12-24）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>标的</th>
+                  <th>最新价</th>
+                  <th>YTD%</th>
+                  <th>市值 ($T)</th>
+                  <th>1BF Fwd P/E</th>
+                  <th>FY2 Fwd P/E</th>
+                  <th>1BF EV/EBITDA</th>
+                  <th>一致目标价 (空间)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hl-row"><td><strong>GOOGL (表观 / SOTP 核心)</strong></td><td class="mono">$292.91</td><td class="mono val-neg">-6.4%</td><td class="mono">$3.58T</td><td class="mono"><strong>18.51x / 17.01x</strong></td><td class="mono">18.52x</td><td class="mono">11.71x</td><td class="mono val-pos">$384.82 (+31.4%)</td></tr>
+                <tr><td>MSFT (Microsoft)</td><td class="mono">$466.63</td><td class="mono val-neg">-3.5%</td><td class="mono">$3.47T</td><td class="mono">21.16x</td><td class="mono">19.34x</td><td class="mono">12.97x</td><td class="mono val-pos">$636.83 (+36.5%)</td></tr>
+                <tr><td>AAPL (Apple)</td><td class="mono">$345.67</td><td class="mono val-pos">+27.2%</td><td class="mono">$5.02T</td><td class="mono">35.64x</td><td class="mono">32.86x</td><td class="mono">27.12x</td><td class="mono">$350.71 (+1.5%)</td></tr>
+                <tr><td>AMZN (Amazon)</td><td class="mono">$274.21</td><td class="mono val-pos">+18.8%</td><td class="mono">$2.97T</td><td class="mono">23.15x</td><td class="mono">23.20x</td><td class="mono">10.57x</td><td class="mono val-pos">$329.55 (+20.2%)</td></tr>
+                <tr><td>META (Meta Platforms)</td><td class="mono">$736.89</td><td class="mono val-pos">+11.6%</td><td class="mono">$1.91T</td><td class="mono">19.98x</td><td class="mono">19.94x</td><td class="mono">12.12x</td><td class="mono val-pos">$837.80 (+13.7%)</td></tr>
+                <tr><td>NVDA (NVIDIA)</td><td class="mono">$141.83</td><td class="mono val-neg">-24.0%</td><td class="mono">$3.40T</td><td class="mono">8.85x</td><td class="mono">8.49x</td><td class="mono">7.24x</td><td class="mono val-pos">$227.54 (+60.4%)</td></tr>
+                <tr><td>TSLA (Tesla)</td><td class="mono">$393.52</td><td class="mono val-neg">-12.5%</td><td class="mono">$1.56T</td><td class="mono">188.00x</td><td class="mono">187.39x</td><td class="mono">78.63x</td><td class="mono">$406.89 (+3.4%)</td></tr>
+                <tr><td>SPX (S&amp;P 500)</td><td class="mono">7,430.93</td><td class="mono val-pos">+8.6%</td><td class="mono">$66.6T</td><td class="mono">17.56x</td><td class="mono">17.54x</td><td class="mono">12.01x</td><td class="mono val-pos">8,961 (+20.6%)</td></tr>
+                <tr><td>NDX (Nasdaq-100)</td><td class="mono">28,003.51</td><td class="mono val-pos">+10.9%</td><td class="mono">$39.4T</td><td class="mono">19.01x</td><td class="mono">18.96x</td><td class="mono">12.99x</td><td class="mono val-pos">34,981 (+24.9%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Module 5 -->
+        <section class="module" id="sec-m5">
+          <div class="section-kicker">Module 05 · Fundamental Risks & Audit Notes</div>
+          <h2 class="section-title">五、2027 年基本面胜负手与口径审计备注</h2>
+
+          <div class="grid-2" style="margin-bottom:18px;">
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">核心基本面风险清单（Bloomberg ASKB 已确认）</h3>
+              <ul class="clean-list">
+                <li><strong>天量 AI 资本开支与负 FCF：</strong>市场一致预期 FY2027E CapEx 达 <strong>$326.0B</strong>、FY2028E 达 <strong>$372.9B</strong>；FY2027E 自由现金流预计转负至 <strong>-$50.3B</strong>。</li>
+                <li><strong>折旧悬崖（D&amp;A 爬坡）：</strong>D&amp;A 预计从 FY2027E <strong>$53.1B</strong> 跳升至 FY2028E <strong>$83.8B</strong>，持续考验核心经营利润率。</li>
+                <li><strong>大客户集中度与云利润率：</strong>UBS 研报指出 Anthropic 预计占 FY2027E Google Cloud 收入约 <strong>44%</strong>，大客户议价或使云业务利润率承压至 <strong>~28%</strong>。</li>
+              </ul>
+            </div>
+            <div class="card card-subtle">
+              <h3 class="subsection-title" style="margin-top:0;">审计与数据来源说明</h3>
+              <ul class="clean-list">
+                <li><strong>行情与估值底座：</strong>通过本地 Bloomberg Desktop API（<code>blpapi</code> v3.26）于 2026-12-27 实时拉取（收盘截点 2026-12-24）。</li>
+                <li><strong>官方持仓核验：</strong>SpaceX 555,043,560 股经 Alphabet Q3 2026 Form 13F-HR Information Table 原件截图逐列核实；Anthropic 1,774,959,745 股经 2026-11-19 Form 424B4 招股书及 Bloomberg ASKB 交叉核实。</li>
+                <li><strong>免责声明：</strong>本研究底稿仅用于财务会计口径、SOTP 估值方法与数据核验展示，不构成任何投资建议。</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="ref-details">
+            <summary>展开查看主要官方文件与研究引用来源</summary>
+            <div class="ref-grid">
+              <div>
+                <strong>SEC 官方申报文件</strong>
+                <ul class="clean-list" style="margin-top:6px;">
+                  <li>Alphabet Inc. Form 13F-HR (Q3 2026, filed 2026-11-06, Information Table: SpaceX 555,043,560 Class A)</li>
+                  <li>Alphabet Inc. Form 10-Q (Q1/Q2/Q3 2026, Note 3 Equity Securities &amp; Note 5 Commitments)</li>
+                  <li>Anthropic, PBC Form 424B4 Prospectus (filed 2026-11-19: Google LLC 1,774,959,745 Class N)</li>
+                </ul>
+              </div>
+              <div>
+                <strong>Bloomberg 与卖方数据来源</strong>
+                <ul class="clean-list" style="margin-top:6px;">
+                  <li>Bloomberg Desktop API (<code>blpapi</code> v3.26): <code>GOOGL</code>, <code>GOOG</code>, Mag 7, <code>SPX</code>, <code>NDX</code> 10-Year Historical P/E &amp; Consensus</li>
+                  <li>Bloomberg <code>ASKB</code> Verification Receipt (Dec 24, 2026 close) &amp; Sell-side references (Mizuho, Bernstein, UBS, Oppenheimer, Huatai, Bloomberg Intelligence)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <footer class="footer">
+          <span>《Alphabet (GOOGL) 投资 SpaceX 与 Anthropic 深度复盘》· Yang Wang (Bloomberg Market Specialist)</span>
+          <span>数据截点：2026-12-24 ｜ 仅供研究参考，不构成任何投资建议</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+      themeBtn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        themeLabel.textContent = next === 'dark' ? '浅色模式' : '深色模式';
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // Mobile drawer
+      const sidebar = document.getElementById('sidebar');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+      document.querySelectorAll('.toc-link').forEach(l => l.addEventListener('click', () => sidebar.classList.remove('open')));
+
+      // Scroll-spy
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const targets = tocLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+      function onScroll() {
+        let cur = targets[0]?.id || '';
+        for (const el of targets) {
+          if (el.getBoundingClientRect().top <= 115) cur = el.id;
+        }
+        tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Tabs
+      document.querySelectorAll('.tabs-nav').forEach(nav => {
+        const grp = nav.getAttribute('data-tab-group');
+        nav.addEventListener('click', e => {
+          const btn = e.target.closest('.tab-btn');
+          if (!btn) return;
+          const id = btn.getAttribute('data-tab');
+          nav.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll(`.tab-panel[data-tab-group="${grp}"]`).forEach(p => p.classList.toggle('active', p.id === id));
+        });
+      });
+
+      // Historical P/E filter
+      const peFilter = document.getElementById('peFilter');
+      const peRows = Array.from(document.querySelectorAll('#peTable tbody tr'));
+      peFilter.addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        peFilter.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const win = btn.getAttribute('data-win');
+        peRows.forEach(r => r.classList.toggle('hidden-row', win !== 'all' && r.getAttribute('data-win') !== win));
+      });
+
+      // Interactive SOTP Calculator
+      const slDisc = document.getElementById('slDisc');
+      const slTax = document.getElementById('slTax');
+      function updateSotp() {
+        const disc = parseFloat(slDisc.value) / 100;
+        const tax = parseFloat(slTax.value) / 100;
+        document.getElementById('lblDisc').textContent = Math.round(disc * 100) + '%';
+        document.getElementById('lblTax').textContent = (tax * 100).toFixed(1) + '%';
+
+        const grossB = 364.87;
+        const costB = 33.90;
+        const sharesB = 12.368;
+        const px = 292.91;
+        const afterTaxB = grossB - (grossB - costB) * tax;
+        const effStakePerSh = (afterTaxB * (1 - disc)) / sharesB;
+        const corePx = px - effStakePerSh;
+
+        document.getElementById('outStake').textContent = '$' + effStakePerSh.toFixed(2);
+        document.getElementById('outCorePx').textContent = '$' + corePx.toFixed(2);
+        document.getElementById('outPeBest').textContent = (corePx / 15.81).toFixed(2) + 'x';
+        document.getElementById('outPeGaap').textContent = (corePx / 15.00).toFixed(2) + 'x';
+      }
+      slDisc.addEventListener('input', updateSotp);
+      slTax.addEventListener('input', updateSotp);
+      updateSotp();
+    })();
+  </script>
+  <script src="/reports/report-tracker.js"></script>
+</body>
+</html>
