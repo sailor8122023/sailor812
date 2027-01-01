@@ -83,6 +83,21 @@ export const REPORTS: ReportItem[] = [
     }
   },
   {
+    id: 'googl-us-ta',
+    href: '/reports/googl-us-ta.html',
+    date: '2026-12',
+    tags: ['US Stock TA', 'BQNT', 'GOOGL', 'Support & Resistance', 'Options IV'],
+    format: 'Interactive HTML',
+    zh: {
+      title: 'Alphabet (GOOGL) 支撑压力位、形态信号与期权隐含波动交互面板（BQNT v2 实盘数据）',
+      summary: '基于 US Stock TA (sr-toolkit v2) 完整模板与 GOOGL 真实数据（截至 2026-12-01）生成：含 252 日 K 线回放、37 个支撑压力区域、25 条形态信号、RSI/MACD 背离及 4 期限期权 1σ/2σ 隐含波动区间。'
+    },
+    en: {
+      title: 'Alphabet (GOOGL) Support/Resistance, Signals & Options Implied Move Panel (BQNT v2)',
+      summary: 'Generated directly from the US Stock TA (sr-toolkit v2) template with live GOOGL snapshot (as of 2026-12-01): 252-bar replay, 37 S/R zones, 25 pattern signals, RSI/MACD divergences, and 4-tenor 1σ/2σ options ranges.'
+    }
+  },
+  {
     id: 'googl-bqnt-report',
     href: '/reports/googl-bqnt-report.html',
     date: '2026-12',
