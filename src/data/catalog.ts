@@ -1,5 +1,6 @@
 export interface DemoItem {
   id: string;
+  href: string;
   date: string;
   tags: string[];
   company: string;
@@ -33,35 +34,37 @@ export interface ReportItem {
 
 export const DEMOS: DemoItem[] = [
   {
-    id: 'googl-bqnt',
-    date: '2026-12',
-    tags: ['BQNT', 'Valuation', 'Support & Resistance', 'GOOGL'],
+    id: 'googl-us-ta',
+    href: '/reports/googl-us-ta.html',
+    date: 'Data as of 2026-12-01',
+    tags: ['Bloomberg BQNT', 'BQL', 'GOOGL', 'Support & Resistance', 'Options IV'],
     company: 'Alphabet Inc. (GOOGL US)',
     zh: {
-      title: 'Alphabet (GOOGL) 估值与支撑压力位交互看板（BQNT 版）',
-      subtitle: '单公司静态快照演示：包含 DCF 敏感性/同业倍数估值与技术面关键支撑压力位可视化，支持实时参数调节。',
-      badge: 'BQNT 成果展示'
+      title: 'Alphabet (GOOGL) 支撑压力位、形态信号与期权隐含波动交互面板',
+      subtitle: '【Bloomberg BQNT 出品 · 数据截至 2026-12-01】基于 Bloomberg BQNT（BQuant）与 BQL 开发：包含 252 日 K 线逐日回放、37 个支撑/压力区域打分、25 条零未来函数形态信号、RSI/MACD 背离及 4 期限 ±1σ/±2σ 期权隐含波动区间。',
+      badge: 'Bloomberg BQNT'
     },
     en: {
-      title: 'Alphabet (GOOGL) Valuation & Support/Resistance (BQNT)',
-      subtitle: 'Single-company static snapshot: interactive DCF/multiples valuation and key technical support & resistance bands.',
-      badge: 'BQNT Showcase'
+      title: 'Alphabet (GOOGL) S/R Zones, Pattern Signals & Options Implied Move',
+      subtitle: '[Built on Bloomberg BQNT · Data as of 2026-12-01] Developed on Bloomberg BQuant (BQNT) with BQL: 252-bar replay, 37 scored S/R zones, 25 zero-lookahead signals, RSI/MACD divergences, and 4-tenor ±1σ/±2σ options ranges.',
+      badge: 'Bloomberg BQNT'
     }
   },
   {
-    id: 'allocation-60-40',
-    date: '2026-12',
-    tags: ['Asset Allocation', '60/40', 'Backtest', 'Portfolio'],
-    company: 'Multi-Asset Benchmark',
+    id: 'googl-valuation',
+    href: '/reports/googl-valuation.html',
+    date: 'Data as of 2026-11-13',
+    tags: ['Bloomberg BQNT', 'BQL', 'GOOGL', 'Valuation', 'EPS × P/E'],
+    company: 'Alphabet Inc. (GOOGL US)',
     zh: {
-      title: '60/40 资产配置实验室 · 动态权重与再平衡回测',
-      subtitle: '实时拖动股债比例与切换再平衡频率，直观对比组合累计净值、年化收益、波动率、夏普比率与最大回撤。',
-      badge: '组合配置 Demo'
+      title: 'Alphabet (GOOGL) 远期估值区间交互模型（Forward EPS × P/E Band）',
+      subtitle: '【Bloomberg BQNT 出品 · 数据截至 2026-11-13】基于 Bloomberg BQNT 与 BQL 调整后一致预期构建：支持 1Y/3Y/5Y 远期 P/E 窗口切换、手动调节估值带实时重算 FY2026/FY2027 3×3 目标价矩阵，含 261 周历史 P/E 曲线与审计提示。',
+      badge: 'Bloomberg BQNT'
     },
     en: {
-      title: '60/40 Asset Allocation Lab · Weight & Rebalancing Simulator',
-      subtitle: 'Adjust equity/bond weights and rebalancing cadence in real time to compare cumulative growth, Sharpe ratio, and drawdown.',
-      badge: 'Portfolio Lab'
+      title: 'Alphabet (GOOGL) Forward Valuation Range (EPS × P/E Band)',
+      subtitle: '[Built on Bloomberg BQNT · Data as of 2026-11-13] Built on Bloomberg BQuant with BQL adjusted consensus EPS: 1Y/3Y/5Y P/E lookbacks, live-editable P/E bands for FY2026/FY2027 3×3 matrices, 261-week forward P/E chart, and reliability checks.',
+      badge: 'Bloomberg BQNT'
     }
   }
 ];
@@ -85,9 +88,9 @@ export const REPORTS: ReportItem[] = [
   {
     id: 'fed-rate-cycles-1990-2026',
     href: '/reports/fed-rate-cycles-1990-2026.html',
-    date: '2026-12',
+    date: 'Data as of 2026-12-04',
     tags: ['US Macro', 'FOMC', 'Cross-Asset', 'ASKB', 'HTML Report'],
-    format: 'Interactive HTML',
+    format: 'Interactive Research HTML',
     zh: {
       title: '1990年代至今美联储15阶段加降息周期全复盘：本土传导链条、大类资产轮动与全球政策博弈',
       summary: '基于 Bloomberg ASKB (US Macro) 与 FOMC/FRED 官方档案的37年全周期实证：含15阶段 FOMC 日级筛选矩阵、22窗口六大类资产量化实证、全球五大经济体溢出与2026年底沃什重启加息定格。'
@@ -95,36 +98,6 @@ export const REPORTS: ReportItem[] = [
     en: {
       title: 'Fed Rate Cycles Since 1990 (15 Phases): US Transmission, Cross-Asset Rotation & Global Spillovers',
       summary: '37-year empirical review built on Bloomberg ASKB (US Macro) and FOMC/FRED archives—featuring interactive 15-phase FOMC filters, 22-window cross-asset returns, and late-2026 global policy divergence.'
-    }
-  },
-  {
-    id: 'googl-us-ta',
-    href: '/reports/googl-us-ta.html',
-    date: 'Data as of 2026-12-01',
-    tags: ['Bloomberg BQNT', 'BQL', 'GOOGL', 'Support & Resistance', 'Options IV'],
-    format: 'Bloomberg BQNT · Interactive HTML',
-    zh: {
-      title: 'Alphabet (GOOGL) 支撑压力位、形态信号与期权隐含波动交互面板（Bloomberg BQNT 项目）',
-      summary: '【Bloomberg BQNT 出品 · 数据截至 2026-12-01】基于 Bloomberg BQNT（BQuant）与 BQL 开发的个股技术面分析工具，以 GOOGL 实盘快照展示：包含 252 日 K 线逐日回放、37 个支撑/压力区域打分、25 条零未来函数形态信号、RSI/MACD 背离，以及 4 期限期权 ±1σ/±2σ 隐含波动区间。'
-    },
-    en: {
-      title: 'Alphabet (GOOGL) S/R Zones, Pattern Signals & Options Implied Move (Built on Bloomberg BQNT)',
-      summary: '[Built on Bloomberg BQNT · Data as of 2026-12-01] Developed on Bloomberg BQuant (BQNT) with BQL data, showcased via a static GOOGL snapshot: 252-bar daily/weekly replay, 37 scored S/R zones, 25 zero-lookahead signals, RSI/MACD divergences, and 4-tenor ±1σ/±2σ options implied ranges.'
-    }
-  },
-  {
-    id: 'googl-valuation',
-    href: '/reports/googl-valuation.html',
-    date: 'Data as of 2026-11-13',
-    tags: ['Bloomberg BQNT', 'BQL', 'GOOGL', 'Valuation', 'EPS × P/E'],
-    format: 'Bloomberg BQNT · Interactive HTML',
-    zh: {
-      title: 'Alphabet (GOOGL) 远期估值区间交互模型（Forward EPS × P/E Band · Bloomberg BQNT 项目）',
-      summary: '【Bloomberg BQNT 出品 · 数据截至 2026-11-13】基于 Bloomberg BQNT（BQuant）与 BQL 调整后一致预期（is_comp_eps_adjusted）构建，以 GOOGL 实盘快照演示：支持 1Y/3Y/5Y 远期 P/E 窗口切换、手动调节估值带实时重算 FY2026/FY2027 3×3 目标价矩阵，含 261 周历史 P/E 曲线、一致预期修正与可靠性审计提示。'
-    },
-    en: {
-      title: 'Alphabet (GOOGL) Forward Valuation Range (EPS × P/E Band · Built on Bloomberg BQNT)',
-      summary: '[Built on Bloomberg BQNT · Data as of 2026-11-13] Built on Bloomberg BQuant (BQNT) with BQL adjusted consensus EPS (is_comp_eps_adjusted). Interactive GOOGL snapshot with 1Y/3Y/5Y P/E lookback toggles, live-editable P/E bands for FY2026/FY2027 3×3 scenario matrices, 261-week forward P/E history, revisions, and reliability flags.'
     }
   }
 ];

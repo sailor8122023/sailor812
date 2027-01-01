@@ -28,7 +28,11 @@ const articles = (await getCollection('articles'))
   </div>
 
   <div class="mt-6 space-y-4">
-    {articles.map((a) => (
+    {articles.length === 0 ? (
+      <div class="rounded-2xl border border-zinc-200 bg-white p-8 text-center text-sm text-zinc-500">
+        {isZh ? '暂无已发布的研究笔记，后续持续更新。' : 'No published notes yet. Updates coming soon.'}
+      </div>
+    ) : articles.map((a) => (
       <a
         href={`/${lang}/articles/${a.data.slugId}/`}
         class="block rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs transition hover:border-zinc-400"

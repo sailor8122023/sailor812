@@ -27,11 +27,14 @@
     }
   } catch (_) {}
 
+  const isDemo = /googl-(us-ta|valuation)\.html$/i.test(window.location.pathname);
+  const backHref = isDemo ? '/zh/demos/' : '/zh/reports/';
+
   // If the report already has a .topbar-left (like coss-ui reports), inject a crisp back button seamlessly
   const existingTopbarLeft = document.querySelector('.topbar-left');
   if (existingTopbarLeft) {
     const backLink = document.createElement('a');
-    backLink.href = '/zh/reports/';
+    backLink.href = backHref;
     backLink.textContent = '← 返回主站';
     backLink.style.cssText =
       'display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--border, #e4e4e7);background:var(--bg-subtle, #fafafa);color:var(--text, #09090b);text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;';
@@ -44,7 +47,7 @@
   bar.style.cssText =
     'position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(250,250,250,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#18181b;';
   bar.innerHTML =
-    '<a href="/zh/reports/" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#09090b;font-weight:600;">← 返回 Yang Wang 主站</a>' +
-    '<span style="font-size:11px;color:#71717a;">Standalone HTML Report</span>';
+    '<a href="' + backHref + '" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#09090b;font-weight:600;">← 返回 Yang Wang 主站</a>' +
+    '<span style="font-size:11px;color:#71717a;">' + (isDemo ? 'Bloomberg BQNT Demo' : 'Standalone HTML Report') + '</span>';
   document.body.prepend(bar);
 })();
