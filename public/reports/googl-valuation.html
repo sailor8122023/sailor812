@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOOGL Forward Valuation Range · Bloomberg BQNT</title>
+<style>
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --subtle:#f6f8fa; --ink:#15202b; --muted:#5b6977; --line:#d6dde4; --grid:#e7ecf0;
+  --accent:#2c5b88; --pos:#17866a; --pos-bg:#ecfdf5; --neg:#bf4329; --neg-bg:#fef2f2;
+  --warn:#b0741a; --warn-bg:#fffbeb; --info:#2c5b88; --info-bg:#eff6ff; --chip:#e9eef3;
+  --f-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --panel:#141d25; --subtle:#101820; --ink:#e2e8ee; --muted:#8a98a6; --line:#26323e; --grid:#1c2731;
+  --accent:#7eafdc; --pos:#3dbd96; --pos-bg:rgba(61,189,150,.12); --neg:#e7715a; --neg-bg:rgba(231,113,90,.12);
+  --warn:#dfa647; --warn-bg:rgba(223,166,71,.12); --info:#7eafdc; --info-bg:rgba(126,175,220,.12); --chip:#1d2833;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:14px;line-height:1.55}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar-title{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--subtle);color:var(--ink);font-size:12px;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:18px 16px 56px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+.badge-accent{background:var(--accent);color:#fff}
+.badge-chip{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:6px}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kpi{background:var(--subtle);border:1px solid var(--line);border-radius:7px;padding:11px 13px}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-family:var(--f-mono);font-size:17px;font-weight:650;margin-top:3px}
+.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--subtle)}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.active{background:var(--accent);color:#fff}
+.band-inputs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px}
+.band-inputs label{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.band-inputs input{width:68px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--subtle);color:var(--ink);font-family:var(--f-mono);font-size:13px;font-weight:600}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+h2{margin:0 0 10px;font-size:15px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--subtle);color:var(--muted);font-size:12px;font-weight:600}
+td.l,th.l{text-align:left}
+.cell-px{font-family:var(--f-mono);font-weight:650;font-size:13.5px}
+.cell-pct{display:block;font-family:var(--f-mono);font-size:11.5px;margin-top:1px}
+.pos{color:var(--pos)}
+.neg{color:var(--neg)}
+.hl-cell{background:var(--info-bg)}
+.chart-wrap{width:100%;overflow-x:auto}
+.pct-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+.pct-pill{background:var(--subtle);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.flag-list{display:flex;flex-direction:column;gap:7px}
+.flag{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:6px;font-size:12.5px}
+.flag-warn{background:var(--warn-bg);color:var(--warn)}
+.flag-info{background:var(--info-bg);color:var(--info)}
+.flag-tag{font-family:var(--f-mono);font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid currentColor;flex-shrink:0}
+@media (max-width:960px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}}
+@media (max-width:600px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-title">Alphabet (GOOGL) Forward Valuation Range · Bloomberg BQNT</span>
+  </div>
+  <button class="btn" id="themeBtn" type="button">深色模式</button>
+</header>
+
+<main class="wrap">
+  <!-- Project Introduction & Provenance -->
+  <section class="panel" style="display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span class="badge badge-accent">Built on Bloomberg BQNT</span>
+        <span style="font-size:15px;font-weight:700;">美股远期估值区间模型（Forward EPS × P/E Band · Alphabet / GOOGL 实盘示例）</span>
+      </div>
+      <span class="badge badge-chip num">数据截至日期：2026-11-13</span>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.65;color:var(--muted);">
+      <strong style="color:var(--ink);">项目简介：</strong>本项目基于 <strong style="color:var(--ink);">Bloomberg BQNT（BQuant）</strong> 平台与 BQL 数据引擎构建（核心字段采用与彭博终端一致的调整后一致预期 <code class="num">is_comp_eps_adjusted</code>），此处导出 <strong style="color:var(--ink);">Alphabet Inc. (GOOGL US Equity)</strong> 单公司实盘快照用于公开交互演示。核心框架为 <strong style="color:var(--ink);">Price = Consensus EPS (Low / Mean / High) × 12M Blended Forward P/E Band</strong>：支持切换 <strong style="color:var(--ink);">1Y / 3Y / 5Y</strong> 历史远期 P/E 回看窗口、手动微调 Low/Mid/High P/E 估值带实时重算 FY2026 / FY2027 3×3 情景目标价矩阵，并联动展示 5 年周度远期 P/E 历史轨迹、一致预期修正与数据可靠性审计提示。
+    </p>
+    <div style="font-size:11.5px;color:var(--muted);">
+      Built with Bloomberg BQNT &amp; BQL · Static single-name snapshot (GOOGL US Equity) · Data as of <span class="num">2026-11-13</span> · For methodology &amp; interactive demonstration only, not investment advice.
+    </div>
+  </section>
+
+  <!-- KPI Strip -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Interactive Controls -->
+  <section class="panel controls">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span style="font-size:12.5px;font-weight:600;color:var(--muted);">P/E 历史回看窗口：</span>
+      <div class="seg" id="lbSeg">
+        <button type="button" data-lb="1" class="active">1Y</button>
+        <button type="button" data-lb="3">3Y</button>
+        <button type="button" data-lb="5">5Y</button>
+      </div>
+    </div>
+
+    <div class="band-inputs">
+      <span style="font-weight:600;color:var(--muted);">估值带 (可手动微调)：</span>
+      <label>Low <input id="inLow" type="number" step="0.1"></label>
+      <label>Mid <input id="inMid" type="number" step="0.1"></label>
+      <label>High <input id="inHigh" type="number" step="0.1"></label>
+      <button class="btn" id="resetBand" type="button">重置为区间 Min/Med/Max</button>
+    </div>
+  </section>
+
+  <!-- 3x3 Scenario Matrices: FY1 & FY2 -->
+  <section class="grid-2">
+    <div class="panel">
+      <h2>
+        <span id="fy1Title">FY1 Scenario Matrix</span>
+        <span class="num" id="fy1Sub" style="font-size:12px;color:var(--muted);font-weight:500;"></span>
+      </h2>
+      <div style="overflow-x:auto;"><table id="fy1Table"></table></div>
+    </div>
+    <div class="panel">
+      <h2>
+        <span id="fy2Title">FY2 Scenario Matrix</span>
+        <span class="num" id="fy2Sub" style="font-size:12px;color:var(--muted);font-weight:500;"></span>
+      </h2>
+      <div style="overflow-x:auto;"><table id="fy2Table"></table></div>
+    </div>
+  </section>
+
+  <!-- Weekly Forward P/E History Chart -->
+  <section class="panel">
+    <h2>
+      <span>12M Blended Forward P/E 历史轨迹（周频实盘快照）</span>
+      <span class="num" id="chartSub" style="font-size:12px;color:var(--muted);font-weight:500;"></span>
+    </h2>
+    <div class="chart-wrap">
+      <svg id="peSvg" viewBox="0 0 980 270" style="width:100%;height:auto;display:block;"></svg>
+    </div>
+    <div class="pct-strip" id="pctStrip"></div>
+  </section>
+
+  <!-- Consensus Revisions & Data Reliability -->
+  <section class="grid-2">
+    <div class="panel">
+      <h2><span>一致预期摘要与 1M / 3M 修正（Adjusted EPS）</span></h2>
+      <div style="overflow-x:auto;"><table id="revTable"></table></div>
+    </div>
+    <div class="panel">
+      <h2><span>数据可靠性审计提示（BQNT Engine Checks）</span></h2>
+      <div class="flag-list" id="flagList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const D = {"ticker":"GOOGL","security":"GOOGL US Equity","company":"Alphabet Inc.","asof":"2026-11-13","fetched_at":"2026-11-13 00:42 UTC","ccy":"USD","px":298.7,"eps12":15.99,"pe_now":18.69,"pe_bbg":18.69,"next_earnings":"2027-02-04","lookbacks":{"1":{"n_weeks":53,"pe_mean":24.2828,"pe_std":2.7087,"pe_now_pctile":3.7736,"default_band":{"low":17.64,"mid":24.5,"high":29.63},"pcts":{"10":21.28,"25":22.3,"50":24.5,"75":26.23,"90":27.26},"start_date":"2025-11-14"},"3":{"n_weeks":157,"pe_mean":21.2484,"pe_std":3.1428,"pe_now_pctile":21.0191,"default_band":{"low":15.26,"mid":20.92,"high":29.63},"pcts":{"10":17.54,"25":18.98,"50":20.92,"75":23.34,"90":26.01},"start_date":"2023-11-17"},"5":{"n_weeks":261,"pe_mean":20.0766,"pe_std":3.2501,"pe_now_pctile":34.4828,"default_band":{"low":13.31,"mid":19.69,"high":29.63},"pcts":{"10":15.98,"25":17.76,"50":19.69,"75":21.88,"90":25.0},"start_date":"2021-11-19"}},"fy":{"1":{"label":"FY2026 (Dec-26)","n":37,"low":11.21,"mean":18.36,"median":19.53,"high":22.66,"dispersion_pct":62.4,"pe_on":16.27,"rev_1m":-2.09,"rev_3m":0.96},"2":{"label":"FY2027 (Dec-27)","n":36,"low":12.95,"mean":16.07,"median":15.96,"high":18.64,"dispersion_pct":35.4,"pe_on":18.59,"rev_1m":0.04,"rev_3m":0.66}},"quarters":[{"period":"","end":"2025-12-31","kind":"A","eps":2.63},{"period":"","end":"2026-03-31","kind":"A","eps":3.32},{"period":"","end":"2026-06-30","kind":"A","eps":3.5},{"period":"","end":"2026-09-30","kind":"A","eps":3.37},{"period":"","end":"2026-12-31","kind":"E","eps":3.53},{"period":"","end":"2027-03-31","kind":"E","eps":3.71},{"period":"","end":"2027-06-30","kind":"E","eps":4.01},{"period":"","end":"2027-09-30","kind":"E","eps":4.19}],"flags":[{"level":"warn","msg":"FY1: estimates dispersed, high-low = 62% of mean"},{"level":"warn","msg":"FY2 consensus below FY1: check for one-off items in FY1"},{"level":"warn","msg":"FY1 quarters sum differs from annual consensus by -25.3%"},{"level":"info","msg":"FY1 ends in 1.6 months: the 12M P/E band fits FY2 better"}],"hist":[{"d":"2021-11-19","px":148.93,"eps":6.182,"pe":24.09},{"d":"2021-11-26","px":142.18,"eps":6.196,"pe":22.95},{"d":"2021-12-03","px":142.0,"eps":6.211,"pe":22.86},{"d":"2021-12-10","px":148.0,"eps":6.225,"pe":23.77},{"d":"2021-12-17","px":141.72,"eps":6.24,"pe":22.71},{"d":"2021-12-24","px":146.92,"eps":6.254,"pe":23.49},{"d":"2021-12-31","px":144.85,"eps":6.258,"pe":23.15},{"d":"2022-01-07","px":137.02,"eps":6.262,"pe":21.88},{"d":"2022-01-14","px":139.48,"eps":6.294,"pe":22.16},{"d":"2022-01-21","px":130.35,"eps":6.344,"pe":20.55},{"d":"2022-01-28","px":133.35,"eps":6.204,"pe":21.5},{"d":"2022-02-04","px":143.29,"eps":6.446,"pe":22.23},{"d":"2022-02-11","px":134.28,"eps":6.458,"pe":20.79},{"d":"2022-02-18","px":130.4,"eps":6.473,"pe":20.15},{"d":"2022-02-25","px":134.46,"eps":6.487,"pe":20.73},{"d":"2022-03-04","px":131.91,"eps":6.501,"pe":20.29},{"d":"2022-03-11","px":129.87,"eps":6.524,"pe":19.91},{"d":"2022-03-18","px":136.13,"eps":6.515,"pe":20.89},{"d":"2022-03-25","px":141.67,"eps":6.531,"pe":21.69},{"d":"2022-04-01","px":140.15,"eps":6.546,"pe":21.41},{"d":"2022-04-08","px":133.29,"eps":6.545,"pe":20.36},{"d":"2022-04-15","px":126.73,"eps":6.551,"pe":19.35},{"d":"2022-04-22","px":119.64,"eps":6.596,"pe":18.14},{"d":"2022-04-29","px":114.11,"eps":6.556,"pe":17.4},{"d":"2022-05-06","px":115.75,"eps":6.571,"pe":17.61},{"d":"2022-05-13","px":116.05,"eps":6.574,"pe":17.65},{"d":"2022-05-20","px":108.91,"eps":6.589,"pe":16.53},{"d":"2022-05-27","px":112.32,"eps":6.605,"pe":17.01},{"d":"2022-06-03","px":114.54,"eps":6.626,"pe":17.29},{"d":"2022-06-10","px":111.16,"eps":6.641,"pe":16.74},{"d":"2022-06-17","px":107.14,"eps":6.601,"pe":16.23},{"d":"2022-06-24","px":117.97,"eps":6.615,"pe":17.83},{"d":"2022-07-01","px":108.74,"eps":6.621,"pe":16.42},{"d":"2022-07-08","px":119.35,"eps":6.62,"pe":18.03},{"d":"2022-07-15","px":111.78,"eps":6.627,"pe":16.87},{"d":"2022-07-22","px":107.9,"eps":6.577,"pe":16.4},{"d":"2022-07-29","px":116.32,"eps":6.391,"pe":18.2},{"d":"2022-08-05","px":117.47,"eps":6.395,"pe":18.37},{"d":"2022-08-12","px":121.68,"eps":6.373,"pe":19.09},{"d":"2022-08-19","px":117.21,"eps":6.396,"pe":18.33},{"d":"2022-08-26","px":110.34,"eps":6.418,"pe":17.19},{"d":"2022-09-02","px":107.85,"eps":6.441,"pe":16.74},{"d":"2022-09-09","px":110.65,"eps":6.464,"pe":17.12},{"d":"2022-09-16","px":102.8,"eps":6.487,"pe":15.85},{"d":"2022-09-23","px":98.74,"eps":6.51,"pe":15.17},{"d":"2022-09-30","px":95.65,"eps":6.382,"pe":14.99},{"d":"2022-10-07","px":98.68,"eps":6.394,"pe":15.43},{"d":"2022-10-14","px":96.56,"eps":6.394,"pe":15.1},{"d":"2022-10-21","px":101.13,"eps":6.353,"pe":15.92},{"d":"2022-10-28","px":96.29,"eps":6.275,"pe":15.35},{"d":"2022-11-04","px":86.58,"eps":6.298,"pe":13.75},{"d":"2022-11-11","px":96.41,"eps":6.314,"pe":15.27},{"d":"2022-11-18","px":97.43,"eps":6.338,"pe":15.37},{"d":"2022-11-25","px":97.46,"eps":6.366,"pe":15.31},{"d":"2022-12-02","px":100.44,"eps":6.391,"pe":15.72},{"d":"2022-12-09","px":92.83,"eps":6.414,"pe":14.47},{"d":"2022-12-16","px":90.26,"eps":6.436,"pe":14.02},{"d":"2022-12-23","px":89.23,"eps":6.556,"pe":13.61},{"d":"2022-12-30","px":88.23,"eps":6.581,"pe":13.41},{"d":"2023-01-06","px":87.34,"eps":6.564,"pe":13.31},{"d":"2023-01-13","px":92.12,"eps":6.396,"pe":14.4},{"d":"2023-01-20","px":98.02,"eps":6.376,"pe":15.37},{"d":"2023-01-27","px":99.37,"eps":6.33,"pe":15.7},{"d":"2023-02-03","px":104.78,"eps":5.918,"pe":17.71},{"d":"2023-02-10","px":94.57,"eps":5.994,"pe":15.78},{"d":"2023-02-17","px":94.35,"eps":5.811,"pe":16.24},{"d":"2023-02-24","px":89.13,"eps":5.828,"pe":15.29},{"d":"2023-03-03","px":93.65,"eps":5.862,"pe":15.98},{"d":"2023-03-10","px":90.63,"eps":5.903,"pe":15.35},{"d":"2023-03-17","px":101.62,"eps":5.92,"pe":17.16},{"d":"2023-03-24","px":105.44,"eps":5.938,"pe":17.76},{"d":"2023-03-31","px":103.73,"eps":5.987,"pe":17.33},{"d":"2023-04-07","px":108.42,"eps":5.996,"pe":18.08},{"d":"2023-04-14","px":108.87,"eps":6.006,"pe":18.13},{"d":"2023-04-21","px":105.41,"eps":5.991,"pe":17.6},{"d":"2023-04-28","px":107.34,"eps":6.28,"pe":17.09},{"d":"2023-05-05","px":105.57,"eps":6.265,"pe":16.85},{"d":"2023-05-12","px":117.51,"eps":6.302,"pe":18.65},{"d":"2023-05-19","px":122.76,"eps":6.313,"pe":19.45},{"d":"2023-05-26","px":124.61,"eps":6.33,"pe":19.69},{"d":"2023-06-02","px":124.67,"eps":6.336,"pe":19.68},{"d":"2023-06-09","px":122.23,"eps":6.336,"pe":19.29},{"d":"2023-06-16","px":123.53,"eps":6.347,"pe":19.46},{"d":"2023-06-23","px":122.34,"eps":6.359,"pe":19.24},{"d":"2023-06-30","px":119.7,"eps":6.36,"pe":18.82},{"d":"2023-07-07","px":119.48,"eps":6.371,"pe":18.75},{"d":"2023-07-14","px":125.42,"eps":6.362,"pe":19.71},{"d":"2023-07-21","px":120.02,"eps":6.264,"pe":19.16},{"d":"2023-07-28","px":132.58,"eps":6.609,"pe":20.06},{"d":"2023-08-04","px":128.11,"eps":6.595,"pe":19.42},{"d":"2023-08-11","px":129.56,"eps":6.634,"pe":19.53},{"d":"2023-08-18","px":127.46,"eps":6.65,"pe":19.17},{"d":"2023-08-25","px":129.88,"eps":6.629,"pe":19.59},{"d":"2023-09-01","px":135.66,"eps":6.541,"pe":20.74},{"d":"2023-09-08","px":136.38,"eps":6.56,"pe":20.79},{"d":"2023-09-15","px":137.4,"eps":6.576,"pe":20.89},{"d":"2023-09-22","px":130.25,"eps":6.591,"pe":19.76},{"d":"2023-09-29","px":130.86,"eps":6.611,"pe":19.79},{"d":"2023-10-06","px":137.58,"eps":6.63,"pe":20.75},{"d":"2023-10-13","px":137.36,"eps":6.777,"pe":20.27},{"d":"2023-10-20","px":135.6,"eps":6.822,"pe":19.88},{"d":"2023-10-27","px":122.17,"eps":6.892,"pe":17.73},{"d":"2023-11-03","px":129.1,"eps":6.915,"pe":18.67},{"d":"2023-11-10","px":132.59,"eps":6.94,"pe":19.1},{"d":"2023-11-17","px":135.31,"eps":7.059,"pe":19.17},{"d":"2023-11-24","px":136.69,"eps":7.077,"pe":19.31},{"d":"2023-12-01","px":131.86,"eps":7.095,"pe":18.58},{"d":"2023-12-08","px":134.99,"eps":7.114,"pe":18.98},{"d":"2023-12-15","px":132.6,"eps":7.132,"pe":18.59},{"d":"2023-12-22","px":141.49,"eps":7.109,"pe":19.9},{"d":"2023-12-29","px":139.69,"eps":7.228,"pe":19.33},{"d":"2024-01-05","px":135.73,"eps":7.232,"pe":18.77},{"d":"2024-01-12","px":142.65,"eps":7.266,"pe":19.63},{"d":"2024-01-19","px":146.38,"eps":7.248,"pe":20.2},{"d":"2024-01-26","px":152.19,"eps":7.282,"pe":20.9},{"d":"2024-02-02","px":142.38,"eps":7.414,"pe":19.2},{"d":"2024-02-09","px":149.0,"eps":7.432,"pe":20.05},{"d":"2024-02-16","px":140.52,"eps":7.45,"pe":18.86},{"d":"2024-02-23","px":143.96,"eps":7.468,"pe":19.28},{"d":"2024-03-01","px":137.14,"eps":7.381,"pe":18.58},{"d":"2024-03-08","px":135.41,"eps":7.358,"pe":18.4},{"d":"2024-03-15","px":141.18,"eps":7.375,"pe":19.14},{"d":"2024-03-22","px":150.77,"eps":7.404,"pe":20.36},{"d":"2024-03-29","px":150.93,"eps":7.42,"pe":20.34},{"d":"2024-04-05","px":152.5,"eps":7.437,"pe":20.51},{"d":"2024-04-12","px":157.73,"eps":7.443,"pe":21.19},{"d":"2024-04-19","px":154.09,"eps":7.616,"pe":20.23},{"d":"2024-04-26","px":171.95,"eps":7.841,"pe":21.93},{"d":"2024-05-03","px":167.24,"eps":7.868,"pe":21.26},{"d":"2024-05-10","px":168.65,"eps":7.894,"pe":21.36},{"d":"2024-05-17","px":176.06,"eps":8.294,"pe":21.23},{"d":"2024-05-24","px":174.99,"eps":8.291,"pe":21.11},{"d":"2024-05-31","px":172.5,"eps":8.312,"pe":20.75},{"d":"2024-06-07","px":174.46,"eps":8.333,"pe":20.94},{"d":"2024-06-14","px":176.79,"eps":8.354,"pe":21.16},{"d":"2024-06-21","px":179.63,"eps":8.375,"pe":21.45},{"d":"2024-06-28","px":182.15,"eps":8.285,"pe":21.99},{"d":"2024-07-05","px":190.6,"eps":8.305,"pe":22.95},{"d":"2024-07-12","px":185.07,"eps":8.327,"pe":22.23},{"d":"2024-07-19","px":177.66,"eps":8.451,"pe":21.02},{"d":"2024-07-26","px":167.0,"eps":8.253,"pe":20.24},{"d":"2024-08-02","px":166.66,"eps":8.271,"pe":20.15},{"d":"2024-08-09","px":163.67,"eps":8.245,"pe":19.85},{"d":"2024-08-16","px":162.96,"eps":8.261,"pe":19.73},{"d":"2024-08-23","px":165.62,"eps":8.314,"pe":19.92},{"d":"2024-08-30","px":163.38,"eps":8.333,"pe":19.61},{"d":"2024-09-06","px":150.92,"eps":8.501,"pe":17.75},{"d":"2024-09-13","px":157.46,"eps":8.522,"pe":18.48},{"d":"2024-09-20","px":163.59,"eps":8.538,"pe":19.16},{"d":"2024-09-27","px":163.95,"eps":8.559,"pe":19.16},{"d":"2024-10-04","px":167.06,"eps":8.579,"pe":19.47},{"d":"2024-10-11","px":163.24,"eps":8.637,"pe":18.9},{"d":"2024-10-18","px":163.42,"eps":8.815,"pe":18.54},{"d":"2024-10-25","px":165.27,"eps":8.908,"pe":18.55},{"d":"2024-11-01","px":171.29,"eps":8.853,"pe":19.35},{"d":"2024-11-08","px":178.35,"eps":8.937,"pe":19.96},{"d":"2024-11-15","px":172.49,"eps":8.917,"pe":19.34},{"d":"2024-11-22","px":164.76,"eps":9.005,"pe":18.3},{"d":"2024-11-29","px":168.95,"eps":9.029,"pe":18.71},{"d":"2024-12-06","px":174.71,"eps":9.052,"pe":19.3},{"d":"2024-12-13","px":189.82,"eps":9.075,"pe":20.92},{"d":"2024-12-20","px":191.41,"eps":9.103,"pe":21.03},{"d":"2024-12-27","px":192.76,"eps":9.128,"pe":21.12},{"d":"2025-01-03","px":191.79,"eps":9.096,"pe":21.08},{"d":"2025-01-10","px":192.04,"eps":9.201,"pe":20.87},{"d":"2025-01-17","px":196.0,"eps":9.205,"pe":21.29},{"d":"2025-01-24","px":200.21,"eps":9.225,"pe":21.7},{"d":"2025-01-31","px":204.02,"eps":9.312,"pe":21.91},{"d":"2025-02-07","px":185.34,"eps":9.253,"pe":20.03},{"d":"2025-02-14","px":185.23,"eps":9.26,"pe":20.0},{"d":"2025-02-21","px":179.66,"eps":9.231,"pe":19.46},{"d":"2025-02-28","px":170.28,"eps":9.194,"pe":18.52},{"d":"2025-03-07","px":173.86,"eps":9.205,"pe":18.89},{"d":"2025-03-14","px":165.49,"eps":9.206,"pe":17.98},{"d":"2025-03-21","px":163.99,"eps":9.174,"pe":17.87},{"d":"2025-03-28","px":154.33,"eps":9.203,"pe":16.77},{"d":"2025-04-04","px":145.6,"eps":9.189,"pe":15.85},{"d":"2025-04-11","px":157.14,"eps":9.093,"pe":17.28},{"d":"2025-04-18","px":151.16,"eps":9.036,"pe":16.73},{"d":"2025-04-25","px":161.96,"eps":9.439,"pe":17.16},{"d":"2025-05-02","px":164.03,"eps":9.447,"pe":17.36},{"d":"2025-05-09","px":152.75,"eps":9.832,"pe":15.54},{"d":"2025-05-16","px":166.19,"eps":9.752,"pe":17.04},{"d":"2025-05-23","px":168.47,"eps":9.86,"pe":17.09},{"d":"2025-05-30","px":171.74,"eps":9.863,"pe":17.41},{"d":"2025-06-06","px":173.68,"eps":9.853,"pe":17.63},{"d":"2025-06-13","px":174.67,"eps":10.882,"pe":16.05},{"d":"2025-06-20","px":166.64,"eps":10.917,"pe":15.26},{"d":"2025-06-27","px":178.53,"eps":10.991,"pe":16.24},{"d":"2025-07-04","px":179.53,"eps":10.742,"pe":16.71},{"d":"2025-07-11","px":180.19,"eps":10.749,"pe":16.76},{"d":"2025-07-18","px":185.06,"eps":10.859,"pe":17.04},{"d":"2025-07-25","px":193.18,"eps":10.471,"pe":18.45},{"d":"2025-08-01","px":189.13,"eps":10.484,"pe":18.04},{"d":"2025-08-08","px":201.42,"eps":10.601,"pe":19.0},{"d":"2025-08-15","px":203.9,"eps":10.586,"pe":19.26},{"d":"2025-08-22","px":206.09,"eps":10.61,"pe":19.42},{"d":"2025-08-29","px":212.91,"eps":10.62,"pe":20.05},{"d":"2025-09-05","px":235.0,"eps":10.575,"pe":22.22},{"d":"2025-09-12","px":240.8,"eps":10.583,"pe":22.75},{"d":"2025-09-19","px":254.72,"eps":10.599,"pe":24.03},{"d":"2025-09-26","px":246.54,"eps":10.61,"pe":23.24},{"d":"2025-10-03","px":245.35,"eps":10.659,"pe":23.02},{"d":"2025-10-10","px":236.57,"eps":10.814,"pe":21.88},{"d":"2025-10-17","px":253.3,"eps":10.833,"pe":23.38},{"d":"2025-10-24","px":259.92,"eps":10.811,"pe":24.04},{"d":"2025-10-31","px":281.19,"eps":11.126,"pe":25.27},{"d":"2025-11-07","px":278.83,"eps":11.149,"pe":25.01},{"d":"2025-11-14","px":276.41,"eps":11.844,"pe":23.34},{"d":"2025-11-21","px":299.66,"eps":11.985,"pe":25.0},{"d":"2025-11-28","px":320.18,"eps":11.959,"pe":26.77},{"d":"2025-12-05","px":321.27,"eps":11.937,"pe":26.91},{"d":"2025-12-12","px":309.29,"eps":11.942,"pe":25.9},{"d":"2025-12-19","px":307.16,"eps":12.021,"pe":25.55},{"d":"2025-12-26","px":313.51,"eps":12.06,"pe":26.0},{"d":"2026-01-02","px":315.15,"eps":12.104,"pe":26.04},{"d":"2026-01-09","px":328.57,"eps":12.272,"pe":26.77},{"d":"2026-01-16","px":330.0,"eps":12.351,"pe":26.72},{"d":"2026-01-23","px":327.93,"eps":12.297,"pe":26.67},{"d":"2026-01-30","px":338.0,"eps":12.362,"pe":27.34},{"d":"2026-02-06","px":322.86,"eps":12.435,"pe":25.96},{"d":"2026-02-13","px":305.72,"eps":12.481,"pe":24.5},{"d":"2026-02-20","px":314.98,"eps":12.528,"pe":25.14},{"d":"2026-02-27","px":311.76,"eps":12.565,"pe":24.81},{"d":"2026-03-06","px":298.52,"eps":12.793,"pe":23.34},{"d":"2026-03-13","px":302.28,"eps":12.846,"pe":23.53},{"d":"2026-03-20","px":301.0,"eps":12.899,"pe":23.33},{"d":"2026-03-27","px":274.34,"eps":12.952,"pe":21.18},{"d":"2026-04-03","px":295.77,"eps":12.956,"pe":22.83},{"d":"2026-04-10","px":317.24,"eps":12.982,"pe":24.44},{"d":"2026-04-17","px":341.68,"eps":13.028,"pe":26.23},{"d":"2026-04-24","px":344.4,"eps":13.081,"pe":26.33},{"d":"2026-05-01","px":385.69,"eps":13.499,"pe":28.57},{"d":"2026-05-08","px":400.8,"eps":13.527,"pe":29.63},{"d":"2026-05-15","px":396.78,"eps":13.586,"pe":29.2},{"d":"2026-05-22","px":382.97,"eps":13.742,"pe":27.87},{"d":"2026-05-29","px":380.34,"eps":13.806,"pe":27.55},{"d":"2026-06-05","px":368.53,"eps":13.88,"pe":26.55},{"d":"2026-06-12","px":359.68,"eps":14.08,"pe":25.55},{"d":"2026-06-19","px":368.03,"eps":14.119,"pe":26.07},{"d":"2026-06-26","px":337.39,"eps":14.17,"pe":23.81},{"d":"2026-07-03","px":359.91,"eps":14.201,"pe":25.34},{"d":"2026-07-10","px":357.18,"eps":14.269,"pe":25.03},{"d":"2026-07-17","px":346.77,"eps":14.317,"pe":24.22},{"d":"2026-07-24","px":319.74,"eps":14.723,"pe":21.72},{"d":"2026-07-31","px":356.13,"eps":14.949,"pe":23.82},{"d":"2026-08-07","px":354.3,"eps":15.154,"pe":23.38},{"d":"2026-08-14","px":345.9,"eps":15.201,"pe":22.75},{"d":"2026-08-21","px":344.82,"eps":15.254,"pe":22.6},{"d":"2026-08-28","px":346.59,"eps":15.539,"pe":22.3},{"d":"2026-09-04","px":338.46,"eps":15.593,"pe":21.71},{"d":"2026-09-11","px":338.5,"eps":15.644,"pe":21.64},{"d":"2026-09-18","px":349.54,"eps":15.715,"pe":22.24},{"d":"2026-09-25","px":343.92,"eps":15.768,"pe":21.81},{"d":"2026-10-02","px":343.5,"eps":15.823,"pe":21.71},{"d":"2026-10-09","px":351.66,"eps":16.053,"pe":21.91},{"d":"2026-10-16","px":340.59,"eps":16.07,"pe":21.19},{"d":"2026-10-23","px":320.21,"eps":16.115,"pe":19.87},{"d":"2026-10-30","px":279.84,"eps":15.868,"pe":17.64},{"d":"2026-11-06","px":284.78,"eps":15.836,"pe":17.98},{"d":"2026-11-13","px":298.7,"eps":15.985,"pe":18.69}]};
+let curLb = "1";
+let band = { ...D.lookbacks["1"].default_band };
+
+function fmtPct(v) {
+  if (v === null || v === undefined || !isFinite(v)) return "—";
+  return (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
+}
+
+function renderKpis() {
+  const lb = D.lookbacks[curLb];
+  const impliedEpsMid = D.px / band.mid;
+  const kpis = [
+    { k: "Spot Price", v: "$" + D.px.toFixed(2), s: D.security },
+    { k: "12M Fwd EPS", v: "$" + D.eps12.toFixed(2), s: "is_comp_eps_adjusted" },
+    { k: "Current Fwd P/E", v: D.pe_now.toFixed(2) + "x", s: "BBG: " + D.pe_bbg.toFixed(2) + "x" },
+    { k: curLb + "Y P/E Percentile", v: lb.pe_now_pctile.toFixed(1) + "%", s: lb.n_weeks + " weekly obs" },
+    { k: "Implied EPS @ Mid", v: "$" + impliedEpsMid.toFixed(2), s: "at " + band.mid.toFixed(1) + "x Mid P/E" },
+    { k: "Next Earnings", v: D.next_earnings || "—", s: "Data as of " + D.asof }
+  ];
+  document.getElementById("kpiGrid").innerHTML = kpis.map(x => `
+    <div class="kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="s">${x.s}</div></div>
+  `).join("");
+}
+
+function renderMatrix(fyKey, tableId, titleId, subId) {
+  const f = D.fy[fyKey];
+  if (!f) return;
+  document.getElementById(titleId).textContent = `${f.label} · 3×3 估值矩阵`;
+  document.getElementById(subId).textContent = `Consensus $${f.mean.toFixed(2)} (${f.n} est) · P/E ${f.pe_on.toFixed(2)}x`;
+  const rows = [
+    { name: `Low EPS ($${f.low.toFixed(2)})`, eps: f.low, isMid: false },
+    { name: `Consensus ($${f.mean.toFixed(2)})`, eps: f.mean, isMid: true },
+    { name: `High EPS ($${f.high.toFixed(2)})`, eps: f.high, isMid: false }
+  ];
+  const cols = [
+    { name: `Low P/E (${band.low.toFixed(1)}x)`, pe: band.low, isMid: false },
+    { name: `Mid P/E (${band.mid.toFixed(1)}x)`, pe: band.mid, isMid: true },
+    { name: `High P/E (${band.high.toFixed(1)}x)`, pe: band.high, isMid: false }
+  ];
+  let html = `<thead><tr><th class="l">EPS \\ P/E</th>${cols.map(c => `<th>${c.name}</th>`).join("")}</tr></thead><tbody>`;
+  rows.forEach(r => {
+    html += `<tr><td class="l" style="font-weight:${r.isMid ? 650 : 500}">${r.name}</td>`;
+    cols.forEach(c => {
+      const target = r.eps * c.pe;
+      const pct = (target / D.px - 1) * 100;
+      const cls = pct >= 0 ? "pos" : "neg";
+      const hl = r.isMid && c.isMid ? "hl-cell" : "";
+      html += `<td class="${hl}"><span class="cell-px">$${target.toFixed(2)}</span><span class="cell-pct ${cls}">${fmtPct(pct)}</span></td>`;
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody>`;
+  document.getElementById(tableId).innerHTML = html;
+}
+
+function renderChart() {
+  const lb = D.lookbacks[curLb];
+  const data = lb.start_date ? D.hist.filter(x => x.d >= lb.start_date) : D.hist;
+  document.getElementById("chartSub").textContent = `${data[0]?.d || ""} → ${data[data.length - 1]?.d || ""} · Mean ${lb.pe_mean.toFixed(2)}x · Std ${lb.pe_std.toFixed(2)}x`;
+
+  const W = 980, H = 270, padL = 48, padR = 72, padT = 18, padB = 28;
+  const vals = [...data.map(x => x.pe), band.low, band.mid, band.high, D.pe_now];
+  const minV = Math.floor(Math.min(...vals) - 1);
+  const maxV = Math.ceil(Math.max(...vals) + 1);
+  const xScale = i => padL + (i / Math.max(data.length - 1, 1)) * (W - padL - padR);
+  const yScale = v => padT + ((maxV - v) / Math.max(maxV - minV, 1)) * (H - padT - padB);
+
+  let svg = "";
+  // Shaded band
+  const yHi = yScale(band.high), yLo = yScale(band.low);
+  svg += `<rect x="${padL}" y="${Math.min(yHi, yLo)}" width="${W - padL - padR}" height="${Math.abs(yLo - yHi)}" fill="var(--accent)" opacity="0.09" />`;
+
+  // Horizontal grid
+  for (let i = 0; i <= 4; i++) {
+    const v = minV + ((maxV - minV) * i) / 4;
+    const y = yScale(v);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid)" stroke-width="1" />`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="11" font-family="monospace">${v.toFixed(1)}x</text>`;
+  }
+
+  // Band lines
+  [
+    { v: band.high, lbl: `Hi ${band.high.toFixed(1)}x`, col: "var(--neg)", dash: "4 4" },
+    { v: band.mid,  lbl: `Mid ${band.mid.toFixed(1)}x`, col: "var(--accent)", dash: "5 4" },
+    { v: band.low,  lbl: `Lo ${band.low.toFixed(1)}x`, col: "var(--pos)", dash: "4 4" },
+    { v: D.pe_now,  lbl: `Now ${D.pe_now.toFixed(1)}x`, col: "var(--warn)", dash: "" }
+  ].forEach(line => {
+    const y = yScale(line.v);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${line.col}" stroke-width="${line.dash ? 1.2 : 1.6}" stroke-dasharray="${line.dash}" />`;
+    svg += `<text x="${W - padR + 6}" y="${y + 3.5}" fill="${line.col}" font-size="10.5" font-weight="600" font-family="monospace">${line.lbl}</text>`;
+  });
+
+  // P/E polyline
+  const pts = data.map((pt, i) => `${xScale(i).toFixed(1)},${yScale(pt.pe).toFixed(1)}`).join(" ");
+  svg += `<polyline fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round" points="${pts}" />`;
+
+  // X ticks
+  const step = Math.max(1, Math.floor(data.length / 6));
+  data.forEach((pt, i) => {
+    if (i % step === 0 || i === data.length - 1) {
+      svg += `<text x="${xScale(i)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${pt.d.slice(0, 7)}</text>`;
+    }
+  });
+  document.getElementById("peSvg").innerHTML = svg;
+
+  // Percentile pills
+  const p = lb.pcts;
+  document.getElementById("pctStrip").innerHTML = Object.keys(p).map(k =>
+    `<span class="pct-pill num">P${k}: <strong>${p[k].toFixed(2)}x</strong></span>`
+  ).join("");
+}
+
+function renderStaticTables() {
+  const f1 = D.fy["1"], f2 = D.fy["2"];
+  const rows = [f1, f2].filter(Boolean);
+  document.getElementById("revTable").innerHTML = `
+    <thead><tr><th class="l">Fiscal Year</th><th>#Est</th><th>Low / Mean / High</th><th>Dispersion</th><th>1M Rev</th><th>3M Rev</th></tr></thead>
+    <tbody>
+      ${rows.map(r => `
+        <tr>
+          <td class="l" style="font-weight:600">${r.label}</td>
+          <td class="num">${r.n}</td>
+          <td class="num">$${r.low.toFixed(2)} / <strong>$${r.mean.toFixed(2)}</strong> / $${r.high.toFixed(2)}</td>
+          <td class="num">${r.dispersion_pct}%</td>
+          <td class="num ${r.rev_1m >= 0 ? 'pos' : 'neg'}">${fmtPct(r.rev_1m)}</td>
+          <td class="num ${r.rev_3m >= 0 ? 'pos' : 'neg'}">${fmtPct(r.rev_3m)}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  document.getElementById("flagList").innerHTML = D.flags.map(fl => `
+    <div class="flag ${fl.level === 'info' ? 'flag-info' : 'flag-warn'}">
+      <span class="flag-tag">${fl.level.toUpperCase()}</span>
+      <span>${fl.msg}</span>
+    </div>
+  `).join("");
+}
+
+function syncInputs() {
+  document.getElementById("inLow").value = band.low.toFixed(2);
+  document.getElementById("inMid").value = band.mid.toFixed(2);
+  document.getElementById("inHigh").value = band.high.toFixed(2);
+}
+
+function renderAll() {
+  renderKpis();
+  renderMatrix("1", "fy1Table", "fy1Title", "fy1Sub");
+  renderMatrix("2", "fy2Table", "fy2Title", "fy2Sub");
+  renderChart();
+}
+
+document.getElementById("lbSeg").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-lb]");
+  if (!btn) return;
+  curLb = btn.getAttribute("data-lb");
+  document.querySelectorAll("#lbSeg button").forEach(b => b.classList.toggle("active", b === btn));
+  band = { ...D.lookbacks[curLb].default_band };
+  syncInputs();
+  renderAll();
+});
+
+["inLow", "inMid", "inHigh"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    const lo = parseFloat(document.getElementById("inLow").value);
+    const md = parseFloat(document.getElementById("inMid").value);
+    const hi = parseFloat(document.getElementById("inHigh").value);
+    if (isFinite(lo) && lo > 0) band.low = lo;
+    if (isFinite(md) && md > 0) band.mid = md;
+    if (isFinite(hi) && hi > 0) band.high = hi;
+    renderAll();
+  });
+});
+
+document.getElementById("resetBand").addEventListener("click", () => {
+  band = { ...D.lookbacks[curLb].default_band };
+  syncInputs();
+  renderAll();
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "浅色模式" : "深色模式";
+});
+
+syncInputs();
+renderStaticTables();
+renderAll();
+</script>
+<script src="/reports/report-tracker.js"></script>
+</body>
+</html>

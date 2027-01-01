@@ -98,18 +98,18 @@ export const REPORTS: ReportItem[] = [
     }
   },
   {
-    id: 'googl-bqnt-report',
-    href: '/reports/googl-bqnt-report.html',
-    date: '2026-12',
-    tags: ['HTML Report', 'BQNT', 'GOOGL', 'Valuation'],
-    format: 'Interactive HTML',
+    id: 'googl-valuation',
+    href: '/reports/googl-valuation.html',
+    date: 'Data as of 2026-11-13',
+    tags: ['Bloomberg BQNT', 'BQL', 'GOOGL', 'Valuation', 'EPS × P/E'],
+    format: 'Bloomberg BQNT · Interactive HTML',
     zh: {
-      title: 'Alphabet (GOOGL) 估值与支撑压力位综合研究报告（BQNT 快照版）',
-      summary: '独立交互式 HTML 最终报告，手机微信端直接全屏流畅阅读，内含估值区间结论、同业对比表与关键点位图谱。'
+      title: 'Alphabet (GOOGL) 远期估值区间交互模型（Forward EPS × P/E Band · Bloomberg BQNT 项目）',
+      summary: '【Bloomberg BQNT 出品 · 数据截至 2026-11-13】基于 Bloomberg BQNT（BQuant）与 BQL 调整后一致预期（is_comp_eps_adjusted）构建，以 GOOGL 实盘快照演示：支持 1Y/3Y/5Y 远期 P/E 窗口切换、手动调节估值带实时重算 FY2026/FY2027 3×3 目标价矩阵，含 261 周历史 P/E 曲线、一致预期修正与可靠性审计提示。'
     },
     en: {
-      title: 'Alphabet (GOOGL) Valuation & Technical Levels Report (BQNT Snapshot)',
-      summary: 'Standalone interactive HTML research deliverable optimized for mobile & WeChat reading—featuring valuation bands, peer comps, and technical zones.'
+      title: 'Alphabet (GOOGL) Forward Valuation Range (EPS × P/E Band · Built on Bloomberg BQNT)',
+      summary: '[Built on Bloomberg BQNT · Data as of 2026-11-13] Built on Bloomberg BQuant (BQNT) with BQL adjusted consensus EPS (is_comp_eps_adjusted). Interactive GOOGL snapshot with 1Y/3Y/5Y P/E lookback toggles, live-editable P/E bands for FY2026/FY2027 3×3 scenario matrices, 261-week forward P/E history, revisions, and reliability flags.'
     }
   }
 ];
