@@ -68,6 +68,21 @@ export const DEMOS: DemoItem[] = [
 
 export const REPORTS: ReportItem[] = [
   {
+    id: 'fed-rate-cycles-1990-2026',
+    href: '/reports/fed-rate-cycles-1990-2026.html',
+    date: '2026-12',
+    tags: ['US Macro', 'FOMC', 'Cross-Asset', 'ASKB', 'HTML Report'],
+    format: 'Interactive HTML',
+    zh: {
+      title: '1990年代至今美联储15阶段加降息周期全复盘：本土传导链条、大类资产轮动与全球政策博弈',
+      summary: '基于 Bloomberg ASKB (US Macro) 与 FOMC/FRED 官方档案的37年全周期实证：含15阶段 FOMC 日级筛选矩阵、22窗口六大类资产量化实证、全球五大经济体溢出与2026年底沃什重启加息定格。'
+    },
+    en: {
+      title: 'Fed Rate Cycles Since 1990 (15 Phases): US Transmission, Cross-Asset Rotation & Global Spillovers',
+      summary: '37-year empirical review built on Bloomberg ASKB (US Macro) and FOMC/FRED archives—featuring interactive 15-phase FOMC filters, 22-window cross-asset returns, and late-2026 global policy divergence.'
+    }
+  },
+  {
     id: 'googl-bqnt-report',
     href: '/reports/googl-bqnt-report.html',
     date: '2026-12',

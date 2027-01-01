@@ -4,8 +4,8 @@ export const SITE_META = {
   owner: 'Yang Wang',
   roleEn: 'Bloomberg Market Specialist',
   roleZh: 'Bloomberg Market Specialist · 彭博市场专家',
-  email: 'yang.wang@example.com',
-  linkedin: 'https://www.linkedin.com',
+  email: 'ywang2242@bloomberg.net',
+  linkedin: 'https://www.linkedin.com/in/yang-wang-70265927/',
   github: 'https://github.com'
 };
 

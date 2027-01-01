@@ -1,6 +1,6 @@
 // Drop <script src="/reports/report-tracker.js"></script> into any standalone HTML report
 // placed in public/reports/ to get:
-// 1. A clean mobile-friendly floating "Back to Site" bar (great for WeChat WebView)
+// 1. A clean mobile-friendly "Back to Site" button (integrates into .topbar-left if present, or adds a sticky bar)
 // 2. Automatic UUID visit logging to /api/visit using the saved localStorage ID
 
 (function () {
@@ -27,12 +27,24 @@
     }
   } catch (_) {}
 
-  // Inject minimalist floating return bar
+  // If the report already has a .topbar-left (like coss-ui reports), inject a crisp back button seamlessly
+  const existingTopbarLeft = document.querySelector('.topbar-left');
+  if (existingTopbarLeft) {
+    const backLink = document.createElement('a');
+    backLink.href = '/zh/reports/';
+    backLink.textContent = '← 返回主站';
+    backLink.style.cssText =
+      'display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--border, #e4e4e7);background:var(--bg-subtle, #fafafa);color:var(--text, #09090b);text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;';
+    existingTopbarLeft.prepend(backLink);
+    return;
+  }
+
+  // Otherwise inject minimalist sticky return bar
   const bar = document.createElement('div');
   bar.style.cssText =
     'position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(250,250,250,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:#18181b;';
   bar.innerHTML =
     '<a href="/zh/reports/" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#09090b;font-weight:600;">← 返回 Yang Wang 主站</a>' +
-    '<span style="font-size:11px;color:#71717a;">Standalone HTML Report · BQNT</span>';
+    '<span style="font-size:11px;color:#71717a;">Standalone HTML Report</span>';
   document.body.prepend(bar);
 })();

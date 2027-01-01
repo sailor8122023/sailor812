@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1990年代至今美联储15阶段加降息周期全复盘：本土传导链条、大类资产轮动与全球政策博弈</title>
+  <style>
+    /* ==========================================================================
+       coss-ui 极简生产级设计系统 (纯原生 CSS 变量，零外部依赖)
+       ========================================================================== */
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --bg-muted: #f4f4f5;
+      --bg-hover: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      /* 克制语义色 */
+      --success-text: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+
+      --destructive-text: #b91c1c;
+      --destructive-bg: #fef2f2;
+      --destructive-border: #fecaca;
+
+      --warning-text: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+
+      --info-text: #3730a3;
+      --info-bg: #eef2ff;
+      --info-border: #c7d2fe;
+
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --sidebar-width: 260px;
+      --topbar-height: 56px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-subtle: #111113;
+      --bg-muted: #18181b;
+      --bg-hover: #27272a;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+
+      --success-text: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.28);
+
+      --destructive-text: #f87171;
+      --destructive-bg: rgba(239, 68, 68, 0.12);
+      --destructive-border: rgba(239, 68, 68, 0.28);
+
+      --warning-text: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(245, 158, 11, 0.28);
+
+      --info-text: #818cf8;
+      --info-bg: rgba(99, 102, 241, 0.12);
+      --info-border: rgba(99, 102, 241, 0.28);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-height) + 20px);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* 数字强制等宽对齐 */
+    .num, td, th, .kpi-value, .badge-mono {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    /* ==========================================================================
+       顶部精简工具栏
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--topbar-height);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .topbar-brand {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 通用按钮与徽章 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .badge-success {
+      color: var(--success-text);
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .badge-destructive {
+      color: var(--destructive-text);
+      background: var(--destructive-bg);
+      border-color: var(--destructive-border);
+    }
+
+    .badge-warning {
+      color: var(--warning-text);
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .badge-info {
+      color: var(--info-text);
+      background: var(--info-bg);
+      border-color: var(--info-border);
+    }
+
+    /* ==========================================================================
+       主布局：左侧固定目录 + 右侧阅读区
+       ========================================================================== */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - var(--topbar-height));
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      position: sticky;
+      top: var(--topbar-height);
+      height: calc(100vh - var(--topbar-height));
+      overflow-y: auto;
+      background: var(--bg-subtle);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 10px 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.4;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .toc-link.active {
+      background: var(--bg-muted);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: inset 2px 0 0 var(--text);
+    }
+
+    .toc-sub {
+      padding-left: 22px;
+      font-size: 12.2px;
+      color: var(--text-muted);
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 32px 36px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    /* ==========================================================================
+       报告头部与章节标题
+       ========================================================================== */
+    .report-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .report-title {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .report-subtitle {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    section.module {
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    h2.section-title {
+      margin: 0 0 18px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3.subsection-title {
+      margin: 26px 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       KPI 概览卡片组
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .kpi-note {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       通用卡片、高亮框与网格
+       ========================================================================== */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-subtle {
+      background: var(--bg-subtle);
+    }
+
+    .lead-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .alert-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--warning-text);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+    }
+
+    .clean-list li {
+      margin-bottom: 8px;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       四层传导时滞可视化流程图
+       ========================================================================== */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+      position: relative;
+    }
+
+    .flow-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .flow-step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .flow-lag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .flow-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .flow-desc {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .flow-callout {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--destructive-bg);
+      border: 1px solid var(--destructive-border);
+      color: var(--destructive-text);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       Segmented Control 筛选器 & Tabs 标签页
+       ========================================================================== */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--text);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       表格样式
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      margin: 12px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.6px;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-subtle);
+    }
+
+    tr.hidden-row {
+      display: none;
+    }
+
+    .val-pos {
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .val-neg {
+      color: var(--destructive-text);
+      font-weight: 600;
+    }
+
+    .val-warn {
+      color: var(--warning-text);
+      font-weight: 600;
+    }
+
+    .table-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: -8px 0 18px;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       手风琴 Accordion
+       ========================================================================== */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .acc-trigger:hover {
+      background: var(--bg-hover);
+    }
+
+    .acc-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .acc-chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-content {
+      display: none;
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .acc-item.open .acc-content {
+      display: block;
+    }
+
+    /* ==========================================================================
+       参考文献折叠与页脚
+       ========================================================================== */
+    details.ref-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 12px 16px;
+    }
+
+    details.ref-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .ref-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       响应式与打印样式
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar-badges {
+        display: none;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--topbar-height);
+        bottom: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main {
+        padding: 20px 16px 60px;
+      }
+      .kpi-grid, .grid-2, .grid-3, .flow-grid, .ref-grid {
+        grid-template-columns: 1fr;
+      }
+      .report-title {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+      .topbar, .sidebar, .toolbar-row, .tabs-nav, .mobile-menu-btn {
+        display: none !important;
+      }
+      .main {
+        padding: 0;
+      }
+      .acc-content, .tab-panel {
+        display: block !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部精简工具栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开目录">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <span class="topbar-brand">美联储15阶段加降息周期全复盘（1990–2026）</span>
+      <div class="topbar-badges">
+        <span class="badge badge-mono">数据截点：2026-12-04</span>
+        <span class="badge">研究底稿 / 非投资建议</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggleBtn" type="button">
+        <span id="themeIcon">◐</span>
+        <span id="themeLabel">深色模式</span>
+      </button>
+      <button class="btn" id="printBtn" type="button">打印 / 导出 PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- 左侧固定目录导航 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">报告目录</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#sec-exec">0. 核心结论 (Executive Summary)</a></li>
+        <li><a class="toc-link" href="#sec-m1">1. 长周期利率底座与15阶段矩阵</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m1-1">1.1 制度变迁与七大政权表</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m1-2">1.2 15阶段 FOMC 日级矩阵</a></li>
+        <li><a class="toc-link" href="#sec-m2">2. 本土四层传导与15阶段大事记</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m2-1">2.1 四层滞后传导链</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m2-2">2.2 15阶段大事记全景档案</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m2-3">2.3 软硬着陆与五任主席演进</a></li>
+        <li><a class="toc-link" href="#sec-m3">3. 六大类资产跨周期定价实证</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m3-1">3.1 22窗口全序列量化矩阵</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m3-2">3.2 五大资产机制深度剖析</a></li>
+        <li><a class="toc-link" href="#sec-m4">4. 历史全球溢出与政策应对</a></li>
+        <li><a class="toc-link" href="#sec-m5">5. 2026沃什重启加息与全球定格</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m5-1">5.1 2026.12.04 三大核心矛盾</a></li>
+        <li><a class="toc-link toc-sub" href="#sec-m5-2">5.2 全球五大经济体全景对比</a></li>
+        <li><a class="toc-link" href="#sec-m6">6. 附录、口径审计与参考文献</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右侧主阅读区 -->
+    <main class="main">
+      <div class="container">
+
+        <!-- 报告标题与元信息 -->
+        <div class="report-header">
+          <h1 class="report-title">1990年代至今美联储15阶段加降息周期全复盘：本土传导链条、大类资产轮动与全球政策博弈</h1>
+          <p class="report-subtitle">基于 Bloomberg ASKB（US Macro）统计底座与 FOMC / FRED 官方档案的全周期实证研究</p>
+          <div class="meta-row">
+            <span class="badge badge-info badge-mono">数据截点：2026-12-04</span>
+            <span class="badge badge-mono">观测样本：446个月度序列（1990.01–2026.12）</span>
+            <span class="badge">研究底稿 / 非投资建议</span>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             模块 0：核心结论 (Executive Summary)
+             ================================================================ -->
+        <section class="module" id="sec-exec">
+          <div class="section-kicker">Module 00 · Executive Summary</div>
+          <h2 class="section-title">核心结论（Executive Summary）</h2>
+
+          <div class="lead-box">
+            <strong>一句话总论：</strong>1990年至今37年间，美联储完整经历7轮加息（H1–H7）、8轮降息（E0–E6，含2019年 E5A 与2020年 E5B 独立建档）及14个平台维持期；经济与资产命运并非由加降息方向线性决定，而是由<strong>“通胀成因 × 私人部门资产负债表久期与杠杆结构 × 美联储行动前瞻性”</strong>共同塑造。
+          </div>
+
+          <!-- KPI 概览卡片组 -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">联邦基金上限37年均值</div>
+              <div class="kpi-value">2.97%</div>
+              <div class="kpi-note">中位数 3.00% · 极值 0.25%–8.25%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">10Y美债37年均值</div>
+              <div class="kpi-value">4.24%</div>
+              <div class="kpi-note">2Y均值 3.25% · 中位数 4.17%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">10Y美债最新坐标</div>
+              <div class="kpi-value">5.01–5.08%</div>
+              <div class="kpi-note">2Y 4.79–4.86% · 较均值高约80bp</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">SOFR 破顶警示</div>
+              <div class="kpi-value val-neg">4.03%</div>
+              <div class="kpi-note">11/30刺穿4.00%上限 · SRF借$990亿</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">存量低息房贷锁定</div>
+              <div class="kpi-value val-pos">65.6%</div>
+              <div class="kpi-note">2026Q2利率&lt;5% · 阻断家庭断供</div>
+            </div>
+          </div>
+
+          <!-- 核心发现四要点 -->
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">1. 37年周期全景与2026年底双重权衡</h3>
+              <p>联邦基金目标上限均值 <strong>2.97%</strong>（中位数 3.00%，极值 0.25%–8.25%），2Y与10Y美债均值 <strong>3.25%</strong> 与 <strong>4.24%</strong>。2026年9月16日新任主席凯文·沃什（Kevin Warsh）启动三年来首次加息（+25 bps 至 3.75%–4.00%），废除前瞻指引并强硬锚定 2% 目标。截至12月4日，Q3实际GDP年化上修至 <strong>4.3%</strong>、10月核心PCE回升至 <strong>3.26%</strong>（约 3.3%），但11月非农意外减少 <strong>6,000人</strong>（失业率 4.0%、时薪同比 2.97%）；10Y/2Y美债处 5.01%–5.08% 与 4.79%–4.86% 高位，SOFR 于11月30日至12月1日刺穿政策上限至 <strong>4.02%–4.03%</strong>，美联储在12月8–9日议息前夕面临“一手加息控通胀、一手拟重启国库券购买补流动性”的两难。</p>
+            </div>
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">2. 软硬着陆分水岭决定资产回报</h3>
+              <p>四次软着陆/中段校准降息期（E1、E2、E5A、E6）中，标普500全部上涨（均值 <span class="val-pos">+12.1%</span>），信用利差温和；两轮内生衰退降息期（E3、E4）中，即便累计降息 500–550 bps，标普500与纳指仍分别重挫 <span class="val-neg">-28.7% / -40.8%</span> 与 <span class="val-neg">-41.5% / -41.6%</span>（峰谷最大回撤 -49% 至 -78%），美债久期资产斩获显著超额回报。</p>
+            </div>
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">3. 2022–2026年全球资产三重范式迁移</h3>
+              <ul class="clean-list">
+                <li><strong>股债相关性由负转正：</strong>供给与能源冲击下传统股债对冲弱化并转为同跌。</li>
+                <li><strong>美国楼市“量缩价新高”：</strong>截至2026Q2仍有 <strong>65.6%</strong> 存量房贷锁定在 5% 以下，成屋销售近乎腰斩至 375万套，但凯斯-席勒全国房价指数升至 <strong>334.82</strong> 历史新高。</li>
+                <li><strong>黄金“主权购金脱钩 → 高实际利率再挂钩”：</strong>全球央行年均购金逾 1,000吨推升金价在2025年破 4,300美元、2026年初破 5,400美元，但2026下半年10Y TIPS实际收益率升至 <strong>2.91%–2.95%</strong> 引发回撤至 <strong>3,797美元/盎司</strong>。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3 class="subsection-title" style="margin-top:0;">4. 全球美元潮汐与2026年底多极分化</h3>
+              <p>历史上先后催化1992年英镑黑色星期三、1994年墨西哥比索危机、1997–98年亚洲金融危机与俄债违约，并于2008年（峰值 $5,860亿）与2020年（峰值 $4,490亿–$4,700亿）以央行美元互换网充当国际最后贷款人。2026年底形成罕见双利率交汇：<strong>美联储上限与英国央行同处 4.00%</strong>，<strong>日本央行（1.25%，财务省年内干预逾27万亿日元）与中国人民银行（10月底切换隔夜逆回购主锚至 1.25%，配合连续两年 4.0% 官方赤字率与 10万亿元地方化债）历史性同处 1.25%</strong>；欧央行两度加息至 2.50%；新兴市场裂变为印/印尼/韩加息护汇、巴西 13.75%（实际利率 +8.72%）暂停、墨西哥逆势降息至 6.25%。</p>
+            </div>
+          </div>
+
+          <!-- 跨周期四大终极规律 Alert 高亮框 -->
+          <div class="alert-box">
+            <div class="alert-title">跨周期四大终极规律（37年周期核心洞见）</div>
+            <ol class="clean-list">
+              <li><strong>加息幅度不决定生死，高利率平台期与债务结构才决定生死：</strong>2022–23 加息 +525bp 实现软着陆，1999–00 仅加 +175bp 却引发衰退；峰值平台期（如2006–07年长达14.7个月）最易引爆浮动利率脆弱环节。</li>
+              <li><strong>每轮紧缩“定向排雷”上轮宽松最拥挤杠杆：</strong>1994债市套息/橙县 → 1998 LTCM → 2000电信/科网 → 2007–08次级ARM/MBS → 2019准备金稀缺 → 2023 SVB久期错配 → 2026年底准备金管道与近万亿美元AI/私募信贷链条。</li>
+              <li><strong>降息非万能解药，疗效取决于衰退基因：</strong>预防式降息（1995/1998/2019/2024–25）立竿见影；产能过剩型（2001）与资产负债表衰退型（2008）即便降息 500bp+ 仍需数年出清。</li>
+              <li><strong>2026年底站在 1995 vs. 1999 十字路口：</strong>50–75bp 中段微调并补足准备金可延续韧性；若黏性通胀迫使高实际利率停留过久，叠加11月非农转负与AI杠杆，晚周期信用收紧风险将显著放大。</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             模块 1：长周期利率底座与 15 阶段 FOMC 决议日级全景矩阵
+             ================================================================ -->
+        <section class="module" id="sec-m1">
+          <div class="section-kicker">Module 01 · Rate Architecture & FOMC Matrix</div>
+          <h2 class="section-title">一、长周期利率底座与 15 阶段 FOMC 决议日级全景矩阵</h2>
+
+          <h3 class="subsection-title" id="sec-m1-1">1.1 利率制度三阶段变迁与七大宏观利率政权表</h3>
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="card card-subtle">
+              <div class="badge" style="margin-bottom:8px;">1990.01 – 1994.01</div>
+              <div><strong>隐性单一目标利率期</strong></div>
+              <p style="margin:6px 0 0;font-size:13px;">FOMC 不在议息当日发声明，市场通过纽约联储次日公开市场操作推断目标利率。</p>
+            </div>
+            <div class="card card-subtle">
+              <div class="badge" style="margin-bottom:8px;">1994.02.04 – 2008.12.15</div>
+              <div><strong>透明单一目标与稀缺准备金期</strong></div>
+              <p style="margin:6px 0 0;font-size:13px;">格林斯潘首创当日声明惯例；依托不足 $9,000亿资产表微调准备金，引导 EFFR 贴合单一目标。</p>
+            </div>
+            <div class="card card-subtle">
+              <div class="badge badge-info" style="margin-bottom:8px;">2008.12.16 至今</div>
+              <div><strong>25bp 目标区间与充足准备金地板期</strong></div>
+              <p style="margin:6px 0 0;font-size:13px;">US Macro 统一取上限（DFEDTARU）；当前走廊为 IORB 3.90% / ON RRP 3.75% / SRF 4.00%，12月初 EFFR 3.89%。</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>宏观利率政权阶段</th>
+                  <th>政策利率 / 2Y / 10Y 年均区间</th>
+                  <th>10Y–2Y 倒挂窗口与极值 (月均/日频)</th>
+                  <th>实际利率特征 (政策减CPI / 10Y TIPS)</th>
+                  <th>NBER 衰退期与扩缩表 (WALCL)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>大缓和早期与储贷修复</strong><br><span class="mono">1990–1993</span></td>
+                  <td>FF: 8.10%→3.02%<br>2Y: 8.16%→4.05% · 10Y: 8.55%→5.87%</td>
+                  <td>1989.01–1990.03 倒挂 (-32 / -45 bps)</td>
+                  <td>实际政策利率由 +2.7% 降至 0% 附近</td>
+                  <td><span class="badge badge-destructive">1990.07–1991.03 衰退(8月)</span><br>常规小资产表</td>
+                </tr>
+                <tr>
+                  <td><strong>格林斯潘微调与科网扩张</strong><br><span class="mono">1994–2000</span></td>
+                  <td>FF: 4.20%→6.24%<br>2Y: 5.13%→6.26% · 10Y: 5.26%→7.08%</td>
+                  <td>1998.06 (-2/-7 bps)；<strong>2000.02–12 倒挂</strong> (-41 / -52 bps)</td>
+                  <td>实际政策利率长期维持 +2.5% 至 +3.8%</td>
+                  <td><span class="badge badge-success">无衰退(连续120月扩张)</span><br>常规资产表</td>
+                </tr>
+                <tr>
+                  <td><strong>科网破灭与格林斯潘之谜</strong><br><span class="mono">2001–2007</span></td>
+                  <td>FF: 1.13%→5.02%<br>2Y: 1.65%→4.81% · 10Y: 4.01%→5.02%</td>
+                  <td><strong>2006.02–2007.05 倒挂</strong> (-14 / -19 bps，逾14月)</td>
+                  <td>2003–04 负实际政策利率；10Y TIPS 2006.06 达 +2.53%</td>
+                  <td><span class="badge badge-destructive">2001.03–2001.11 衰退(8月)</span><br>常规资产表 (~$0.8T)</td>
+                </tr>
+                <tr>
+                  <td><strong>次贷海啸与零利率 QE 时代</strong><br><span class="mono">2008–2014</span></td>
+                  <td>FF: 1.93%→0.09%<br>2Y: 2.00%→0.28% · 10Y: 3.67%→1.80%</td>
+                  <td>全程陡峭正利差 (2010–11 扩至 +251 至 +291 bps)</td>
+                  <td>10Y TIPS 2008.11 冲至 +3.15%，QE3 压至 -0.77%</td>
+                  <td><span class="badge badge-destructive">2007.12–2009.06 大衰退(18月)</span><br>QE1–QE3 扩表至 $4.5T</td>
+                </tr>
+                <tr>
+                  <td><strong>渐进正常化、QT1 与回购摩擦</strong><br><span class="mono">2015–2019</span></td>
+                  <td>FF: 0.13%→2.16%<br>2Y: 0.69%→2.53% · 10Y: 1.84%→2.91%</td>
+                  <td>2019.08 日频倒挂3天 (-6 bps；10Y–3M 倒挂104天)</td>
+                  <td>10Y TIPS 2018.11 回升至 +1.11%，19年底 +0.14%</td>
+                  <td><span class="badge badge-success">无衰退</span><br>QT1 (17.10–19.08 缩表 -$0.70T 至 $3.8T)</td>
+                </tr>
+                <tr>
+                  <td><strong>疫情休克与四十年高通胀紧缩</strong><br><span class="mono">2020–2023</span></td>
+                  <td>FF: 0.08%→5.02%<br>2Y: 0.27%→4.58% · 10Y: 0.89%→3.96%</td>
+                  <td><strong>2022.07–2024.08 创纪录倒挂</strong> (792天；月均 -93 / 日频 -108 bps)</td>
+                  <td>10Y TIPS 由 21.08 -1.19% 飙至 23.10 +2.41%</td>
+                  <td><span class="badge badge-destructive">2020.02–04 疫情衰退(2月)</span><br>QE4 至 $8.97T 峰值，22.06起 QT2</td>
+                </tr>
+                <tr>
+                  <td><strong>校准降息、期限溢价回归与 H7</strong><br><span class="mono">2024–2026.12</span></td>
+                  <td>FF上限 4.00%<br>2Y最新 4.79–4.86% · 10Y最新 5.01–5.08%</td>
+                  <td>2024.09 结束倒挂转正，2026.12月初收于 +21 至 +22 bps</td>
+                  <td>10Y TIPS 2026.10–12 攀至 <strong>+2.89% 至 +2.95%</strong> (逾99%分位)</td>
+                  <td><span class="badge badge-warning">截至2026年底无衰退</span><br>QT2 25.12.01结束 (-$2.38T至$6.55T)，RMP至$6.76T</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><strong>两大结构坐标：</strong>① 曲线倒挂信号异变——2022.07–2024.08 创纪录倒挂 792 天（日频最深 -108 bps）后截至 2026 年底未触发 NBER 衰退；② 资产负债表转型——QT2 于 2025.12.01 终结（自 $8.965T 缩减 25.2% 至 $6.55T），随后 RMP 仅吸纳短期国库券（微扩至 $6.76T）不再压制长端溢价，推动 10Y 美债重估至 5%+。</p>
+
+          <h3 class="subsection-title" id="sec-m1-2">1.2 15阶段 FOMC 决议日级量化矩阵（支持一键筛选）</h3>
+          <div class="toolbar-row">
+            <div class="segmented" id="fomcFilter">
+              <button class="seg-btn active" data-filter="all" type="button">全部 (15阶段)</button>
+              <button class="seg-btn" data-filter="hike" type="button">加息周期 (H1–H7)</button>
+              <button class="seg-btn" data-filter="cut" type="button">降息周期 (E0–E6)</button>
+              <button class="seg-btn" data-filter="soft" type="button">软着陆样本</button>
+              <button class="seg-btn" data-filter="hard" type="button">硬着陆样本</button>
+            </div>
+            <span class="badge badge-mono" id="fomcCount">显示 15 / 15 阶段</span>
+          </div>
+
+          <div class="table-wrap">
+            <table id="fomcTable">
+              <thead>
+                <tr>
+                  <th>阶段代码与定性</th>
+                  <th>首末次决议日 (时长)</th>
+                  <th>利率变化 (上限口径)</th>
+                  <th>幅度 / 次数 / 极值 / 斜率</th>
+                  <th>峰值或低谷平台时长</th>
+                  <th>期初快照 (GDP/CPI/核PCE/失业)</th>
+                  <th>期末快照 (GDP/CPI/核PCE/失业)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-type="cut" data-landing="hard">
+                  <td><strong>E0</strong> 储贷危机衰退降息</td>
+                  <td>1990-07-13 → 1992-09-04<br>(25.8月)</td>
+                  <td>8.25% → 3.00%</td>
+                  <td>-525 bp / 18次 / -50 bp / -20.3 bp/月</td>
+                  <td><strong>17.0月</strong> (518天)</td>
+                  <td>+2.7%→+0.3% / 4.8% / 4.1% / 5.5%</td>
+                  <td>+3.6%(92年) / 3.0% / 3.0% / 7.6%</td>
+                </tr>
+                <tr data-type="hike" data-landing="soft">
+                  <td><strong>H1</strong> 前瞻性休克加息*</td>
+                  <td>1994-02-04 → 1995-02-01<br>(11.9月)</td>
+                  <td>3.00% → 6.00%</td>
+                  <td>+300 bp / 7次 / +75 bp / +25.2 bp/月</td>
+                  <td><strong>5.1月</strong> (155天)</td>
+                  <td>+4.0%(94年) / 2.52% / 2.2% / 6.6%</td>
+                  <td>+2.7%(95年) / 2.9% / 2.2% / 5.4%</td>
+                </tr>
+                <tr data-type="cut" data-landing="soft">
+                  <td><strong>E1</strong> 中段预防式降息</td>
+                  <td>1995-07-06 → 1996-01-31<br>(6.9月)</td>
+                  <td>6.00% → 5.25%</td>
+                  <td>-75 bp / 3次 / -25 bp / -10.9 bp/月</td>
+                  <td><strong>13.8月</strong> (419天)</td>
+                  <td>+2.7%(95年) / 2.8% / 2.2% / 5.7%</td>
+                  <td>+3.8%(96年) / 2.7% / 1.9% / 5.6%</td>
+                </tr>
+                <tr data-type="hike" data-landing="soft">
+                  <td><strong>H2</strong> 单次预防微调加息</td>
+                  <td>1997-03-25 (单次)</td>
+                  <td>5.25% → 5.50%</td>
+                  <td>+25 bp / 1次 / +25 bp / 单次微调</td>
+                  <td><strong>18.2月</strong> (553天)</td>
+                  <td>+4.5%(97年) / 2.76% / 1.8% / 5.2%</td>
+                  <td>+4.5%(97年) / 2.8% / 1.8% / 5.2%</td>
+                </tr>
+                <tr data-type="cut" data-landing="soft">
+                  <td><strong>E2</strong> 俄债与LTCM救市降息*</td>
+                  <td>1998-09-29 → 1998-11-17<br>(1.6月)</td>
+                  <td>5.50% → 4.75%</td>
+                  <td>-75 bp / 3次 / -25 bp / -46.9 bp/月</td>
+                  <td><strong>7.4月</strong> (225天)</td>
+                  <td>+4.5%(98年) / 1.5% / 1.3% / 4.6%</td>
+                  <td>+4.5%(98年) / 1.5% / 1.3% / 4.4%</td>
+                </tr>
+                <tr data-type="hike" data-landing="hard">
+                  <td><strong>H3</strong> 科网过热紧缩加息</td>
+                  <td>1999-06-30 → 2000-05-16<br>(10.5月)</td>
+                  <td>4.75% → 6.50%</td>
+                  <td>+175 bp / 6次 / +50 bp / +16.7 bp/月</td>
+                  <td><strong>7.6月</strong> (232天)</td>
+                  <td>+4.8%(99年) / 1.96% / 1.3% / 4.3%</td>
+                  <td>+4.1%(00年) / 3.2% / 1.8% / 4.0%</td>
+                </tr>
+                <tr data-type="cut" data-landing="hard">
+                  <td><strong>E3</strong> 科网破灭衰退降息*</td>
+                  <td>2001-01-03 → 2003-06-25<br>(29.7月)</td>
+                  <td>6.50% → 1.00%</td>
+                  <td>-550 bp / 13次 / -50 bp / -18.5 bp/月</td>
+                  <td><strong>12.2月</strong> (371天)</td>
+                  <td>+1.0%(01年) / 3.7% / 1.8% / 4.2%</td>
+                  <td>+2.0%(03Q2) / 2.1% / 2.1%(PCE) / 6.3%</td>
+                </tr>
+                <tr data-type="hike" data-landing="hard">
+                  <td><strong>H4</strong> 阶梯式正常化加息</td>
+                  <td>2004-06-30 → 2006-06-29<br>(24.0月)</td>
+                  <td>1.00% → 5.25%</td>
+                  <td>+425 bp / 17次 / +25 bp / +17.7 bp/月</td>
+                  <td><strong>14.7月</strong> (446天)</td>
+                  <td>+4.3%(04Q2) / 3.27% / 2.9%(PCE) / 5.6%</td>
+                  <td>+3.6%(06Q2) / 4.3% / 2.4–2.7% / 4.6%</td>
+                </tr>
+                <tr data-type="cut" data-landing="hard">
+                  <td><strong>E4</strong> 次贷与GFC海啸降息*</td>
+                  <td>2007-09-18 → 2008-12-16<br>(14.9月)</td>
+                  <td>5.25% → 0.25%<br>(0–0.25%)</td>
+                  <td>-500 bp / 10次 / -75至-100bp / -33.6 bp/月</td>
+                  <td><strong>84.0月</strong> (2556天, ZLB)</td>
+                  <td>+2.4%(07Q3) / 2.8% / 2.2% / 4.7%</td>
+                  <td>-2.9%(08Q4) / 0.1% / 2.0% / 7.3%</td>
+                </tr>
+                <tr data-type="hike" data-landing="soft">
+                  <td><strong>H5</strong> 零利率缓步正常化</td>
+                  <td>2015-12-16 → 2018-12-19<br>(36.1月)</td>
+                  <td>0.25% → 2.50%<br>(2.25–2.50%)</td>
+                  <td>+225 bp / 9次 / +25 bp / +6.2 bp/月</td>
+                  <td><strong>7.4月</strong> (224天)</td>
+                  <td>+1.9%(15Q4) / 0.73% / 1.19% / 5.0%</td>
+                  <td>+2.0%(18Q4) / 1.9% / 1.9% / 3.9%</td>
+                </tr>
+                <tr data-type="cut" data-landing="soft">
+                  <td><strong>E5A</strong> 贸易摩擦预防降息</td>
+                  <td>2019-07-31 → 2019-10-30<br>(3.0月)</td>
+                  <td>2.50% → 1.75%<br>(1.50–1.75%)</td>
+                  <td>-75 bp / 3次 / -25 bp / -25.0 bp/月</td>
+                  <td><strong>4.1月</strong> (125天)</td>
+                  <td>+2.7%(19Q3) / 1.8% / 1.7% / 3.7%</td>
+                  <td>+3.5%(19Q4) / 1.8% / 1.6% / 3.6%</td>
+                </tr>
+                <tr data-type="cut" data-landing="hard">
+                  <td><strong>E5B</strong> 新冠疫情紧急降息*</td>
+                  <td>2020-03-03 → 2020-03-15<br>(0.4月)</td>
+                  <td>1.75% → 0.25%<br>(0–0.25%)</td>
+                  <td>-150 bp / 2次 / -100 bp / -375.0 bp/月</td>
+                  <td><strong>24.0月</strong> (731天, ZLB)</td>
+                  <td>+1.7%(20Q1) / 1.5% / 1.7% / 4.4%</td>
+                  <td>-7.3%(20Q2) / 0.3%(4月) / 1.0% / 14.8%(4月)</td>
+                </tr>
+                <tr data-type="hike" data-landing="soft">
+                  <td><strong>H6</strong> 四十年高通胀加息</td>
+                  <td>2022-03-16 → 2023-07-26<br>(16.3月)</td>
+                  <td>0.25% → 5.50%<br>(5.25–5.50%)</td>
+                  <td>+525 bp / 11次 / +75 bp / +32.2 bp/月</td>
+                  <td><strong>13.8月</strong> (420天)</td>
+                  <td>+3.9%(22Q1) / 8.54% / 5.4% / 3.7%</td>
+                  <td>+3.2%(23Q3) / 3.2% / 4.37% / 3.5%</td>
+                </tr>
+                <tr data-type="cut" data-landing="soft">
+                  <td><strong>E6</strong> 去通胀校准式降息</td>
+                  <td>2024-09-18 → 2025-12-10<br>(14.7月)</td>
+                  <td>5.50% → 3.75%<br>(3.50–3.75%)</td>
+                  <td>-175 bp / 6次 / -50 bp / -11.9 bp/月</td>
+                  <td><strong>9.2月</strong> (280天)</td>
+                  <td>+2.8%(24Q3) / 2.4% / 2.84% / 4.1%</td>
+                  <td>+2.0%(25Q4) / 2.7% / 2.87% / 4.4%</td>
+                </tr>
+                <tr data-type="hike" data-landing="ongoing">
+                  <td><strong>H7</strong> 沃什重启加息(进行中)</td>
+                  <td>2026-09-16 至今<br>(已历2.6月)</td>
+                  <td>3.75% → 4.00%<br>(3.75–4.00%)</td>
+                  <td>+25 bp / 1次迄今 / +25 bp / 进行中</td>
+                  <td>维持中 (79天；10-28暂停)</td>
+                  <td>+4.3%年化(26Q3) / 3.40%(8月) / 3.05% / 4.1%</td>
+                  <td>+4.3%年化(26Q3) / 3.74%(9月) / 3.26%(10月) / 4.0%(11月)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><strong>注：</strong>2015年起美联储官网 openmarket.htm 登记次日“操作生效日”，本表统一对齐至 FOMC 投票与声明发布日；带星号（*）含非常规会间紧急决议（1994-04-18、1998-10-15、2001-01-03/04-18/09-17、2008-01-22/10-08、2020-03-03/03-15）。七轮加息呈三类速率谱系：<strong>前置休克型</strong>（H6 +32.2bp/月、H1 +25.2bp/月）、<strong>阶梯渐进型</strong>（H4 +17.7bp/月、H5 +6.2bp/月）、<strong>高起点中段再收紧型</strong>（H2/H3/H7）。</p>
+        </section>
+
+        <!-- ================================================================
+             模块 2：美国本土四层传导链条、15阶段大事记与软硬着陆分水岭
+             ================================================================ -->
+        <section class="module" id="sec-m2">
+          <div class="section-kicker">Module 02 · Transmission & Historical Events</div>
+          <h2 class="section-title">二、美国本土四层传导链条、15阶段大事记与软硬着陆分水岭</h2>
+
+          <h3 class="subsection-title" id="sec-m2-1">2.1 四层滞后传导链可视化流程图</h3>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <div class="flow-step-header">
+                <span class="badge">第一层</span>
+                <span class="flow-lag">T + 0–3个月</span>
+              </div>
+              <h4 class="flow-title">金融条件与曲线重定价</h4>
+              <p class="flow-desc">政策利率预期率先抬升短端美债（3M/2Y），2s5s 利差在首加3个月后可趋平达 <strong>32 bps</strong>，10Y–2Y 趋平至倒挂；美元同步走强，收紧外向型金融条件。</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-header">
+                <span class="badge">第二层</span>
+                <span class="flow-lag">T + 3–9个月</span>
+              </div>
+              <h4 class="flow-title">利率敏感型实物部门降温</h4>
+              <p class="flow-desc">30年期固定按揭利率与汽车信贷利率跳升，直接抑制新屋开工（HOUST）、成屋销售与耐用品消费，制造业新订单与 ISM PMI 向收缩区间回落。</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-header">
+                <span class="badge">第三层</span>
+                <span class="flow-lag">T + 9–12个月</span>
+              </div>
+              <h4 class="flow-title">企业财务恶化与就业拐点</h4>
+              <p class="flow-desc">企业净杠杆抬升、利息覆盖率（ICR）下滑，招聘与资本开支收缩，非农放缓与失业率拐点显现。利率每 +1%，4年后信贷总量降 <strong>0.9%</strong>、增速降 <strong>2.7pp</strong>。</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-header">
+                <span class="badge badge-destructive">第四层</span>
+                <span class="flow-lag">T + 18–24个月+</span>
+              </div>
+              <h4 class="flow-title">现金垫耗尽与银行浮亏惜贷</h4>
+              <p class="flow-desc">高杠杆借款人现金缓冲耗尽并撞上再融资墙，违约集中暴露。</p>
+              <div class="flow-callout">
+                <strong>旧金山联储 EL 2026-30 放大通道：</strong>2022年银行业长债浮亏 $6,200亿经 AOCI 监管资本放大惜贷，令银行依赖型企业一年后投资额外下降约 <strong>2.5pp</strong>（全口径计入则额外降约 <strong>9pp</strong>）。
+              </div>
+            </div>
+          </div>
+
+          <h3 class="subsection-title" id="sec-m2-2">2.2 15阶段“大事记 × 经济运行传导”全景档案</h3>
+          <div class="toolbar-row">
+            <span style="font-size:13px;color:var(--text-muted);">点击逐条展开查看各周期标志性大事与实体经济传导机制</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn" id="expandAllAcc" type="button">全部展开</button>
+              <button class="btn" id="collapseAllAcc" type="button">全部收起</button>
+            </div>
+          </div>
+
+          <div class="accordion" id="cycleAccordion">
+            <div class="acc-item open">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge">序章 E0</span>
+                  <span>1990.07–1992.09 储贷危机降息（8.25% → 3.00%，-525bp，18次）</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>阶段内大事：</strong>美国爆发储贷机构（S&amp;L）破产潮与海湾战争油价冲击，经济步入8个月衰退（1990.07–1991.03）；欧洲因两德统一高通胀迫使德国央行逆势加息至 8.75%，美德政策背离在 1992年9月引爆英镑“黑色星期三”退出 ERM。</li>
+                  <li><strong>对经济运行的影响：</strong>大幅降息托住衰退底线，但银行清理坏账致信贷修复缓慢，美国出现<strong>“无就业复苏”</strong>（失业率滞后至1992年6月触顶 7.8%）。利率在 3.00% 低谷停留 <strong>17.0个月</strong>，极陡峭曲线诱发大规模“借短买长”套息杠杆，为1994年埋下隐患。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-success">第一轮 H1 / E1</span>
+                  <span>1994.02–1996.01 加息+300bp &amp; 预防降息-75bp（教科书级软着陆）</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>H1 加息（3.00% → 6.00%，7次，含单次 +75bp）：</strong>格林斯潘在 CPI 仅 2.52% 时发动先发制人加息并首创议息当日发声明惯例；30年期美债飙升近 200bp 引爆<strong>“1994年债市大屠杀”</strong>（全球债市估算蒸发约 1.5 万亿美元），本土爆发<strong>加州橙县</strong>高杠杆押注利率下行巨亏 16 亿美元破产，海外引爆 <strong>1994年12月墨西哥比索“龙舌兰危机”</strong>（500亿美元国际救援）。实体端 GDP 从 4.0% 温和减速至 2.7%，失业率稳守 5.4%–5.8%。</li>
+                  <li><strong>E1 降息（6.00% → 5.25%，3次）：</strong>格林斯潘在 6.00% 峰值仅停留 <strong>5.1个月</strong> 即果断预防降息 -75bp，迅速修复金融条件；1996年 GDP 重返 3.8% 而核心 PCE 降至 1.9%，成就战后最经典的<strong>“教科书级软着陆”</strong>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-info">第二轮 H2 / E2</span>
+                  <span>1997.03–1998.11 单次加息+25bp &amp; LTCM救市降息-75bp</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>H2 与平台期（5.25% → 5.50%，停留 18.2个月）：</strong>IT 生产率热潮下小幅预防加息；强美元叠加高利率引爆 <strong>1997年7月亚洲金融危机</strong>，大宗商品暴跌又在 <strong>1998年8月引发俄罗斯卢布国债违约</strong>；跨市场利差异动击穿<strong>长期资本管理公司（LTCM）</strong>约25倍杠杆（巨亏 46 亿美元，纽约联储协调14家机构出资 36 亿美元接管）。亚洲危机经进口通缩把美国 CPI 压至 1.5%，美国垃圾债利差跳涨 200–750bp。</li>
+                  <li><strong>E2 降息（5.50% → 4.75%，3次）：</strong>FOMC 在49天内连降三次（含10月15日会间紧急降息）迅速解冻信用市场。但因美国实体并无衰退（1998–1999年 GDP 均超 4.4%），这次救市在强化“格林斯潘看跌期权”的同时，将充裕流动性灌入科技股，<strong>吹大了 1999–2000年科网泡沫</strong>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-destructive">第三轮 H3 / E3</span>
+                  <span>1999.06–2003.06 科网过热加息+175bp &amp; 破灭降息-550bp</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>H3 加息（4.75% → 6.50%，6次）与平台期（7.6个月）：</strong>针对财富效应过热与 4.0% 低失业率持续收紧，10Y–2Y 曲线倒挂 330 天（最深 -52bp）；<strong>2000年3月纳斯达克见顶崩盘</strong>（随后累计暴跌约 78%，全市场蒸发约 5 万亿美元），高负债铺设光纤与竞拍 3G 频谱的<strong>电信业爆发破产潮</strong>（高收益债违约率升至 10.1%），压垮企业资本开支并将经济于2001年3月拖入8个月衰退。</li>
+                  <li><strong>E3 降息（6.50% → 1.00%，13次，含3次紧急降息）与 -550bp 难阻衰退解谜：</strong>期间叠加“9·11”恐袭、安然与世通丑闻及阿根廷违约。因首降时衰退轨迹已锁定，且2001年属<strong>“产能过剩型资本开支衰退”</strong>，面对海量闲置光纤与 IT 产能，廉价资金无法立刻重启企业投资（失业率升至 6.0%–6.3%）。相反，维持 12.2 个月的 1.00% 超低利率集中泄洪至居民按揭与房地产部门，亲手孵化了下一轮次贷泡沫。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-destructive">第四轮 H4 / E4</span>
+                  <span>2004.06–2008.12 阶梯加息+425bp &amp; 次贷海啸降息-500bp</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>H4 加息（1.00% → 5.25%，17次各 +25bp）与平台期（14.7个月）：</strong>加息途中出现<strong>格林斯潘“长端利率之谜”</strong>，宽松长端叠加 MBS/CDO 证券化泛滥诱使借款人涌入<strong>次级可调利率房贷（Subprime ARMs）</strong>。进入长达 <strong>14.7个月</strong> 的 5.25% 高息平台期后，次贷集中迎来浮动利率重置（2007Q3 次级 ARM 止赎率飙至 <strong>4.72%</strong>），引爆批发融资冻结；新屋开工从 227 万套峰值断崖下滑，住宅投资连续四季每年拖累趋势 GDP 达 1.1 个百分点。</li>
+                  <li><strong>E4 降息（5.25% → 0.00%–0.25%，10次）：</strong>2008年贝尔斯登被接管、<strong>9月雷曼兄弟破产与 AIG 濒死</strong>引爆全球金融海啸与跨境“美元荒”。美联储砍至零利率，创设 <strong>QE1–QE3</strong>（总资产从 0.8 万亿扩至 4.5 万亿美元）并建起最高 <strong>5,860亿美元</strong>全球央行美元互换网。房价跌超 26% 击穿家庭与银行资本，触发<strong>“资产负债表衰退”</strong>——经历战后最长 <strong>18个月大衰退</strong>，失业率飙至 10.0%，非农耗时 77 个月才恢复。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-warning">第五轮 H5 / E5A / E5B</span>
+                  <span>2015.12–2020.03 缓步正常化+225bp、预防降息-75bp &amp; 疫情紧急降息-150bp</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>H5 加息（0.00%–0.25% → 2.25%–2.50%，9次）：</strong>84个月零利率后极缓步加息（月均 +6.2bp），2017.10起首次被动缩表（QT1，缩减约 $7,000亿）；2018年叠加中美贸易摩擦与阿土汇率危机，连续四次加息引发 <strong>2018Q4 美股近 20% 回撤</strong>，倒逼鲍威尔转向。</li>
+                  <li><strong>E5A 中段预防降息（-75bp）与 2019.09.17 回购危机：</strong>2019年7–10月三次预防降息稳住扩张；但 QT1 将准备金压降至 1.35–1.40 万亿美元稀缺底线，叠加缴税与国债结算引爆<strong>隔夜回购流动性危机</strong>（回购利率盘中飙至 9%、SOFR 跳升至 <strong>5.25%</strong>、EFFR 刺穿上限），迫使美联储重启国库券购买并确立“充裕准备金”框架。</li>
+                  <li><strong>E5B 新冠疫情紧急降息（-150bp）：</strong>2020年3月疫情封锁引发美元抢购潮，FOMC 在 <strong>12天内</strong> 紧急降息重回零利率，启动<strong>无限量 QE（QE4 推升总资产至 8.97 万亿美元峰值）</strong>与近 4,700 亿美元央行互换，将衰退压缩为史上最短 <strong>2个月</strong>，却种下40年高通胀祸根。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-success">第六轮 H6 / E6</span>
+                  <span>2022.03–2025.12 激进加息+525bp &amp; 校准降息-175bp（软借贷奇迹）</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>H6 加息（0.00%–0.25% → 5.25%–5.50%，11次）与平台期（13.8个月）：</strong>面对40年高通胀（起点 CPI 8.54%、峰值 9.1%），启动连续4次 +75bp 激进紧缩与 <strong>QT2</strong>（缩表 -$2.38T）。利率暴涨致2022年全美银行长债浮亏 $6,200亿，<strong>2023年3月引爆硅谷银行（SVB）与签名银行48小时闪电挤兑倒闭</strong>（监管层全额保付存款与面值抵押便利阻断传染）。<strong>三大缓冲垫促成软着陆：</strong>① 65.6% 存量房贷锁定 5% 以下低息；② 私人信贷承接传统银行惜贷后的企业融资；③ AI 资本开支浪潮与非单一泡沫结构。</li>
+                  <li><strong>E6 校准式降息（-175bp，6次）：</strong>2024.09–2025.12 降息6次并于 2025.12 结束 QT2（期间 2024.08 触发约 $2,500亿日元套息平仓闪崩）。受美国高赤字发债与联储退出长债购买影响，出现罕见的<strong>“降息期长端收益率逆势大涨”</strong>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button">
+                <span class="acc-trigger-left">
+                  <span class="badge badge-info">第七轮 H7</span>
+                  <span>2026.09.16 至今 沃什执掌重启加息（3.50–3.75% → 3.75–4.00%，+25bp）</span>
+                </span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="acc-content">
+                <ul class="clean-list">
+                  <li><strong>阶段内大事：</strong>关税传导叠加 <strong>2026年春中东美伊冲突推升油价</strong>（WTI 一度突破 $114/桶），通胀二次反弹（10月整体 PCE 3.8%、核心 PCE 3.3%）。2026年5月履新的沃什<strong>废除前瞻指引</strong>，于9月16日启动三年来首次加息（10月28日以10–2暂停观察）。</li>
+                  <li><strong>截至 2026.12.04 影响：</strong>2026Q3 实际 GDP 年化上修至 <strong>4.3%</strong>（设备投资 +21.8%、企业利润 +21%），但30年期按揭重返 7.21%（Q3住宅投资 -3.4%），<strong>11月非农意外减少 6,000人</strong>；ON RRP 几近耗尽叠加8月起暂停 RMP，11月30日推升 <strong>SOFR 至 4.03%</strong> 刺穿上限，银行三日向 SRF 紧急拆借 $990亿；大银行对科技巨头、数据中心 SPE 及私人信贷的合并敞口已近 <strong>$1 万亿</strong>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="subsection-title" id="sec-m2-3">2.3 软硬着陆分水岭与五任美联储主席反应函数演进</h3>
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="card">
+              <strong>1. 私人部门久期与泡沫集中度</strong>
+              <p style="margin:6px 0 0;font-size:13px;">硬着陆源于浮动利率次贷（2004–06）或电信高收益债泡沫（1999–00）；软着陆依托低杠杆、65.6% 存量低息房贷锁定与私人信贷承接（2022–25）。</p>
+            </div>
+            <div class="card">
+              <strong>2. 降息的前瞻性定性</strong>
+              <p style="margin:6px 0 0;font-size:13px;">1995/1998/2019/2024 属失业率恶化前的“风险管理式微调”；2001 与 2007 则是在衰退动量锁定后的被动救火。</p>
+            </div>
+            <div class="card">
+              <strong>3. GPT 资本开支与新隐忧</strong>
+              <p style="margin:6px 0 0;font-size:13px;">AI 投资潮（26Q3 设备 +21.8%）强力对冲地产萎缩，但大银行对科技、数据中心 SPEs 与私人信贷合并敞口已近 <strong>$1 万亿</strong>。</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>美联储主席 (任期)</th>
+                  <th>核心决策反应函数</th>
+                  <th>标志性政策工具与制度变革</th>
+                  <th>跨周期遗产与潜在副作用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>格林斯潘</strong><br><span class="mono">1987–2006</span></td>
+                  <td>先发制人打击通胀预期（1994）与灵活 -75bp 逆周期微调（1995/1998）</td>
+                  <td>首创议息当日发声明；确立周期中段预防式降息范式</td>
+                  <td>非对称救市催生“格林斯潘看跌期权”；次贷期疏于表外监管</td>
+                </tr>
+                <tr>
+                  <td><strong>伯南克</strong><br><span class="mono">2006–2014</span></td>
+                  <td>危机时期充当最后贷款人，确立明确通胀目标制</td>
+                  <td>零利率区间（ZLB）、QE1–QE3、前瞻指引、央行美元互换网、2012年明确 2% 目标</td>
+                  <td>稳住全球信用体系，但开启央行扩表依赖并触发2013缩减恐慌</td>
+                </tr>
+                <tr>
+                  <td><strong>耶伦</strong><br><span class="mono">2014–2018</span></td>
+                  <td>聚焦劳动力广义松弛度，采取极度渐进的数据依赖策略</td>
+                  <td>平稳开启零利率正常化加息，启动首次被动缩表（QT1）</td>
+                  <td>极缓加息压缩常规降息空间，QT1 后期逼近准备金稀缺边界</td>
+                </tr>
+                <tr>
+                  <td><strong>鲍威尔</strong><br><span class="mono">2018–2026.05</span></td>
+                  <td>实用主义灵活转向与抗通胀强力纠偏</td>
+                  <td>2019预防降息、2020无限量 QE 与 AIT、2022–23 +525bp 激进加息与 2024–25 校准降息</td>
+                  <td>AIT 试错致2021加息滞后；最终以强紧缩与隔离银行风波稳住软着陆</td>
+                </tr>
+                <tr>
+                  <td><strong>沃什</strong><br><span class="mono">2026.05 至今</span></td>
+                  <td>面对通胀连五年超标（累涨近25%）与政治施压，回归本源捍卫抗通胀信誉</td>
+                  <td><strong>正式废除前瞻指引</strong>；重申无条件交付 2% 目标；主张缩表让市场定价长端；成立 AI 生产率工作组（筹备 2027.10 纯战略 FOMC 会议）；2026.09 重启加息</td>
+                  <td>撤除前瞻指引推高长端期限溢价与波动；缩表偏好与准备金吃紧形成两难</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             模块 3：六大类资产跨周期定价机制与全序列涨跌幅实证
+             ================================================================ -->
+        <section class="module" id="sec-m3">
+          <div class="section-kicker">Module 03 · Cross-Asset Pricing & Returns</div>
+          <h2 class="section-title">三、六大类资产跨周期定价机制与全序列涨跌幅实证</h2>
+
+          <h3 class="subsection-title" id="sec-m3-1">3.1 15阶段及7大平台期大类资产全序列量化矩阵</h3>
+          <div class="toolbar-row">
+            <div class="segmented" id="assetFilter">
+              <button class="seg-btn active" data-filter="all" type="button">全部 (22行)</button>
+              <button class="seg-btn" data-filter="hike" type="button">加息期 (7行)</button>
+              <button class="seg-btn" data-filter="cut" type="button">降息期 (8行)</button>
+              <button class="seg-btn" data-filter="plateau" type="button">平台期 (7行)</button>
+            </div>
+            <span class="badge badge-mono" id="assetCount">显示 22 / 22 窗口</span>
+          </div>
+
+          <div class="table-wrap">
+            <table id="assetTable">
+              <thead>
+                <tr>
+                  <th>阶段 / 平台窗口</th>
+                  <th>标普500</th>
+                  <th>纳斯达克</th>
+                  <th>成长 vs. 价值 (美元口径)</th>
+                  <th>2Y变动</th>
+                  <th>10Y变动</th>
+                  <th>10Y–2Y利差(bp)</th>
+                  <th>Baa–10Y利差(bp)</th>
+                  <th>美元DXY</th>
+                  <th>黄金XAU</th>
+                  <th>WTI原油</th>
+                  <th>房价 / 新屋开工</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-kind="cut"><td><strong>E0</strong> (90.07–92.09)</td><td class="val-pos">+17.3%</td><td class="val-pos">+33.1%</td><td>成长与小盘占优</td><td class="val-pos">-427bp</td><td class="val-pos">-205bp</td><td>+31 → +253</td><td>173 → 220</td><td class="val-neg">-7.0%</td><td class="val-neg">-6.0%</td><td class="val-pos">+18.6%</td><td>-1.2% / +1.3%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_E0</em> (92.09–94.02)</td><td class="val-pos">+11.8%</td><td class="val-pos">+35.9%</td><td>价值与顺周期修复</td><td>+58bp</td><td class="val-pos">-45bp</td><td>+253 → +150</td><td>220 → 179</td><td class="val-pos">+16.8%</td><td class="val-pos">+9.1%</td><td class="val-neg">-32.4%</td><td>+3.3% / +12.7%</td></tr>
+                <tr data-kind="hike"><td><strong>H1</strong> (94.02–95.02)</td><td class="val-pos">+4.3%</td><td class="val-pos">+0.2%</td><td>大盘股抗跌防御</td><td class="val-neg">+264bp</td><td class="val-neg">+150bp</td><td>+150 → +36</td><td>179 → 138</td><td class="val-neg">-9.0%</td><td class="val-neg">-1.3%</td><td class="val-pos">+25.6%</td><td>+2.3% / -1.6%</td></tr>
+                <tr data-kind="cut"><td><strong>E1</strong> (95.07–96.01)*</td><td class="val-pos">+13.2%</td><td class="val-pos">+5.9%</td><td>大盘成长长牛启动</td><td class="val-pos">-67bp</td><td class="val-pos">-63bp</td><td>+50 → +54</td><td>176 → 182</td><td class="val-pos">+6.7%</td><td class="val-pos">+5.2%</td><td class="val-pos">+8.8%</td><td>+1.1% / +0.4%</td></tr>
+                <tr data-kind="hike"><td><strong>H2+平台</strong> (97.03–98.08)</td><td class="val-pos">+26.4%</td><td class="val-pos">+22.7%</td><td>大盘成长显著领跑</td><td class="val-pos">-95bp</td><td class="val-pos">-135bp</td><td>+47 → +7</td><td>149 → 180</td><td class="val-pos">+5.6%</td><td class="val-neg">-21.8%</td><td class="val-neg">-35.8%</td><td>+7.5% / +10.8%</td></tr>
+                <tr data-kind="cut"><td><strong>E2</strong> (98.09–98.11)</td><td class="val-pos">+14.4%</td><td class="val-pos">+15.1%</td><td>科技成长加速泡沫化</td><td class="val-pos">-13bp</td><td>+2bp</td><td>+14 → +29</td><td>228 → 251</td><td>0.0%</td><td class="val-pos">+0.6%</td><td class="val-neg">-13.5%</td><td>+1.0% / +4.6%</td></tr>
+                <tr data-kind="hike"><td><strong>H3</strong> (99.06–00.05)</td><td class="val-pos">+3.5%</td><td class="val-pos">+26.6%</td><td>成长极致占优(99年+25.8pp)</td><td class="val-neg">+119bp</td><td class="val-neg">+54bp</td><td>+28 → -37</td><td>212 → 246</td><td class="val-pos">+5.9%</td><td class="val-pos">+4.2%</td><td class="val-pos">+60.7%</td><td>+8.0% / +1.0%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_H3</em> (00.05–01.01)</td><td class="val-neg">-3.8%</td><td class="val-neg">-18.5%</td><td>价值大幅逆袭成长</td><td class="val-pos">-205bp</td><td class="val-pos">-128bp</td><td>-37 → +40</td><td>246 → 277</td><td class="val-pos">+1.6%</td><td class="val-neg">-2.2%</td><td class="val-pos">+2.8%</td><td>+6.0% / +1.6%</td></tr>
+                <tr data-kind="cut"><td><strong>E3</strong> (01.01–03.06)</td><td class="val-neg">-28.7%</td><td class="val-neg">-41.5%</td><td>价值全面跑赢成长</td><td class="val-pos">-353bp</td><td class="val-pos">-183bp</td><td>+40 → +210</td><td>277 → 286(峰379)</td><td class="val-neg">-14.3%</td><td class="val-pos">+29.7%</td><td class="val-pos">+3.6%</td><td>+20.8% / +16.7%</td></tr>
+                <tr data-kind="hike"><td><strong>H4</strong> (04.06–06.06)</td><td class="val-pos">+11.3%</td><td class="val-pos">+6.1%</td><td>价值持续跑赢成长</td><td class="val-neg">+236bp</td><td>+38bp</td><td>+197 → -1</td><td>205 → 167</td><td class="val-neg">-3.8%</td><td class="val-pos">+52.5%</td><td class="val-pos">+86.6%</td><td>+22.5% / -1.4%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_H4</em> (06.06–07.09)</td><td class="val-pos">+20.2%</td><td class="val-pos">+24.4%</td><td>06价值胜→07转成长</td><td class="val-pos">-111bp</td><td class="val-pos">-59bp</td><td>-1 → +51</td><td>167 → 207</td><td class="val-neg">-9.0%</td><td class="val-pos">+22.9%</td><td class="val-pos">+12.6%</td><td>-3.2% / -34.4%</td></tr>
+                <tr data-kind="cut"><td><strong>E4</strong> (07.09–08.12)</td><td class="val-neg">-40.8%</td><td class="val-neg">-41.6%</td><td>成长较金融价值抗跌</td><td class="val-pos">-319bp</td><td class="val-pos">-210bp</td><td>+51 → +160</td><td>207 → 601(极值)</td><td class="val-pos">+4.7%</td><td class="val-pos">+17.2%</td><td class="val-neg">-48.5%</td><td>-13.5% / -52.7%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_E4</em> (08.12–15.12)</td><td class="val-pos">+126.3%</td><td class="val-pos">+217.5%</td><td>大盘科技成长长牛(15年+9.5pp)</td><td>+16bp</td><td class="val-pos">-18bp</td><td>+160 → +126</td><td>601 → 322</td><td class="val-pos">+21.3%</td><td class="val-pos">+22.6%</td><td class="val-neg">-9.6%</td><td>+14.9% / +104.6%</td></tr>
+                <tr data-kind="hike"><td><strong>H5</strong> (15.12–18.12)</td><td class="val-pos">+22.6%</td><td class="val-pos">+32.5%</td><td>16价值反弹→17–18成长领跑</td><td class="val-neg">+170bp</td><td class="val-neg">+59bp</td><td>+126 → +15</td><td>322 → 230</td><td class="val-neg">-2.5%</td><td class="val-pos">+20.9%</td><td class="val-pos">+33.2%</td><td>+16.8% / -4.5%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_H5</em> (18.12–19.07)</td><td class="val-pos">+18.9%</td><td class="val-pos">+23.2%</td><td>成长显著领跑价值</td><td class="val-pos">-84bp</td><td class="val-pos">-77bp</td><td>+15 → +22</td><td>230 → 222</td><td class="val-pos">+2.5%</td><td class="val-pos">+11.6%</td><td class="val-pos">+15.8%</td><td>+1.5% / +13.2%</td></tr>
+                <tr data-kind="cut"><td><strong>E5A</strong> (19.07–19.10)</td><td class="val-pos">+1.9%</td><td class="val-pos">+1.4%</td><td>成长与大盘均衡上涨</td><td class="val-pos">-29bp</td><td class="val-pos">-35bp</td><td>+22 → +16</td><td>222 → 221</td><td class="val-neg">-1.1%</td><td class="val-pos">+5.3%</td><td class="val-neg">-5.9%</td><td>+1.2% / +8.1%</td></tr>
+                <tr data-kind="cut"><td><strong>E5B</strong> (20.02–20.03)</td><td class="val-neg">-12.5%</td><td class="val-neg">-10.1%</td><td>居家科技成长抗跌(20年&gt;+35pp)</td><td class="val-pos">-88bp</td><td class="val-pos">-63bp</td><td>+17 → +42</td><td>211 → 342(4月347)</td><td class="val-pos">+0.9%</td><td class="val-neg">-1.3%</td><td class="val-neg">-42.2%</td><td>+0.3% / -19.2%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_E5B</em> (20.03–22.03)</td><td class="val-pos">+75.3%</td><td class="val-pos">+84.7%</td><td>成长领涨后22年初转价值</td><td class="val-neg">+146bp</td><td class="val-neg">+126bp</td><td>+42 → +22</td><td>342 → 216</td><td class="val-neg">-0.7%</td><td class="val-pos">+21.7%</td><td class="val-pos">+271.4%</td><td>+37.0% / +35.2%</td></tr>
+                <tr data-kind="hike"><td><strong>H6</strong> (22.03–23.07)</td><td class="val-pos">+1.3%</td><td class="val-pos">+0.9%</td><td>22年价值大胜(+22pp)→23年AI成长</td><td class="val-neg">+292bp</td><td class="val-neg">+177bp</td><td>+22 → -93</td><td>216 → 184</td><td class="val-pos">+3.4%</td><td class="val-pos">+0.6%</td><td class="val-neg">-29.9%</td><td>+3.3% / -14.7%</td></tr>
+                <tr data-kind="plateau"><td><em>平台 P_H6</em> (23.07–24.09)</td><td class="val-pos">+25.6%</td><td class="val-pos">+26.8%</td><td>AI“七巨头”成长领跑</td><td class="val-pos">-121bp</td><td class="val-pos">-18bp</td><td>-93 → +10</td><td>184 → 170</td><td class="val-neg">-1.0%</td><td class="val-pos">+35.6%</td><td class="val-neg">-7.7%</td><td>+5.6% / -7.1%</td></tr>
+                <tr data-kind="cut"><td><strong>E6</strong> (24.09–25.12)</td><td class="val-pos">+18.8%</td><td class="val-pos">+27.8%</td><td>成长与金融价值双强(R1000V +13.6%)</td><td class="val-pos">-12bp</td><td class="val-neg">+42bp</td><td>+10 → +64</td><td>170 → 176</td><td class="val-neg">-2.3%</td><td class="val-pos">+62.2%</td><td class="val-neg">-17.5%</td><td>+2.3% / +1.5%</td></tr>
+                <tr data-kind="hike"><td><strong>H7</strong> (26.09.16–12.04)</td><td class="val-neg">-3.4%</td><td class="val-neg">-6.9%</td><td><strong>价值显著跑赢</strong>(26YTD R1000V +22.4%)</td><td>+14bp</td><td>0bp</td><td>+36 → +22</td><td>146 → 150</td><td class="val-pos">+5.4%</td><td class="val-neg">-8.6%</td><td class="val-neg">-14.6%</td><td>0.0%(9月) / +9.9%(10月)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><strong>核算口径：</strong>① E0–E6 按起止月序列核算，H1 峰值平台期（95.02–95.07）内 SPX +15.3%、IXIC +26.1%、10Y -119 bps；② H7 按 2026-09-16 收盘至 2026-12-04 收盘日频核算（2Y/10Y 取财政部 CMT 4.79%/5.01%，若取 US Macro 12月2–3日快照 4.86%/5.07% 则变动为 +21bp/+6bp）；③ 成长/价值采用美元计价罗素1000成长与价值指数实证。</p>
+
+          <h3 class="subsection-title" id="sec-m3-2">3.2 五大类资产核心受影响机制深度剖析</h3>
+          <div class="tabs-nav" data-tab-group="assets">
+            <button class="tab-btn active" data-tab="asset-eq" type="button">美股与风格轮动</button>
+            <button class="tab-btn" data-tab="asset-fi" type="button">美债与信用利差</button>
+            <button class="tab-btn" data-tab="asset-fx" type="button">美元指数 (DXY)</button>
+            <button class="tab-btn" data-tab="asset-cmd" type="button">黄金与原油大宗</button>
+            <button class="tab-btn" data-tab="asset-re" type="button">美国房地产</button>
+          </div>
+
+          <div class="card">
+            <div class="tab-panel active" id="asset-eq" data-tab-group="assets">
+              <ul class="clean-list">
+                <li><strong>首加12个月高胜率：</strong>1990年以来前六轮加息中，除 2022年（H6 首年 <span class="val-neg">-9.29%</span>，因起点 CPI 8.54% 且 CAPE 高达 36.9 倍）外，其余五轮在首次加息后 12 个月全部上涨（H1 +4.33%、H2 +45.52%、H3 +5.97%、H4 +4.43%、H5 +9.54%）。</li>
+                <li><strong>末次加息后软硬着陆分水岭：</strong>软着陆场景下，贴现率见顶驱动牛市延续（1995.02后12个月 <span class="val-pos">+31.40%</span>、2018.12后 <span class="val-pos">+28.88%</span>、2023.07后 <span class="val-pos">+20.34%</span>）；硬着陆场景下盈利崩溃吞噬降息利好（2000.05后12个月 <span class="val-neg">-11.60%</span>，E3 与 E4 峰谷回撤达 -49.1% 与 -56.8%）。</li>
+                <li><strong>成长 vs. 价值久期轮动：</strong>高估值遇高实际利率触发风格逆转——2026年 H7 沃什重启加息后，标普500 CAPE 处 <strong>39.0–40.6倍</strong> 历史高位（97%分位），长端实际利率逼近 3%，推动<strong>罗素1000价值指数 2026YTD 大涨 +22.39%</strong>，显著碾压同期标普500（+6.6%）与纳指（+4.1%）。</li>
+              </ul>
+            </div>
+            <div class="tab-panel" id="asset-fi" data-tab-group="assets">
+              <ul class="clean-list">
+                <li><strong>2024.09–2026.11“降息期扭曲陡峭化”：</strong>自首次降息前夕至2026年11月初，1M美债下行 103 bps，30Y美债却逆势大涨 <strong>130 bps</strong>，10Y攀升至 5.01%–5.08%。财政赤字发债、联储退出长端购买、沃什市场化定价与能源通胀共同推升期限溢价。</li>
+                <li><strong>股债相关性转正：</strong>2021年以来股债相关系数持续转正，10Y美债对通胀意外的反应强度达 2000–2019 年均值的约 3 倍，传统股债平衡对冲失效。</li>
+                <li><strong>信用利差跨周期极值与分化：</strong>危机均爆发于高息滞后期——2001–02年违约率 10.1%、HY OAS 破 1,000 bps、Baa–10Y 达 379 bps；2008年底 IG OAS 创 656 bps、Baa–10Y 达 601 bps、HY OAS 飙至 1,988–2,182 bps；2026年12月初 HY OAS 收于 <strong>348–351 bps</strong>（IG 94–95 bps），但单 B 级高收益债到期收益率已达 <strong>8.74%–8.82%</strong>，底层再融资分化加剧。</li>
+              </ul>
+            </div>
+            <div class="tab-panel" id="asset-fx" data-tab-group="assets">
+              <ul class="clean-list">
+                <li><strong>“买预期、卖事实”提前抢跑：</strong>H1（-9.0%）、H4（-3.8%）与 H5（-2.5%）加息期内 DXY 均录得净下跌，因汇率在首加前半年至一年已提前透支紧缩预期（如 2014–15年连涨 +12.8% 与 +9.3%）。</li>
+                <li><strong>美元微笑理论（Dollar Smile）三维度：</strong>① <strong>左翼避险：</strong>2008雷曼、2020.03疫情、2026春中东冲突推动离岸去杠杆暴涨；② <strong>右翼相对优势：</strong>1999–00、2022及2026下半年 Q3 GDP +4.3% 叠加紧缩推动 DXY 升至 <strong>104.93–105.04</strong>（21个月高点）；③ <strong>微笑底部：</strong>全球同步扩张与联储平稳降息（如 2025年 E6 全年跌 -9.4%）时美元趋势性走弱。</li>
+              </ul>
+            </div>
+            <div class="tab-panel" id="asset-cmd" data-tab-group="assets">
+              <ul class="clean-list">
+                <li><strong>黄金三段式跃迁：</strong>1990–99大缓和熊市（$420→$253）→ 2001–21与 10Y TIPS 保持 -0.82 至 -0.84 负相关 → 2022–25 全球央行年均购金逾 1,000吨脱钩冲上 <strong>$5,405–$5,478/盎司</strong> → 2026下半年 10Y TIPS 升至 <strong>2.91%–2.95%</strong> 触发机构抛售与实际利率再挂钩，12月4日回落至 <strong>$3,797/盎司</strong>（年内回吐约 -14.5%）。</li>
+                <li><strong>原油与大宗抗滞胀回归：</strong>2026年春中东冲突推升 WTI 现货4月一度突破 <strong>$114.58/桶</strong>，12月4日 WTI 现货回落至 <strong>$83.15/桶</strong>（布伦特 <strong>$91.63/桶</strong>）；彭博大宗商品总回报指数（BCOMTR）2026YTD 录得 <span class="val-pos">+21.41%</span>（现货 BCOM +17.30%），成为抵御“股债双杀”的战略资产。</li>
+              </ul>
+            </div>
+            <div class="tab-panel" id="asset-re" data-tab-group="assets">
+              <ul class="clean-list">
+                <li><strong>2004–08 供给过剩与次贷踩踏：</strong>新屋开工由 2006.01 峰值 227.3万套断崖跌至 2009.04 的 47.8万套，次级 ARM 浮动重置引爆法拍潮，凯斯-席勒全国房价指数自峰值重挫逾 26%。</li>
+                <li><strong>2022–26 “惜售锁息”量缩价挺：</strong>截至 2026Q2 仍有 <strong>65.6%</strong> 存量房贷利率低于 5%。当30年期按揭利率随沃什加息重返 <strong>7.21%</strong> 时，二手房换手冻结（成屋销售腰斩至 <strong>375万套</strong>、11月 NAHB 信心 25点、Q3 住宅投资 -3.4%），但稀缺挂牌反将凯斯-席勒全国房价指数于 2026.09 推至 <strong>334.82</strong> 历史新高（同比 +2.1%），有效阻隔次贷式违约。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             模块 4：历史周期全球主要经济体溢出冲击与政策应对（1990–2025）
+             ================================================================ -->
+        <section class="module" id="sec-m4">
+          <div class="section-kicker">Module 04 · Global Spillovers (1990–2025)</div>
+          <h2 class="section-title">四、历史周期全球主要经济体溢出冲击与政策应对（1990–2025）</h2>
+
+          <div class="tabs-nav" data-tab-group="global">
+            <button class="tab-btn active" data-tab="glob-1" type="button">1990–1996 (E0/H1/E1)</button>
+            <button class="tab-btn" data-tab="glob-2" type="button">1997–2003 (H2–E3)</button>
+            <button class="tab-btn" data-tab="glob-3" type="button">2004–2014 (H4/E4/QE)</button>
+            <button class="tab-btn" data-tab="glob-4" type="button">2015–2025 (H5–E6)</button>
+          </div>
+
+          <div class="card">
+            <div class="tab-panel active" id="glob-1" data-tab-group="global">
+              <div class="grid-2">
+                <div>
+                  <strong>欧洲与英国：黑色星期三与通胀目标制</strong>
+                  <p>两德统一高通胀迫使德国央行逆势加息至 <strong>8.75%</strong>，美德背离将衰退中的英国推入绝境；1992年9月16日英国央行干预未果被迫退出 ERM、英镑贬值 15%，但由此确立现代通胀目标制。</p>
+                </div>
+                <div>
+                  <strong>日本：资产负债表衰退与失去的十年</strong>
+                  <p>泡沫破灭后迟至 1991.07 降息，1995.09 降至 <strong>0.50%</strong> 贴现率，但银行不良资产淤塞信贷管道，陷入年均 GDP 不足 0.9% 的失去的十年。</p>
+                </div>
+                <div>
+                  <strong>中国：1994.01.01 汇率并轨</strong>
+                  <p>主动将官方汇率与调剂汇率一次性并轨至 <strong>8.70</strong>，确立结售汇制；当年出口大增 <strong>+32%</strong>、外储翻倍至 <strong>$516亿</strong>，为抵御外部冲击筑牢防线。</p>
+                </div>
+                <div>
+                  <strong>新兴市场：墨西哥龙舌兰危机</strong>
+                  <p>过度依赖短期美元挂钩国库券（Tesobonos 膨胀至 <strong>$292亿</strong>），美联储 1994 加息触发外资骤停、比索腰斩，最终依赖 <strong>$500亿</strong>国际救援包平息。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="glob-2" data-tab-group="global">
+              <div class="grid-2">
+                <div>
+                  <strong>新兴市场：亚洲风暴与俄债违约 / LTCM</strong>
+                  <p>1997.07 泰铢崩溃蔓延至韩、印尼、马（IMF 发起逾千亿美元救援，马来西亚实施资本管制）；1998.08 俄债违约击穿 LTCM 25倍杠杆，倒逼美联储 E2 救市。</p>
+                </div>
+                <div>
+                  <strong>中国：坚守 8.28 与特别国债注资四大行</strong>
+                  <p>履行人民币不贬值承诺；<strong>1998年发行 2,700亿元人民币特别国债</strong>注资工农中建四大行、剥离不良资产，开启现代股份制改革。</p>
+                </div>
+                <div>
+                  <strong>欧日：欧元稳汇与日银首创 ZIRP / QE</strong>
+                  <p>欧央行 1999–2000 7次加息 +225bp 稳汇后于 2001–03 大降 -275bp；日银 1999.02 首推零利率（ZIRP），<strong>2001.03 首创量化宽松（QE）</strong>。</p>
+                </div>
+                <div>
+                  <strong>拉美制度分化：巴西转型 vs. 阿根廷崩溃</strong>
+                  <p>巴西 1999 建立“浮动汇率+通胀目标+财政盈余”三支柱平稳过关；阿根廷死守 1:1 货币局，2001.12 限制取款并引爆千亿美元主权违约。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="glob-3" data-tab-group="global">
+              <div class="grid-2">
+                <div>
+                  <strong>国际体系：央行美元互换网与欧日波折</strong>
+                  <p>2008.12 美联储央行美元互换余额创 <strong>$5,860亿</strong>峰值充当国际最后贷款人；欧央行 2008/2011 误判加息引爆欧债危机，直至德拉吉 OMT 与负利率；日本 2013 启动超级 QQE。</p>
+                </div>
+                <div>
+                  <strong>中国：2005“7·21汇改”与2008“四万亿”</strong>
+                  <p>2005.07.21 转向有管理浮动，至 2008 中升值逾 <strong>21%</strong>、存准率提至 <strong>21.5%</strong>；2008.11 推出 <strong>4万亿元</strong>刺激（占 GDP 12.5%），率先托底复苏。</p>
+                </div>
+                <div>
+                  <strong>新兴市场：2013“缩减恐慌”</strong>
+                  <p>2013.05 伯南克释放 QE3 退出信号致 10Y 美债飙升 132bp，“脆弱五国”（印、巴、印尼、南非、土）遭遇汇率血洗，多国被迫紧急加息护储。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="glob-4" data-tab-group="global">
+              <div class="grid-2">
+                <div>
+                  <strong>新兴市场：2018 阿土危机与主权违约</strong>
+                  <p>2018 阿根廷加息至 60% 并获 IMF 史上最高 <strong>$570亿</strong>贷款，土耳其加息至 24%；2022–23 高息期再引发斯里兰卡、加纳主权违约。</p>
+                </div>
+                <div>
+                  <strong>发达市场：英国 LDI 与日元套息闪崩</strong>
+                  <p>2022.09 英国特拉斯减税引爆 LDI 养老金危机，BOE 急购 <strong>193亿英镑</strong>长债；2024.08.05 日银加息叠加美股回调引爆约 <strong>$2,500亿</strong>日元套息平仓闪崩（日经单日 -12.4%）。</p>
+                </div>
+                <div>
+                  <strong>中国：8·11 逆周期因子与 10万亿化债</strong>
+                  <p>建立“收盘价+一篮子+逆周期因子”机制，2020坚守不搞大水漫灌；2024–25 自主降息降准，并于 <strong>2024.11 推出 10万亿元地方隐性债务置换</strong>。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             模块 5：2026年沃什重启加息周期（H7）与全球五大经济体最新定格
+             ================================================================ -->
+        <section class="module" id="sec-m5">
+          <div class="section-kicker">Module 05 · 2026 Warsh Tightening & Global Divergence</div>
+          <h2 class="section-title">五、2026年沃什重启加息周期（H7）与全球五大经济体最新定格</h2>
+
+          <h3 class="subsection-title" id="sec-m5-1">5.1 2026年12月4日三大核心矛盾</h3>
+          <div class="grid-3" style="margin-bottom:22px;">
+            <div class="card">
+              <div class="badge badge-warning" style="margin-bottom:8px;">矛盾一 · 宏微观撕裂</div>
+              <h4 style="margin:0 0 8px;font-size:14.5px;">高增长高通胀 vs. 11月非农骤冷</h4>
+              <p style="font-size:13px;margin:0;">Q3 GDP 年化上修至 <strong>+4.3%</strong>、10月核心 PCE 升至 <strong>3.3%</strong>，但 12月4日公布的 11月非农意外<strong>减少 6,000人</strong>（前两月下修 7.8万、时薪增速 2.97%），CME 12月 +50bp 激进加息概率由 8.8% 降至 <strong>5%</strong>。</p>
+            </div>
+            <div class="card">
+              <div class="badge badge-destructive" style="margin-bottom:8px;">矛盾二 · 流动性管道梗阻</div>
+              <h4 style="margin:0 0 8px;font-size:14.5px;">SOFR 破顶与“加息配买短债”</h4>
+              <p style="font-size:13px;margin:0;">ON RRP 几近归零（$2.42亿–$8.76亿）叠加8月起暂停 RMP，11月30日国债结算推升 <strong>SOFR 至 4.03%</strong>（12月1日 4.02%）刺穿上限，银行三日向 SRF 紧急拆借 <strong>$990亿</strong>（单日 $417亿），倒逼 12月中旬重启国库券购买。</p>
+            </div>
+            <div class="card">
+              <div class="badge badge-info" style="margin-bottom:8px;">矛盾三 · 高实际利率杀估值</div>
+              <h4 style="margin:0 0 8px;font-size:14.5px;">AI 商业化扰动与科技股回调</h4>
+              <p style="font-size:13px;margin:0;">12月4日受 OpenAI 营收传闻与英伟达 10-Q 推迟冲击，NVDA 跌 -7.81%、AMD -8.01%、ORCL -9.44%、CoreWeave -12.23%，纳指单日 -2.37% 收于 <strong>24,186.78</strong>（H7累跌 -6.90%），标普收 <strong>7,297.07</strong>（H7累跌 -3.37%）。</p>
+            </div>
+          </div>
+
+          <h3 class="subsection-title" id="sec-m5-2">5.2 2026年全球五大经济体溢出与应对全景表（截至 2026-12-04）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>经济体与货币当局</th>
+                  <th>政策利率与年内动作</th>
+                  <th>汇、债、股最新溢出表现</th>
+                  <th>核心约束与12月议息预期</th>
+                  <th>货币、财政与汇率工具箱</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>美国</strong><br>(Fed / Warsh)</td>
+                  <td><strong>3.75%–4.00%</strong><br>(9/16 +25bp；10/28 10–2暂停)</td>
+                  <td>DXY 104.93(21月高点)；10Y 5.01%，TIPS 2.89–2.91%；纳指 H7 -6.9%</td>
+                  <td>Q3 GDP +4.3%、核PCE 3.3%偏热，但11月非农 -6k、SOFR 4.03%破顶</td>
+                  <td>废除前瞻指引；12/8–9大概率 +25bp 至 4.00–4.25%，12月中旬或重启国库券 RMP</td>
+                </tr>
+                <tr>
+                  <td><strong>欧元区/德国</strong><br>(ECB)</td>
+                  <td>存款便利 <strong>2.50%</strong><br>(6月、9月各+25bp，10/29暂停)</td>
+                  <td>EUR/USD 1.0828；主权10Y均息升约35bp；德DAX稳健</td>
+                  <td>10月 HICP 4.0%(能源+21.0%，核心2.6%)，Q3 GDP 季率仅 +0.4%</td>
+                  <td>抢先美联储加息防二次通胀；APP/PEPP 缩表、TPI 备而不发；12/17 96%概率再加至 2.75%</td>
+                </tr>
+                <tr>
+                  <td><strong>日本</strong><br>(BOJ / 财务省)</td>
+                  <td>隔夜拆借 <strong>1.25%</strong><br>(6月、9月各+25bp创31年新高)</td>
+                  <td>USD/JPY 7月触164后现处 160.7–161；日经12/4随AI回调 -2.7%</td>
+                  <td>春斗涨薪+财政扩张+能源涨价，利差收窄未扭转弱日元</td>
+                  <td>年内逾 <strong>27万亿日元</strong>创纪录干预(含7月底美日联合干预)；缩表逾$4,070亿，12/17–18拟再加至 1.50%</td>
+                </tr>
+                <tr>
+                  <td><strong>英国</strong><br>(BOE / 财政部)</td>
+                  <td>基准利率 <strong>4.00%</strong><br>(11/5 8–1投票加息+25bp)</td>
+                  <td>GBP/USD 1.294–1.299；10Y英债 5.2–5.3%；富时100首破 11,000</td>
+                  <td>预计 CPI 2027年中冲向 5%；高按揭重创房企(Vistry暴跌75%)</td>
+                  <td>12/17 利率期货100%计价加息(91.4%升至4.25%)；历史性增税使税负占GDP升破 37.2%</td>
+                </tr>
+                <tr>
+                  <td><strong>中国</strong><br>(PBOC / 财政部)</td>
+                  <td><strong>隔夜逆回购主锚 1.25%</strong><br>(10/30切换) / 1Y LPR 3.0%连稳18月</td>
+                  <td>USD/CNY 稳守 6.66–6.67；10Y中债破 1.6%；外储 $3.41万亿</td>
+                  <td>11月制造业 PMI 49.4、非制造业 49.7，承受美 22.8% 有效关税</td>
+                  <td>同业活期存款降至 1.25% 护息差、8,000亿买断式逆回购；连续两年 <strong>4.0%</strong> 官方赤字率+1.3万亿特别国债</td>
+                </tr>
+                <tr>
+                  <td><strong>典型新兴市场</strong><br>(印/印尼/韩/巴/墨)</td>
+                  <td>印尼 6.0%、印度 5.5%、韩国 3.25%均+25bp；巴西 13.75%暂停；墨 6.25%(-25bp)</td>
+                  <td>卢比 92.99，韩元 1,317(Kospi跌-5%临停)，雷亚尔 5.70，墨比索 19.78–19.85</td>
+                  <td>强美元+高油价+美关税三重挤压，国内产出与财政空间分化</td>
+                  <td>亚洲油气进口国加息护汇；巴西以 +8.72% 极高实际利率对冲财政担忧；土耳其维持 36% 正统高息</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lead-box" style="margin-top:20px;">
+            <strong>结语（2027年胜负手）：</strong>站在 2026年12月8–9日 FOMC 决议前夕，沃什执掌的美联储正面临“抗击 3.3% 黏性核心通胀、修复 SOFR 突破走廊暴露的准备金管道危机、以及权衡 11 月非农转负与近万亿美元 AI 私人债务杠杆”的三重拷问——美联储在政策利率上限与国库券购买规模上的平衡抉择，将决定 2027 年全球市场是重演 1995 年“中段微调后续写繁荣”，还是步入 1999–2000 年“高实际利率全面信用出清”。
+          </div>
+        </section>
+
+        <!-- ================================================================
+             模块 6：附录、数据口径与编辑备注 + 可折叠参考文献
+             ================================================================ -->
+        <section class="module" id="sec-m6">
+          <div class="section-kicker">Module 06 · Audit Notes & References</div>
+          <h2 class="section-title">六、附录、数据口径与编辑备注（Institutional Audit Notes）</h2>
+
+          <div class="card card-subtle">
+            <ul class="clean-list">
+              <li><strong>双截点对齐说明：</strong>长周期月度统计对齐 US Macro 底座（截至 2026年12月2–3日快照，10Y 5.07%、2Y 4.86%）；最新市场收盘价、11月非农就业与利率期货概率均截取至 <strong>2026年12月4日收盘</strong>（美国财政部 CMT 10Y 5.01%、2Y 4.79%）。</li>
+              <li><strong>2025年10月联邦政府停摆数据补位：</strong>因 2025年10月美国联邦政府停摆导致 BLS 当月数据采集中断，2025年10月失业率及 2025年10月、2026年10月 CPI 同比官方读数缺失，本文采用 BEA 月度核心 PCE 同比（2026.10 为 3.26%/约3.3%）与3个月折年核心 CPI 交叉补位。</li>
+              <li><strong>跨周期信用利差统一口径：</strong>因 ICE BofA HY/IG OAS 指数自 1996年底起算（且 FRED 自 2026年4月起仅保留近3年滚动窗口），跨周期全表统一采用 1953 年以来连续发布的穆迪 Baa–10Y 利差（BAA10Y），并在正文中补充各周期高收益债 OAS 极值与最新读数。</li>
+              <li><strong>原油口径审计提示：</strong>2026年12月4日收盘 WTI 现货价格为 <strong>$83.15/桶</strong>，布伦特（Brent）现货为 <strong>$91.63/桶</strong>，报告中已严格区分两者口径，避免混用。</li>
+            </ul>
+          </div>
+
+          <details class="ref-details">
+            <summary>展开查看核心官方档案与机构参考文献清单（按来源归类）</summary>
+            <div class="ref-grid">
+              <div>
+                <strong>一、央行与官方统计档案</strong>
+                <ul class="clean-list" style="margin-top:6px;">
+                  <li>Federal Reserve Open Market Operations Archive (1990–2026) &amp; H.15 / H.4.1</li>
+                  <li>Federal Reserve Financial Stability Report (Nov 13, 2026) &amp; Monetary Policy Report (Jul 2026)</li>
+                  <li>FRBSF Economic Letter 2026-30: <em>Bank Regulation Affects Monetary Policy Transmission</em> (Oct 13, 2026)</li>
+                  <li>Transcript of Chairman Kevin Warsh's Press Conference (Jun 17, 2026)</li>
+                  <li>BEA Q3 2026 GDP Second Estimate (Nov 25, 2026) &amp; BLS Nov 2026 Employment Situation (Dec 4, 2026)</li>
+                  <li>FRED (DFEDTAR/DFEDTARU, EFFR, DGS2, DGS10, T10Y2Y, FII10, BAA10Y, WALCL, USREC)</li>
+                </ul>
+              </div>
+              <div>
+                <strong>二、卖方实证库与国际机构研究</strong>
+                <ul class="clean-list" style="margin-top:6px;">
+                  <li>Bloomberg ASKB 底稿 <em>US Macro</em>（涵盖 Bloomberg Intelligence, Ned Davis Research, Sixth Street, Third Bridge, GLG, SMBC Nikko, Citi, BCA Research, UBS, Evercore ISI, Daiwa, Mizuho, Natixis, CFRA, TS Lombard）</li>
+                  <li>OFR Working Paper 23-04: <em>Anatomy of the Repo Rate Spikes in September 2019</em></li>
+                  <li>BIS Working Paper No. 32 (1994 Bond Market Turbulence) &amp; BIS AER 2026</li>
+                  <li>IMF, World Bank, ECB, Bank of England, Bank of Japan, PBOC 及各国央行2026年底政策公告</li>
+                  <li>Freddie Mac PMMS, S&amp;P Case-Shiller, Russell Investments, Moody's Default Studies</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <footer class="footer">
+          <span>《1990年代至今美联储15阶段加降息周期全复盘》· 交互式机构研究底稿</span>
+          <span>数据截点：2026-12-04 ｜ 仅供宏观研究参考，不构成任何投资建议</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. 浅色 / 深色主题切换
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function updateThemeUI(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        themeLabel.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        updateThemeUI(next);
+      });
+
+      // 2. 打印功能
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // 3. 移动端侧边栏抽屉
+      const sidebar = document.getElementById('sidebar');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      mobileMenuBtn.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.toc-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+        });
+      });
+
+      // 4. 滚动监听自动高亮目录 (Scroll-Spy)
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const targets = tocLinks
+        .map(function (l) {
+          const id = l.getAttribute('href').slice(1);
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      function onScroll() {
+        let currentId = targets[0] ? targets[0].id : '';
+        const offset = 110;
+        for (let i = 0; i < targets.length; i++) {
+          const rect = targets[i].getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = targets[i].id;
+          }
+        }
+        tocLinks.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 5. 15阶段 FOMC 矩阵筛选器
+      const fomcFilter = document.getElementById('fomcFilter');
+      const fomcRows = Array.from(document.querySelectorAll('#fomcTable tbody tr'));
+      const fomcCount = document.getElementById('fomcCount');
+
+      fomcFilter.addEventListener('click', function (e) {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        fomcFilter.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const mode = btn.getAttribute('data-filter');
+        let visible = 0;
+        fomcRows.forEach(function (row) {
+          const type = row.getAttribute('data-type');
+          const landing = row.getAttribute('data-landing');
+          let show = true;
+          if (mode === 'hike') show = type === 'hike';
+          else if (mode === 'cut') show = type === 'cut';
+          else if (mode === 'soft') show = landing === 'soft';
+          else if (mode === 'hard') show = landing === 'hard';
+          row.classList.toggle('hidden-row', !show);
+          if (show) visible++;
+        });
+        fomcCount.textContent = '显示 ' + visible + ' / ' + fomcRows.length + ' 阶段';
+      });
+
+      // 6. 15阶段大事记手风琴 (Accordion)
+      const accItems = Array.from(document.querySelectorAll('#cycleAccordion .acc-item'));
+      accItems.forEach(function (item) {
+        item.querySelector('.acc-trigger').addEventListener('click', function () {
+          item.classList.toggle('open');
+        });
+      });
+
+      document.getElementById('expandAllAcc').addEventListener('click', function () {
+        accItems.forEach(function (item) { item.classList.add('open'); });
+      });
+
+      document.getElementById('collapseAllAcc').addEventListener('click', function () {
+        accItems.forEach(function (item) { item.classList.remove('open'); });
+      });
+
+      // 7. 六大类资产矩阵筛选器
+      const assetFilter = document.getElementById('assetFilter');
+      const assetRows = Array.from(document.querySelectorAll('#assetTable tbody tr'));
+      const assetCount = document.getElementById('assetCount');
+
+      assetFilter.addEventListener('click', function (e) {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        assetFilter.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const mode = btn.getAttribute('data-filter');
+        let visible = 0;
+        assetRows.forEach(function (row) {
+          const kind = row.getAttribute('data-kind');
+          const show = mode === 'all' || kind === mode;
+          row.classList.toggle('hidden-row', !show);
+          if (show) visible++;
+        });
+        assetCount.textContent = '显示 ' + visible + ' / ' + assetRows.length + ' 窗口';
+      });
+
+      // 8. 通用 Tabs 切换逻辑（资产剖析 & 全球历史溢出）
+      document.querySelectorAll('.tabs-nav').forEach(function (nav) {
+        const group = nav.getAttribute('data-tab-group');
+        nav.addEventListener('click', function (e) {
+          const btn = e.target.closest('.tab-btn');
+          if (!btn) return;
+          const targetId = btn.getAttribute('data-tab');
+          nav.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          document.querySelectorAll('.tab-panel[data-tab-group="' + group + '"]').forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === targetId);
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="/reports/report-tracker.js"></script>
+</body>
+</html>

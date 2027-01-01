@@ -18,36 +18,8 @@ const articles = (await getCollection('articles'))
 ---
 
 <BaseLayout lang={lang}>
-  <!-- Hero -->
-  <section class="border-b border-zinc-200 pb-10">
-    <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">
-      <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-      <span>{t.hero.badge}</span>
-    </div>
-    <h1 class="mt-4 max-w-3xl text-2xl font-bold tracking-tight text-zinc-950 sm:text-4xl sm:leading-tight">
-      {t.hero.title}
-    </h1>
-    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-      {t.hero.subtitle}
-    </p>
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a
-        href={`/${lang}/demos/`}
-        class="inline-flex min-h-[42px] items-center rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800"
-      >
-        {t.hero.ctaDemos}
-      </a>
-      <a
-        href={`/${lang}/reports/`}
-        class="inline-flex min-h-[42px] items-center rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100"
-      >
-        {t.hero.ctaReports}
-      </a>
-    </div>
-  </section>
-
   <!-- Featured Interactive Demos -->
-  <section class="mt-10">
+  <section>
     <div class="flex items-end justify-between gap-4">
       <div>
         <h2 class="text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl">{t.sections.featuredDemos}</h2>
