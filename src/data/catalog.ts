@@ -99,5 +99,20 @@ export const REPORTS: ReportItem[] = [
       title: 'Fed Rate Cycles Since 1990 (15 Phases): US Transmission, Cross-Asset Rotation & Global Spillovers',
       summary: '37-year empirical review built on Bloomberg ASKB (US Macro) and FOMC/FRED archives—featuring interactive 15-phase FOMC filters, 22-window cross-asset returns, and late-2026 global policy divergence.'
     }
+  },
+  {
+    id: 'santa-claus-rally-20y',
+    href: '/reports/santa-claus-rally-20y.html',
+    date: 'Data as of 2026-12-16',
+    tags: ['US Equities', 'Seasonality', 'BLPAPI', 'Sector ETFs', 'Visual Report'],
+    format: 'Bloomberg BLPAPI · Visual Report',
+    zh: {
+      title: '美股圣诞行情 20 年实证统计图谱（2006–2025 + 2026 实时定位）',
+      summary: '【Bloomberg BLPAPI 实证 · 数据截至 2026-12-16】覆盖过去 20 个完整广义圣诞窗口（12 月 15 日至次年 1 月第 2 交易日），内含 6 张高分辨率多维度统计图：年度收益分布、窗口内日度路径、波动率与量能不对称、11 个 GICS 行业 ETF 动量轮动热力图及 2026 实时切片。'
+    },
+    en: {
+      title: 'U.S. Equity Santa Claus Rally: 20-Year Empirical Visual Report (2006–2025 + 2026 Live)',
+      summary: '[Bloomberg BLPAPI Study · Data as of 2026-12-16] 20-year empirical study of the Broad Santa Window (Dec 15 to Jan T+2) with 6 high-resolution multi-panel charts covering yearly returns, intra-window paths, vol/volume asymmetry, 11 GICS Sector ETF momentum heatmaps, and 2026 live positioning.'
+    }
   }
 ];
