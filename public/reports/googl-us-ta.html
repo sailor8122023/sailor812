@@ -146,6 +146,21 @@ td.n{font-family:var(--f-mono);text-align:right}
 </head>
 <body>
 <div class="wrap">
+  <section class="panel" style="padding:14px 18px;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span style="display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.02em;">Built on Bloomberg BQNT</span>
+        <span style="font-size:14.5px;font-weight:650;color:var(--ink);">美股技术面支撑压力与期权隐含波动交互面板（Alphabet / GOOGL 实盘示例）</span>
+      </div>
+      <span class="num" style="display:inline-flex;align-items:center;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--chip);font-size:12px;font-weight:600;color:var(--ink);">数据截至日期：2026-12-01</span>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.65;color:var(--muted);">
+      <strong style="color:var(--ink);">项目简介：</strong>本项目基于 <strong style="color:var(--ink);">Bloomberg BQNT（BQuant）</strong> 平台与 BQL 数据接口开发，此处导出 <strong style="color:var(--ink);">Alphabet Inc. (GOOGL US Equity)</strong> 单公司静态快照用于公开交互演示。面板集成多周期<strong style="color:var(--ink);">支撑/压力区域识别与强度分级</strong>（37 个区域）、零前视偏差<strong style="color:var(--ink);">K 线形态与突破信号</strong>（25 条及目标/止损追踪）、<strong style="color:var(--ink);">RSI/MACD 顶底背离</strong>，以及基于 BQL 期权链与波动率曲面计算的 <strong style="color:var(--ink);">4 期限 ±1σ / ±2σ 期权隐含波动区间</strong>（可在 K 线图右上角切换本周五、下周五、月度到期并支持历史逐日回放）。
+    </p>
+    <div style="font-size:11.5px;color:var(--muted);">
+      Built with Bloomberg BQNT &amp; BQL · Static single-name showcase (GOOGL US Equity) · Data as of <span class="num">2026-12-01</span> · For methodology &amp; interactive demonstration only, not investment advice.
+    </div>
+  </section>
   <header class="top">
     <div class="id">
       <div class="pick">
