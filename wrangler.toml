@@ -1,0 +1,8 @@
+name = "yang-wang-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-04-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yang_wang_visits"
+database_id = "REPLACE_WITH_YOUR_CLOUDFLARE_D1_DATABASE_ID"

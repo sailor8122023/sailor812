@@ -1,0 +1,32 @@
+---
+import { UI_TEXT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI_TEXT[lang];
+---
+
+<footer class="mt-auto border-t border-zinc-200 bg-white">
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="text-xs font-medium text-zinc-600">{t.footer.rights}</div>
+      <div class="flex items-center gap-2 text-xs text-zinc-500">
+        <span>{t.uuid.currentId}:</span>
+        <code data-visitor-id-badge class="rounded bg-zinc-100 px-2 py-0.5 font-mono text-zinc-800">—</code>
+        <button
+          type="button"
+          onclick="window.__openUuidGate && window.__openUuidGate()"
+          class="text-zinc-600 underline underline-offset-2 hover:text-zinc-950"
+        >
+          {t.uuid.switchId}
+        </button>
+      </div>
+    </div>
+    <p class="mt-4 text-xs leading-relaxed text-zinc-400">
+      {t.footer.disclaimer}
+    </p>
+  </div>
+</footer>

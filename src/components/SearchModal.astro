@@ -1,0 +1,124 @@
+---
+import { UI_TEXT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI_TEXT[lang].search;
+---
+
+<div
+  id="search-modal"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-zinc-950/45 p-4 pt-16 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl">
+    <div class="flex items-center gap-2 border-b border-zinc-200 px-4 py-3">
+      <svg class="h-4 w-4 shrink-0 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="pagefind-search-input"
+        type="search"
+        placeholder={t.placeholder}
+        class="w-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400"
+      />
+      <button
+        type="button"
+        id="search-modal-close"
+        class="rounded-lg border border-zinc-200 px-2.5 py-1 text-xs text-zinc-500 hover:bg-zinc-100"
+      >
+        {t.close}
+      </button>
+    </div>
+    <div id="pagefind-results" class="max-h-[60vh] overflow-y-auto p-4 text-sm text-zinc-500">
+      {t.empty}
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ emptyText: t.empty }}>
+  (function () {
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('pagefind-search-input');
+    const resultsBox = document.getElementById('pagefind-results');
+    const closeBtn = document.getElementById('search-modal-close');
+    let pagefind = null;
+
+    async function loadPagefind() {
+      if (pagefind) return pagefind;
+      try {
+        pagefind = await import('/pagefind/pagefind.js');
+        await pagefind.init();
+      } catch (_) {
+        pagefind = null;
+      }
+      return pagefind;
+    }
+
+    function openSearch() {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      loadPagefind();
+      setTimeout(() => input && input.focus(), 50);
+    }
+
+    function closeSearch() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.__openSearchModal = openSearch;
+
+    closeBtn?.addEventListener('click', closeSearch);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeSearch();
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === 'Escape') {
+        closeSearch();
+      }
+    });
+
+    let timer = null;
+    input?.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = (input.value || '').trim();
+      if (!q) {
+        resultsBox.innerHTML = `<p class="text-zinc-500">${emptyText}</p>`;
+        return;
+      }
+      timer = setTimeout(async () => {
+        const pf = await loadPagefind();
+        if (!pf) {
+          resultsBox.innerHTML = `<p class="text-xs text-zinc-500">本地开发模式暂未生成 Pagefind 索引，请运行 <code>npm run build && npm run preview</code> 体验全文搜索。</p>`;
+          return;
+        }
+        const search = await pf.search(q);
+        if (!search.results.length) {
+          resultsBox.innerHTML = `<p class="text-zinc-500">No results found for "${q.replace(/</g, '&lt;')}".</p>`;
+          return;
+        }
+        const items = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+        resultsBox.innerHTML = items
+          .map(
+            (item) => `
+            <a href="${item.url}" class="block rounded-xl border border-transparent p-3 transition hover:border-zinc-200 hover:bg-zinc-50">
+              <div class="font-medium text-zinc-900">${item.meta?.title || item.url}</div>
+              <div class="mt-1 text-xs leading-relaxed text-zinc-500">${item.excerpt}</div>
+            </a>`
+          )
+          .join('');
+      }, 160);
+    });
+  })();
+</script>

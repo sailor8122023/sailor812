@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #fafafa;
+    color: #09090b;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Clean Markdown / Prose typography without external plugins */
+.prose-article {
+  color: #27272a;
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+.prose-article h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #09090b;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+.prose-article h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: #09090b;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e4e4e7;
+}
+.prose-article h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #09090b;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-article p {
+  margin-bottom: 1.1rem;
+}
+.prose-article ul,
+.prose-article ol {
+  margin-bottom: 1.1rem;
+  padding-left: 1.4rem;
+}
+.prose-article ul { list-style-type: disc; }
+.prose-article ol { list-style-type: decimal; }
+.prose-article li { margin-bottom: 0.4rem; }
+.prose-article blockquote {
+  border-left: 3px solid #18181b;
+  background: #f4f4f5;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+  color: #3f3f46;
+  margin: 1.25rem 0;
+}
+.prose-article code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 0.12rem 0.35rem;
+  border-radius: 5px;
+  color: #18181b;
+}
+.prose-article pre {
+  background: #18181b;
+  color: #e4e4e7;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.prose-article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.prose-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-article th,
+.prose-article td {
+  border: 1px solid #e4e4e7;
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.prose-article th {
+  background: #f4f4f5;
+  font-weight: 600;
+  color: #09090b;
+}
+.prose-article a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_META, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const isZh = lang === 'zh';
+---
+
+<BaseLayout lang={lang} title={isZh ? '关于与联系' : 'About & Contact'}>
+  <div class="mx-auto max-w-3xl space-y-6">
+    <section class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+      <div class="flex items-center gap-4">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-zinc-950 text-lg font-bold text-white">
+          YW
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-zinc-950 sm:text-2xl">{SITE_META.owner}</h1>
+          <p class="text-sm text-zinc-600">{isZh ? SITE_META.roleZh : SITE_META.roleEn}</p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-sm leading-relaxed text-zinc-700">
+        {isZh
+          ? '专注于金融市场数据分析、BQNT 量化原型构建、多资产配置研究以及 AI 辅助投研工作流。本站用于公开分享可交互的项目成果 Demo、独立 HTML 研究报告与模型训练复盘。'
+          : 'Focused on financial market analytics, BQNT quantitative prototyping, multi-asset portfolio construction, and AI-assisted research workflows. This site showcases interactive project demos, standalone HTML reports, and technical notes.'}
+      </p>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-zinc-200 bg-white p-6">
+        <h2 class="text-base font-semibold text-zinc-950">{isZh ? '联系方式' : 'Direct Contact'}</h2>
+        <ul class="mt-4 space-y-3 text-sm text-zinc-600">
+          <li>
+            <span class="text-zinc-400">Email:</span>{' '}
+            <a href={`mailto:${SITE_META.email}`} class="font-mono text-zinc-900 underline underline-offset-2">
+              {SITE_META.email}
+            </a>
+          </li>
+          <li>
+            <span class="text-zinc-400">LinkedIn:</span>{' '}
+            <a href={SITE_META.linkedin} target="_blank" rel="noreferrer" class="text-zinc-900 underline underline-offset-2">
+              Yang Wang
+            </a>
+          </li>
+          <li>
+            <span class="text-zinc-400">GitHub:</span>{' '}
+            <a href={SITE_META.github} target="_blank" rel="noreferrer" class="text-zinc-900 underline underline-offset-2">
+              GitHub Profile
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-6 text-center">
+        <div class="flex h-28 w-28 items-center justify-center rounded-xl border border-zinc-200 bg-white text-xs text-zinc-400">
+          WeChat QR
+        </div>
+        <p class="mt-3 text-xs font-medium text-zinc-700">
+          {isZh ? '微信交流二维码（占位）' : 'WeChat QR Code (Placeholder)'}
+        </p>
+        <p class="mt-1 text-[11px] text-zinc-400">
+          {isZh ? '将二维码图片放入 public/wechat-qr.png 即可替换' : 'Place public/wechat-qr.png to display your QR code'}
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

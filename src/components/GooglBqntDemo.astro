@@ -1,0 +1,376 @@
+---
+import { GOOGL_SNAPSHOT } from '../data/googl-bqnt-snapshot';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh';
+const snap = GOOGL_SNAPSHOT;
+---
+
+<div class="rounded-2xl border border-zinc-200 bg-white shadow-xs">
+  <!-- Header bar -->
+  <div class="flex flex-col gap-3 border-b border-zinc-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-md bg-zinc-950 px-2 py-0.5 font-mono text-xs font-semibold text-white">
+          {snap.ticker}
+        </span>
+        <span class="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+          BQNT Interactive Snapshot
+        </span>
+      </div>
+      <h2 class="mt-2 text-lg font-semibold text-zinc-950">
+        {isZh ? 'Alphabet Inc. (GOOGL) 估值与支撑压力位交互演示' : 'Alphabet Inc. (GOOGL) Valuation & Support/Resistance'}
+      </h2>
+    </div>
+
+    <!-- Tab Switcher -->
+    <div class="inline-flex self-start rounded-xl border border-zinc-200 bg-zinc-100 p-1 text-xs font-medium">
+      <button
+        type="button"
+        data-googl-tab="valuation"
+        class="googl-tab-btn rounded-lg bg-white px-3.5 py-2 text-zinc-950 shadow-2xs transition"
+      >
+        {isZh ? '估值模型 (Valuation)' : 'Valuation (DCF & Peers)'}
+      </button>
+      <button
+        type="button"
+        data-googl-tab="levels"
+        class="googl-tab-btn rounded-lg px-3.5 py-2 text-zinc-600 transition hover:text-zinc-950"
+      >
+        {isZh ? '支撑与压力位 (S/R)' : 'Support & Resistance'}
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div class="grid grid-cols-2 gap-px border-b border-zinc-200 bg-zinc-200 sm:grid-cols-4">
+    <div class="bg-white p-4">
+      <div class="text-xs text-zinc-500">{isZh ? '快照现价 (Spot)' : 'Snapshot Spot'}</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-zinc-950">${snap.spotPrice.toFixed(2)}</div>
+    </div>
+    <div class="bg-white p-4">
+      <div class="text-xs text-zinc-500">{isZh ? '总市值 (Market Cap)' : 'Market Cap'}</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-zinc-950">${(snap.marketCapB / 1000).toFixed(2)}T</div>
+    </div>
+    <div class="bg-white p-4">
+      <div class="text-xs text-zinc-500">Forward P/E</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-zinc-950">{snap.forwardPE.toFixed(1)}x</div>
+    </div>
+    <div class="bg-white p-4">
+      <div class="text-xs text-zinc-500">EV / EBITDA</div>
+      <div class="mt-1 font-mono text-lg font-semibold text-zinc-950">{snap.evEbitda.toFixed(1)}x</div>
+    </div>
+  </div>
+
+  <!-- Panel 1: Valuation -->
+  <div id="googl-panel-valuation" class="p-5 sm:p-6">
+    <div class="grid gap-6 lg:grid-cols-5">
+      <!-- Interactive Controls -->
+      <div class="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4 lg:col-span-2">
+        <div class="text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+          {isZh ? '情景预设与参数微调' : 'Scenario Presets & DCF Inputs'}
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-preset="bear" class="preset-btn min-h-[38px] rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-xs font-medium text-zinc-700 hover:border-zinc-400">
+            {isZh ? '保守 Bear' : 'Bear'}
+          </button>
+          <button type="button" data-preset="base" class="preset-btn min-h-[38px] rounded-lg border border-zinc-900 bg-zinc-900 px-2 py-1.5 text-xs font-medium text-white">
+            {isZh ? '基准 Base' : 'Base'}
+          </button>
+          <button type="button" data-preset="bull" class="preset-btn min-h-[38px] rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-xs font-medium text-zinc-700 hover:border-zinc-400">
+            {isZh ? '乐观 Bull' : 'Bull'}
+          </button>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-600">WACC ({isZh ? '折现率' : 'Discount Rate'})</span>
+            <span id="val-wacc-label" class="font-mono font-semibold text-zinc-950">9.0%</span>
+          </div>
+          <input id="val-wacc" type="range" min="7.5" max="11.5" step="0.1" value="9.0" class="mt-1.5 w-full accent-zinc-900" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-600">{isZh ? '永续增长率 (Terminal g)' : 'Terminal Growth (g)'}</span>
+            <span id="val-g-label" class="font-mono font-semibold text-zinc-950">3.5%</span>
+          </div>
+          <input id="val-g" type="range" min="1.5" max="5.0" step="0.1" value="3.5" class="mt-1.5 w-full accent-zinc-900" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-600">{isZh ? '5年 FCF 复合增速' : '5Y FCF CAGR'}</span>
+            <span id="val-cagr-label" class="font-mono font-semibold text-zinc-950">12.5%</span>
+          </div>
+          <input id="val-cagr" type="range" min="5.0" max="20.0" step="0.5" value="12.5" class="mt-1.5 w-full accent-zinc-900" />
+        </div>
+
+        <!-- Output Card -->
+        <div class="rounded-xl border border-zinc-200 bg-white p-4">
+          <div class="text-xs text-zinc-500">{isZh ? '模型隐含每股合理价值' : 'Implied Fair Value / Share'}</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="val-implied-price" class="font-mono text-2xl font-bold text-zinc-950">$208.50</span>
+            <span id="val-upside-badge" class="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700">
+              +11.9%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peer Comparison Table -->
+      <div class="lg:col-span-3">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-zinc-900">
+            {isZh ? 'Mega-Cap 科技同业估值倍数对比' : 'Mega-Cap Tech Peer Multiples'}
+          </h3>
+          <span class="text-xs text-zinc-400">{isZh ? '支持横向滑动' : 'Scroll horizontally on mobile'}</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-zinc-200">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="border-b border-zinc-200 bg-zinc-50 text-zinc-500">
+              <tr>
+                <th class="px-3.5 py-2.5 font-medium">Ticker</th>
+                <th class="px-3.5 py-2.5 font-medium">Fwd P/E</th>
+                <th class="px-3.5 py-2.5 font-medium">EV/EBITDA</th>
+                <th class="px-3.5 py-2.5 font-medium">Rev YoY</th>
+                <th class="px-3.5 py-2.5 font-medium">Op Margin</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+              {snap.peers.map((p) => (
+                <tr class={p.highlight ? 'bg-blue-50/60 font-medium text-zinc-950' : 'text-zinc-700'}>
+                  <td class="whitespace-nowrap px-3.5 py-2.5 font-mono">{p.ticker}</td>
+                  <td class="whitespace-nowrap px-3.5 py-2.5 font-mono">{p.pe.toFixed(1)}x</td>
+                  <td class="whitespace-nowrap px-3.5 py-2.5 font-mono">{p.evEbitda.toFixed(1)}x</td>
+                  <td class="whitespace-nowrap px-3.5 py-2.5 font-mono">{p.revGrowth.toFixed(1)}%</td>
+                  <td class="whitespace-nowrap px-3.5 py-2.5 font-mono">{p.opMargin.toFixed(1)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-zinc-500">
+          {isZh
+            ? '注：当前展示为单公司静态快照示例数据（已脱敏/无实时行情依赖）。你可以随时将 BQNT 导出的 JSON 替换到 src/data/googl-bqnt-snapshot.ts。'
+            : 'Note: Static single-company snapshot for interactive demo. Replace src/data/googl-bqnt-snapshot.ts with your exact BQNT export anytime.'}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Support & Resistance -->
+  <div id="googl-panel-levels" class="hidden p-5 sm:p-6">
+    <div class="grid gap-6 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-sm font-semibold text-zinc-900">
+            {isZh ? 'GOOGL 价格轨迹与关键支撑/压力位图谱' : 'GOOGL Price Trajectory & Support/Resistance Map'}
+          </span>
+          <span class="font-mono text-xs text-zinc-500">Spot: ${snap.spotPrice.toFixed(2)}</span>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-3">
+          <svg id="sr-svg" viewBox="0 0 560 280" class="h-auto w-full" role="img" aria-label="GOOGL Support and Resistance Chart"></svg>
+        </div>
+      </div>
+
+      <div class="space-y-2 lg:col-span-2">
+        <div class="text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+          {isZh ? '点击点位高亮查看距离现价幅度' : 'Tap any level to highlight distance from spot'}
+        </div>
+        {snap.levels.map((lv) => {
+          const diffPct = ((lv.price - snap.spotPrice) / snap.spotPrice) * 100;
+          const badgeClass =
+            lv.type === 'resistance'
+              ? 'bg-rose-50 text-rose-700 border-rose-200'
+              : lv.type === 'support'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-amber-50 text-amber-700 border-amber-200';
+          return (
+            <button
+              type="button"
+              data-sr-id={lv.id}
+              class="sr-level-btn flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-left transition hover:border-zinc-400"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class={`rounded-md border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${badgeClass}`}>
+                  {lv.id}
+                </span>
+                <span class="text-xs font-medium text-zinc-800">{isZh ? lv.labelZh : lv.labelEn}</span>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs font-semibold text-zinc-950">${lv.price.toFixed(1)}</div>
+                <div class={`text-[11px] ${diffPct >= 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                  {diffPct >= 0 ? '+' : ''}{diffPct.toFixed(1)}%
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ snap }}>
+  (function () {
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.googl-tab-btn');
+    const panelVal = document.getElementById('googl-panel-valuation');
+    const panelLv = document.getElementById('googl-panel-levels');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-googl-tab');
+        tabBtns.forEach((b) => {
+          const active = b.getAttribute('data-googl-tab') === target;
+          b.classList.toggle('bg-white', active);
+          b.classList.toggle('text-zinc-950', active);
+          b.classList.toggle('shadow-2xs', active);
+          b.classList.toggle('text-zinc-600', !active);
+        });
+        if (target === 'valuation') {
+          panelVal?.classList.remove('hidden');
+          panelLv?.classList.add('hidden');
+        } else {
+          panelVal?.classList.add('hidden');
+          panelLv?.classList.remove('hidden');
+          renderSrChart(activeSrId);
+        }
+      });
+    });
+
+    // Valuation DCF calculator
+    const waccEl = document.getElementById('val-wacc');
+    const gEl = document.getElementById('val-g');
+    const cagrEl = document.getElementById('val-cagr');
+    const waccLabel = document.getElementById('val-wacc-label');
+    const gLabel = document.getElementById('val-g-label');
+    const cagrLabel = document.getElementById('val-cagr-label');
+    const impliedEl = document.getElementById('val-implied-price');
+    const upsideEl = document.getElementById('val-upside-badge');
+
+    function calcDcf() {
+      const wacc = parseFloat(waccEl.value) / 100;
+      const g = parseFloat(gEl.value) / 100;
+      const cagr = parseFloat(cagrEl.value) / 100;
+      waccLabel.textContent = (wacc * 100).toFixed(1) + '%';
+      gLabel.textContent = (g * 100).toFixed(1) + '%';
+      cagrLabel.textContent = (cagr * 100).toFixed(1) + '%';
+
+      // 5-year explicit FCF + Gordon Growth Terminal Value
+      let pvFcf = 0;
+      let fcf = snap.baseFcfB;
+      for (let t = 1; t <= 5; t++) {
+        fcf = fcf * (1 + cagr);
+        pvFcf += fcf / Math.pow(1 + wacc, t);
+      }
+      const spread = Math.max(wacc - g, 0.02);
+      const tv = (fcf * (1 + g)) / spread;
+      const pvTv = tv / Math.pow(1 + wacc, 5);
+      const equityVal = pvFcf + pvTv + snap.netCashB;
+      const perShare = equityVal / snap.sharesOutB;
+      const upside = ((perShare - snap.spotPrice) / snap.spotPrice) * 100;
+
+      impliedEl.textContent = '$' + perShare.toFixed(2);
+      upsideEl.textContent = (upside >= 0 ? '+' : '') + upside.toFixed(1) + '%';
+      upsideEl.className =
+        'rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ' +
+        (upside >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700');
+    }
+
+    [waccEl, gEl, cagrEl].forEach((el) => el?.addEventListener('input', calcDcf));
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const sc = snap.scenarios[key];
+        if (!sc) return;
+        waccEl.value = sc.wacc;
+        gEl.value = sc.growth;
+        cagrEl.value = sc.fcfCagr;
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          const isCur = b === btn;
+          b.className =
+            'preset-btn min-h-[38px] rounded-lg border px-2 py-1.5 text-xs font-medium ' +
+            (isCur
+              ? 'border-zinc-900 bg-zinc-900 text-white'
+              : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400');
+        });
+        calcDcf();
+      });
+    });
+
+    calcDcf();
+
+    // Support & Resistance SVG chart
+    let activeSrId = 'R1';
+    const svg = document.getElementById('sr-svg');
+
+    function renderSrChart(highlightId) {
+      if (!svg) return;
+      const W = 560, H = 280, padL = 46, padR = 54, padT = 18, padB = 28;
+      const minP = 150, maxP = 210;
+      const xStep = (W - padL - padR) / (snap.priceSeries.length - 1);
+      const yScale = (p) => padT + ((maxP - p) / (maxP - minP)) * (H - padT - padB);
+
+      let html = '';
+
+      // Grid lines
+      [155, 170, 185, 200].forEach((v) => {
+        const y = yScale(v);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4e4e7" stroke-width="1" />`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#71717a" font-size="10" font-family="monospace">$${v}</text>`;
+      });
+
+      // S/R horizontal lines
+      snap.levels.forEach((lv) => {
+        const y = yScale(lv.price);
+        const isHi = lv.id === highlightId;
+        const color = lv.type === 'resistance' ? '#e11d48' : lv.type === 'support' ? '#059669' : '#d97706';
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${color}" stroke-width="${isHi ? 2.2 : 1.1}" stroke-dasharray="${isHi ? '' : '4 4'}" opacity="${isHi ? 1 : 0.55}" />`;
+        html += `<text x="${W - padR + 6}" y="${y + 3.5}" fill="${color}" font-size="${isHi ? 11 : 9.5}" font-weight="${isHi ? 700 : 500}" font-family="monospace">${lv.id} ${lv.price}</text>`;
+      });
+
+      // Price polyline
+      const pts = snap.priceSeries.map((pt, i) => `${padL + i * xStep},${yScale(pt.p)}`).join(' ');
+      html += `<polyline fill="none" stroke="#18181b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />`;
+
+      // Last point dot + x labels
+      snap.priceSeries.forEach((pt, i) => {
+        const x = padL + i * xStep;
+        const y = yScale(pt.p);
+        if (i % 2 === 0 || i === snap.priceSeries.length - 1) {
+          html += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#71717a" font-size="10" font-family="monospace">${pt.d}</text>`;
+        }
+        if (i === snap.priceSeries.length - 1) {
+          html += `<circle cx="${x}" cy="${y}" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="2" />`;
+        }
+      });
+
+      svg.innerHTML = html;
+    }
+
+    document.querySelectorAll('.sr-level-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSrId = btn.getAttribute('data-sr-id');
+        document.querySelectorAll('.sr-level-btn').forEach((b) => {
+          const active = b.getAttribute('data-sr-id') === activeSrId;
+          b.classList.toggle('border-zinc-900', active);
+          b.classList.toggle('bg-zinc-50', active);
+          b.classList.toggle('border-zinc-200', !active);
+          b.classList.toggle('bg-white', !active);
+        });
+        renderSrChart(activeSrId);
+      });
+    });
+
+    renderSrChart(activeSrId);
+  })();
+</script>

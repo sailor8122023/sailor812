@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { REPORTS } from '../../../data/catalog';
+import { type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const isZh = lang === 'zh';
+---
+
+<BaseLayout lang={lang} title={isZh ? '独立 HTML 报告' : 'Standalone HTML Reports'}>
+  <div class="border-b border-zinc-200 pb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+      {isZh ? '独立 HTML 交互研究报告' : 'Standalone Interactive HTML Reports'}
+    </h1>
+    <p class="mt-2 text-sm text-zinc-600">
+      {isZh
+        ? '直接全屏打开原生 HTML 报告，保留图表与交互排版，完美避开微信浏览器 iframe 滚动卡顿。'
+        : 'Native full-screen HTML reports preserving interactive visuals and smooth mobile/WeChat scrolling.'}
+    </p>
+  </div>
+
+  <div class="mt-6 grid gap-4">
+    {REPORTS.map((r) => {
+      const copy = r[lang];
+      return (
+        <a
+          href={r.href}
+          class="group flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs transition hover:border-zinc-400 sm:flex-row sm:items-center"
+        >
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                {r.format}
+              </span>
+              <span class="font-mono text-xs text-zinc-400">{r.date}</span>
+            </div>
+            <h2 class="mt-2.5 text-lg font-semibold text-zinc-950 group-hover:text-blue-700">{copy.title}</h2>
+            <p class="mt-1.5 text-sm text-zinc-600">{copy.summary}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {r.tags.map((tag) => (
+                <span class="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <span class="shrink-0 self-start rounded-xl bg-zinc-950 px-4 py-2.5 text-xs font-medium text-white sm:self-center">
+            {isZh ? '打开报告 →' : 'Open Report →'}
+          </span>
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>

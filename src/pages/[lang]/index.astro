@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEMOS, REPORTS } from '../../data/catalog';
+import { UI_TEXT, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const t = UI_TEXT[lang];
+const isZh = lang === 'zh';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.lang === lang)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout lang={lang}>
+  <!-- Hero -->
+  <section class="border-b border-zinc-200 pb-10">
+    <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">
+      <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+      <span>{t.hero.badge}</span>
+    </div>
+    <h1 class="mt-4 max-w-3xl text-2xl font-bold tracking-tight text-zinc-950 sm:text-4xl sm:leading-tight">
+      {t.hero.title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+      {t.hero.subtitle}
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={`/${lang}/demos/`}
+        class="inline-flex min-h-[42px] items-center rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800"
+      >
+        {t.hero.ctaDemos}
+      </a>
+      <a
+        href={`/${lang}/reports/`}
+        class="inline-flex min-h-[42px] items-center rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100"
+      >
+        {t.hero.ctaReports}
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Interactive Demos -->
+  <section class="mt-10">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl">{t.sections.featuredDemos}</h2>
+        <p class="mt-1 text-xs text-zinc-500 sm:text-sm">{t.sections.featuredDemosDesc}</p>
+      </div>
+      <a href={`/${lang}/demos/`} class="shrink-0 text-xs font-medium text-zinc-600 hover:text-zinc-950 sm:text-sm">
+        {t.sections.viewAll}
+      </a>
+    </div>
+
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {DEMOS.map((d) => {
+        const copy = d[lang];
+        return (
+          <a
+            href={`/${lang}/demos/${d.id}/`}
+            class="group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs transition hover:border-zinc-400 hover:shadow-sm"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                  {copy.badge}
+                </span>
+                <span class="font-mono text-xs text-zinc-400">{d.company}</span>
+              </div>
+              <h3 class="mt-3 text-base font-semibold text-zinc-950 group-hover:text-blue-700">
+                {copy.title}
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">{copy.subtitle}</p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {d.tags.map((tag) => (
+                <span class="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600">{tag}</span>
+              ))}
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Standalone HTML Reports -->
+  <section class="mt-12">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl">{t.sections.latestReports}</h2>
+        <p class="mt-1 text-xs text-zinc-500 sm:text-sm">{t.sections.latestReportsDesc}</p>
+      </div>
+      <a href={`/${lang}/reports/`} class="shrink-0 text-xs font-medium text-zinc-600 hover:text-zinc-950 sm:text-sm">
+        {t.sections.viewAll}
+      </a>
+    </div>
+
+    <div class="mt-5 grid gap-4">
+      {REPORTS.map((r) => {
+        const copy = r[lang];
+        return (
+          <a
+            href={r.href}
+            class="group flex flex-col justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs transition hover:border-zinc-400 sm:flex-row sm:items-center"
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                  {r.format}
+                </span>
+                <span class="font-mono text-xs text-zinc-400">{r.date}</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-zinc-950 group-hover:text-blue-700">{copy.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-sm">{copy.summary}</p>
+            </div>
+            <span class="shrink-0 self-start rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 group-hover:bg-zinc-950 group-hover:text-white sm:self-center">
+              {isZh ? '全屏阅读 →' : 'Open Report →'}
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Markdown Notes -->
+  <section class="mt-12">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl">{t.sections.latestArticles}</h2>
+        <p class="mt-1 text-xs text-zinc-500 sm:text-sm">{t.sections.latestArticlesDesc}</p>
+      </div>
+      <a href={`/${lang}/articles/`} class="shrink-0 text-xs font-medium text-zinc-600 hover:text-zinc-950 sm:text-sm">
+        {t.sections.viewAll}
+      </a>
+    </div>
+
+    <div class="mt-5 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white">
+      {articles.map((a) => (
+        <a
+          href={`/${lang}/articles/${a.data.slugId}/`}
+          class="flex flex-col justify-between gap-2 p-5 transition hover:bg-zinc-50 sm:flex-row sm:items-center"
+        >
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-950 sm:text-base">{a.data.title}</h3>
+            <p class="mt-1 text-xs text-zinc-600 sm:text-sm">{a.data.description}</p>
+          </div>
+          <span class="shrink-0 font-mono text-xs text-zinc-400">{a.data.date}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
