@@ -30,15 +30,15 @@
   const isDemo = /googl-(us-ta|valuation)\.html$/i.test(window.location.pathname);
   const backHref = isDemo ? '/zh/demos/' : '/zh/articles/';
 
-  // If the report already has a .topbar-left (like coss-ui reports), inject a crisp back button seamlessly
-  const existingTopbarLeft = document.querySelector('.topbar-left');
-  if (existingTopbarLeft) {
+  // If the report already has a .topbar-left or .topbar-inner, inject a crisp back button seamlessly
+  const existingTopbarHost = document.querySelector('.topbar-left') || document.querySelector('.topbar-inner');
+  if (existingTopbarHost) {
     const backLink = document.createElement('a');
     backLink.href = backHref;
     backLink.textContent = '← 返回主站';
     backLink.style.cssText =
       'display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--border, #e4e4e7);background:var(--bg-subtle, #fafafa);color:var(--text, #09090b);text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;';
-    existingTopbarLeft.prepend(backLink);
+    existingTopbarHost.prepend(backLink);
     return;
   }
 

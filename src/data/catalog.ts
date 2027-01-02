@@ -71,6 +71,21 @@ export const DEMOS: DemoItem[] = [
 
 export const REPORTS: ReportItem[] = [
   {
+    id: 'ai-credit-off-bs-research',
+    href: '/reports/ai-credit-off-bs-research.html',
+    date: 'Data as of 2026-12-29',
+    tags: ['AI Credit', 'Bloomberg BQNT', 'BQL', 'SPV Basis', 'CDS', 'Hyperscalers'],
+    format: 'Bloomberg BQNT · Interactive Research',
+    zh: {
+      title: 'AI 算力信用与表外数据中心融资深度研究：Hyperscalers 表内 CDS vs. 9 笔表外 SPV 债与结构溢价复盘',
+      summary: '【Bloomberg BQNT (BQL_LIVE) 实盘研究 · 数据截至 2026-12-29】覆盖 5 家 Hyperscalers + CoreWeave 基准锚、9 笔表外 SPV 债 ($69.92B)、5 笔 CoreWeave 直融债 ($10.04B) 与 3 笔 Oracle 私募银团贷 ($65.40B)；揭示 Google 组 +267 bps 完工背书裂差、CoreWeave -537~-651 bps 深度负基差及 Meta RVG 分层定价，支持租户联动筛选与四方关系穿透。'
+    },
+    en: {
+      title: 'AI Compute Credit & Off-Balance-Sheet Data Center Financing: Hyperscaler CDS vs. SPV Basis Study',
+      summary: '[Bloomberg BQNT BQL_LIVE · Data as of 2026-12-29] Tracks 5 Hyperscalers + CoreWeave anchors, 9 off-BS SPV bonds ($69.92B), 5 CoreWeave straight bonds ($10.04B), and 3 Oracle private syndicated loans ($65.40B)—featuring interactive tenant filters, sortable spreads, and 4-party credit-support drilldowns.'
+    }
+  },
+  {
     id: 'googl-spacex-anthropic-research',
     href: '/reports/googl-spacex-anthropic-research.html',
     date: 'Data as of 2026-12-24',
