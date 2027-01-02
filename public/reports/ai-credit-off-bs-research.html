@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 算力信用与表外数据中心融资 — 研究成果总结报告</title>
+  <style>
+    body {
+      --bg: var(--background, #fafafa);
+      --surface: var(--card, #ffffff);
+      --surface-muted: var(--secondary, #f4f4f5);
+      --surface-subtle: var(--content, #f9fafb);
+      --border: #e4e4e7; --accent: #18181b; --border-c: #e4e4e7;
+      --border-strong: var(--border, #d4d4d8);
+      --text: var(--foreground, #09090b);
+      --text-secondary: var(--foreground, #3f3f46);
+      --text-muted: var(--muted-foreground, #71717a);
+      --accent-c: var(--primary, #18181b);
+      --accent-fg: var(--primary-foreground, #fafafa);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.10);
+      --blue-border: rgba(37, 99, 235, 0.28);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.10);
+      --emerald-border: rgba(16, 185, 129, 0.28);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.30);
+      --rose: #e11d48;
+      --rose-bg: rgba(225, 29, 72, 0.10);
+      --rose-border: rgba(225, 29, 72, 0.28);
+      --violet: #7c3aed;
+      --violet-bg: rgba(124, 58, 237, 0.10);
+      --violet-border: rgba(124, 58, 237, 0.28);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Inter, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-c);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-bg);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-width: 920px;
+      margin-bottom: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section */
+    section {
+      margin-bottom: 28px;
+      scroll-margin-top: 72px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sec-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .badge-blue { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
+    .badge-green { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald); }
+    .badge-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .badge-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
+    .badge-violet { background: var(--violet-bg); border-color: var(--violet-border); color: var(--violet); }
+    .badge-dark { background: var(--accent-c); border-color: var(--accent-c); color: var(--accent-fg); }
+
+    /* Finding Cards (2x2) */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .finding-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .finding-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .finding-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .finding-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .finding-metric strong {
+      font-size: 15px;
+      color: var(--text);
+    }
+    .finding-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Filter Pills & Tabs */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-muted);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { color: var(--text); }
+    .pill-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Visual Chart */
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 135px;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .bar-row:last-child { border-bottom: none; }
+    .bar-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .bar-label-main {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .bar-label-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 22px;
+      background: var(--surface-muted);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .bar-val {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .bar-val small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: var(--text); }
+    th.right, td.right { text-align: right; }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-muted); }
+    tr.expand-row { background: var(--surface-subtle); }
+    tr.expand-row:hover { background: var(--surface-subtle); }
+    .row-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .row-btn:hover { background: var(--surface-muted); color: var(--text); }
+
+    .pos { color: var(--rose); font-weight: 600; }
+    .neg { color: var(--emerald); font-weight: 600; }
+    .muted { color: var(--text-muted); }
+
+    /* Memo / Private Loans Grid */
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .memo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .memo-size {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .kv-item {
+      display: flex;
+      gap: 6px;
+    }
+    .kv-k {
+      color: var(--text-muted);
+      min-width: 62px;
+      flex-shrink: 0;
+    }
+    .kv-v {
+      color: var(--text-secondary);
+    }
+
+    /* Methodology & Engineering Accordion/Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .method-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .method-card p, .method-card li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .method-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    /* Watchlist */
+    .watch-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .watch-item {
+      background: var(--surface);
+      border: 1px solid var(--border-c);
+      border-left: 3px solid var(--accent-c);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .watch-item.high { border-left-color: var(--rose); }
+    .watch-item.med { border-left-color: var(--amber); }
+    .watch-item.info { border-left-color: var(--blue); }
+    .watch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .watch-item p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Footer */
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .findings-grid, .memo-grid, .method-grid, .watch-list {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .bar-val { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>AI 算力信用与表外数据中心融资 · 研究成果总结</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#findings">核心发现</a>
+      <a href="#chart-sec">利差图谱</a>
+      <a href="#datasets">全量实盘库</a>
+      <a href="#methodology">金融与BQL方法论</a>
+      <a href="#watchlist">风险监测清单</a>
+    </nav>
+    <span class="meta-pill mono">BQL_LIVE · AsOf 2026-12-29 · v2.1</span>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span>BQNT 实盘验证报告</span>
+      <span>·</span>
+      <span>项目：US CDS Monitor (v2.1)</span>
+    </div>
+    <h1>AI Hyperscalers 与 Neocloud 表内外信用利差及表外数据中心融资研究成果</h1>
+    <p class="hero-sub">
+      本轮研究通过构建并实盘部署 <strong>AI Credit Monitor (BQNT)</strong>，打通了 5 家超大规模云厂商（Hyperscalers）及新云代表 CoreWeave 的表内直融信用（5Y CDS / 基准长债 / 无担保直融债）与表外数据中心融资（144A SPV 项目债 + 无公开代码巨型私募银团贷），在 <strong>2026-12-29 BVAL/CBIN 实盘截面</strong>下定量拆解了“表外结构溢价、完工风险定价、抵押隔离红利与可赎回价差失真”四大信用定价规律。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Hyperscalers 未起租租约承诺</div>
+        <div class="kpi-value num">$1,278.7B</div>
+        <div class="kpi-note">MSFT $364.6B · META $355.7B · ORCL $263.0B</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已入库公开 144A 表外 SPV 债</div>
+        <div class="kpi-value num">9 笔 / $69.92B</div>
+        <div class="kpi-note">覆盖 META · ORCL · GOOGL · COREWEAVE 租户</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Oracle 无公开代码表外私募银团贷</div>
+        <div class="kpi-value num">3 笔 / $65.40B</div>
+        <div class="kpi-note">Vantage $38B · Jupiter $18B · Abilene $9.4B</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CoreWeave 母体直融 HY 债</div>
+        <div class="kpi-value num">5 笔 / $10.04B</div>
+        <div class="kpi-note">USD 938–1,056 bps · EUR 1,169 bps（已隔离）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: 4 Core Findings -->
+  <section id="findings">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">一、四大核心定价与信用结构发现</h2>
+        <div class="sec-desc">基于 2026-12-29 实盘 BVAL Z-Spread、OAS 与 CBIN / Upfront 反推 5Y CDS 的跨组自然对照实验</div>
+      </div>
+      <span class="badge badge-dark">已通过 BQNT 实盘核验</span>
+    </div>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-top">
+          <div class="finding-title">1. Oracle 是全行业信用压力与隐性杠杆中心</div>
+          <span class="badge badge-rose">最高风险集中度</span>
+        </div>
+        <div class="finding-metric mono">
+          <span>5Y CDS <strong>~359.8*</strong></span>
+          <span>|</span>
+          <span>RDMICH 20Y <strong>507.7</strong> (Basis <strong>+77.7</strong>)</span>
+          <span>|</span>
+          <span>APLD_2 5Y <strong>473.7</strong> (vs CDS <strong>+114.0*</strong>)</span>
+        </div>
+        <p class="finding-body">
+          Oracle 5Y CDS 经 <code>upfront_last = +10.32%</code> 反推约 <strong>359.8 bps</strong>（显著宽于其余四家 43–111 bps），且 20 年期基准长债 <code>YI663397</code> 3M 走阔 <strong>+116.9 bps</strong> 至 430.0 bps。其 1GW+ 密歇根表外 CTL 债 <code>RDMICH</code>（$14B）Z-Spread 达 <strong>507.7 bps</strong>（12月一度触及 552.4 bps），被彭博常规公司债指数剔除且遭 KBRA 下调至负面展望；叠加 <strong>$65.4B 无公开 CUSIP 私募银团贷</strong>（Project Jupiter 已现燃气管道延期至 2027-05 与不可抗力通知），构成全市场最集中的表外信用风险敞口。
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-top">
+          <div class="finding-title">2. “Day-1 背书 vs. 完工后生效” 量化出 +267 bps 完工风险溢价</div>
+          <span class="badge badge-blue">Google 组自然对照</span>
+        </div>
+        <div class="finding-metric mono">
+          <span>Hut 8 River Bend ('42) <strong>276.0</strong></span>
+          <span>vs.</span>
+          <span>TeraWulf Raylan ('31) <strong>543.2</strong></span>
+          <span>→ 差值 <strong>+267.2 bps</strong></span>
+        </div>
+        <p class="finding-body">
+          同以 Google 信用为最终背书：<code>HUT8_RIVER_BEND</code>（$3.25B，2042到期）具备 <strong>Day-1 Google 财务背书</strong>与触发式 Alphabet 担保，获 Fitch <strong>BBB-</strong> 投资级评级，Z-Spread 仅 <strong>276.0 bps</strong>（较 Alphabet 2066 长债溢价 +71.6 bps）；而 <code>WULF_RAYLAN</code>（$5.25B，2031到期，Anthropic 20年租约）的 Google 背书仅在 <strong>2027 年底 EPC 完工后生效</strong>，尽管久期短 11 年，Z-Spread 却高达 <strong>543.2 bps</strong>（Basis +338.8 bps）。二者裂差精准标定了 AI 超算园区“建设交付风险”的纯信用定价。
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-top">
+          <div class="finding-title">3. 新云抵押 SPV 现 -537 ~ -651 bps 深度负基差；施工期再加 +114 bps</div>
+          <span class="badge badge-green">CoreWeave 组结构隔离</span>
+        </div>
+        <div class="finding-metric mono">
+          <span>CRWV '32 <strong>1,021.8</strong></span>
+          <span>|</span>
+          <span>APLD_1 (运营) <strong>370.7</strong> (<strong>-651.1</strong>)</span>
+          <span>|</span>
+          <span>APLD_3 (在建) <strong>484.8</strong> (<strong>-537.0</strong>)</span>
+        </div>
+        <p class="finding-body">
+          CoreWeave 母公司无担保直融 HY 债交易在 <strong>938–1,056 bps</strong>（USD YTM 13.9%–15.1%），无 5Y CDS；但挂钩 CoreWeave 租约的 <strong>Applied Digital 第一留置权（1st Lien）项目 SPV 债</strong> 却显著紧于母公司直融债：已投运的 Ellendale <code>APLD_1</code> 仅 <strong>370.7 bps</strong>（深度负基差 -651.1 bps，体现硬资产抵押与破产隔离红利）；同园区处于起租前建设期的 <code>APLD_3</code>（$1.59B）为 <strong>484.8 bps</strong>，较 <code>APLD_1</code> 宽出 <strong>+114.1 bps</strong>，再次印证施工期风险溢价。此外，<code>APLD_1</code> 高票息（9.25%）溢价交易导致 <code>Z − OAS = +35.2 bps</code>，需以 OAS 防范可赎回失真。
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-top">
+          <div class="finding-title">4. Meta 20% 持股 + RVG 机构模板溢价克制，但第三方开发商显著走阔</div>
+          <span class="badge badge-violet">Meta 组结构分层</span>
+        </div>
+        <div class="finding-metric mono">
+          <span>META '63 <strong>271.1</strong></span>
+          <span>|</span>
+          <span>Beignet <strong>295.1</strong> (<strong>+24.0</strong>)</span>
+          <span>|</span>
+          <span>Sopaipilla <strong>312.2</strong> (<strong>+41.1</strong>)</span>
+          <span>|</span>
+          <span>APLD_4 <strong>381.5</strong> (<strong>+110.4</strong>)</span>
+        </div>
+        <p class="finding-body">
+          Meta 联合 Blue Owl（<code>Beignet/Hyperion</code>，$27.29B）及 BlackRock GIP/HPS（<code>Sopaipilla</code>，$12.55B）打造的“20% 股权 + 残值担保（RVG）”表外模板已获 S&amp;P <strong>A+</strong> 评级，仅比 Meta 自身 2063 基准长债宽出 <strong>+24 ~ +41 bps</strong>，成为行业最成熟的机构级表外融资范式。相比之下，同样面向 Meta 的 5Y 匹配新发债 <code>APLD_4</code>（Delta Forge 1，$1.489B，高盛 $989M 托管待放款）Z-Spread 达 <strong>381.5 bps</strong>（较 Meta 基准债 +110.4 bps，较 Meta 5Y CDS +270.9* bps），反映第三方高收益发起人与托管放款条件带来的显著折价。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Spread Comparison Chart -->
+  <section id="chart-sec">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">二、表内外信用利差全景图谱（交互式筛选）</h2>
+        <div class="sec-desc">横轴为 2026-12-29 实盘利差（bps），直观对比同一租户体系下的表内 5Y CDS、表内基准债与表外 SPV 债</div>
+      </div>
+      <div class="pill-group" id="tenantFilter">
+        <button class="pill-btn active" data-tenant="ALL">全部 (All)</button>
+        <button class="pill-btn" data-tenant="ORCL">ORCL</button>
+        <button class="pill-btn" data-tenant="META">META</button>
+        <button class="pill-btn" data-tenant="GOOGL">GOOGL</button>
+        <button class="pill-btn" data-tenant="COREWEAVE">COREWEAVE</button>
+        <button class="pill-btn" data-tenant="MSFT">MSFT</button>
+        <button class="pill-btn" data-tenant="AMZN">AMZN</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#18181b"></span>表内 5Y CDS（* 为 upfront 反推）</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>表内基准长债 / 直融锚 Z-Spread</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed"></span>表外 SPV 债 Z-Spread（投资级 / RVG）</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#e11d48"></span>表外 SPV 债 Z-Spread（HY / 建设期 / 压力标的）</span>
+      </div>
+      <div id="spreadChart"></div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text-muted)">
+        注：<code>Basis vs. 基准长债</code> 剥离久期与曲线斜率反映纯表外结构溢价；<code>vs. 5Y CDS</code> 混合结构溢价与期限利差（其中 <code>APLD_2</code> 与 <code>APLD_4</code> 带有 <code>5Y-matched</code> 期限匹配标签）。CoreWeave 欧元债 <code>CRWV_32_EUR</code>（1,169.4 bps）因币种曲线不同不混入 USD 基差计算。
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Tabbed Verified Live Datasets -->
+  <section id="datasets">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">三、BQNT 实盘验证全量数据库（2026-12-29）</h2>
+        <div class="sec-desc">点击表头可排序；SPV 表格支持展开查看四方关系链（法律母体 / 发起人 / 运营方 / 承销行）与项目最新进展</div>
+      </div>
+      <div class="pill-group" id="dataTabs">
+        <button class="pill-btn active" data-tab="tab-spv">表外 SPV 债 (9 笔)</button>
+        <button class="pill-btn" data-tab="tab-anchors">基准锚 &amp; CoreWeave 直融债</button>
+        <button class="pill-btn" data-tab="tab-memo">Oracle 私募银团贷 ($65.4B)</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: SPV Bonds -->
+    <div id="tab-spv" class="tab-panel active">
+      <div class="table-wrap">
+        <table id="spvTable">
+          <thead>
+            <tr>
+              <th>标的 / 租户锚</th>
+              <th>法律母体 &amp; 评级</th>
+              <th class="right sortable" data-sort="size">规模 ($B) ↕</th>
+              <th class="right sortable" data-sort="z">Z-Spd ↕</th>
+              <th class="right">Z−OAS</th>
+              <th class="right sortable" data-sort="chg3m">1M / 3M ↕</th>
+              <th class="right sortable" data-sort="basis">Basis (vs 锚债) ↕</th>
+              <th class="right">vs 5Y CDS</th>
+              <th>标签 / 起始日</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody id="spvTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Anchors + CRWV -->
+    <div id="tab-anchors" class="tab-panel">
+      <div class="table-wrap" style="margin-bottom:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>Anchor ID</th>
+              <th>主体 / 评级</th>
+              <th>表内 5Y CDS (bps)</th>
+              <th>表内基准债 (BQL ID)</th>
+              <th class="right">基准 Z-Spd</th>
+              <th class="right">1M / 3M 变动</th>
+              <th class="right">未起租租约 ($B)</th>
+              <th>表外披露摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">META</span></td>
+              <td><strong>Meta Platforms</strong><br><span class="muted">Aa3 / AA- (Neg)</span></td>
+              <td class="mono"><strong>110.6*</strong> <span class="badge badge-amber">upfront反推</span></td>
+              <td class="mono">META 5.75 05/15/2063 Corp</td>
+              <td class="right mono"><strong>271.1</strong></td>
+              <td class="right mono"><span class="neg">-7.9</span> / <span class="pos">+16.3</span></td>
+              <td class="right mono"><strong>$355.7B</strong></td>
+              <td>10-Q (2026-09-30) 未起租租约 $355.7B；Hyperion + Sopaipilla RVG 阈值约 $41.5B。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-rose">ORCL</span></td>
+              <td><strong>Oracle Corp</strong><br><span class="muted">Baa2 / BBB-</span></td>
+              <td class="mono"><strong>359.8*</strong> <span class="badge badge-amber">upfront反推</span></td>
+              <td class="mono">YI663397 Corp<br><span class="muted">ORCL 6.55 02/04/46</span></td>
+              <td class="right mono"><strong>430.0</strong></td>
+              <td class="right mono"><span class="neg">-6.5</span> / <span class="pos">+116.9</span></td>
+              <td class="right mono"><strong>$263.0B</strong></td>
+              <td>10-Q (2026-11-30) 未起租租约 $263B；叠加 $14B 144A SPV 债及 $65.4B 无代码银团贷。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">GOOGL</span></td>
+              <td><strong>Alphabet</strong><br><span class="muted">Aa2 / AA+</span></td>
+              <td class="mono"><strong>88.0*</strong> <span class="badge badge-amber">upfront反推</span></td>
+              <td class="mono">GOOGL 6.5 08/15/2066 Corp</td>
+              <td class="right mono"><strong>204.4</strong></td>
+              <td class="right mono"><span class="neg">-8.5</span> / <span class="pos">+7.6</span></td>
+              <td class="right mono"><strong>$130.5B</strong></td>
+              <td>第三方租约/电力信用背书已签 $48.0B（另达成协议 $27.7B）。</td>
+            </tr>
+            <tr>
+              <td><span class="badge">MSFT</span></td>
+              <td><strong>Microsoft</strong><br><span class="muted">Aaa / AAA</span></td>
+              <td class="mono"><strong>42.9</strong> <span class="badge badge-green">CBIN 实盘</span></td>
+              <td class="mono">MSFT 6.35 11/03/2066 Corp</td>
+              <td class="right mono"><strong>160.3</strong></td>
+              <td class="right mono"><span class="neg">-5.9</span> / <span class="muted">N/A</span></td>
+              <td class="right mono"><strong>$364.6B</strong></td>
+              <td>未起租租约行业第一（$364.6B），含大量外部新云算力采购合约。</td>
+            </tr>
+            <tr>
+              <td><span class="badge">AMZN</span></td>
+              <td><strong>Amazon</strong><br><span class="muted">A1 / AA</span></td>
+              <td class="mono"><strong>83.2</strong> <span class="badge badge-green">CBIN 实盘</span></td>
+              <td class="mono">AMZN 6.05 03/13/2076 Corp</td>
+              <td class="right mono"><strong>229.5</strong></td>
+              <td class="right mono"><span class="neg">-4.9</span> / <span class="pos">+11.6</span></td>
+              <td class="right mono"><strong>$164.9B</strong></td>
+              <td>2025-2026 表内发债体量最大；通过 Rowan 等外部开发商推进数据中心 ABS。</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-violet">COREWEAVE</span></td>
+              <td><strong>CoreWeave, Inc.</strong><br><span class="muted">HY (Unsecured)</span></td>
+              <td class="mono muted">无 CDS <span class="badge badge-violet">直融债锚</span></td>
+              <td class="mono">DL798763 Corp<br><span class="muted">CRWV 9 5/8 07/15/32</span></td>
+              <td class="right mono"><strong>1,021.8</strong></td>
+              <td class="right mono"><span class="neg">-265.6</span> / <span class="pos">+183.1</span></td>
+              <td class="right mono muted">—</td>
+              <td>高收益无担保直融债交易在 938–1,056 bps（YTM ~14–15%）；已排除低息可转债。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:18px;margin-bottom:10px">
+        <div>
+          <h3 style="font-size:15px;font-weight:700">CoreWeave 母公司无担保直融债明细（5 笔 · $10.04B · 与表外 SPV 隔离展示）</h3>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Deal ID</th>
+              <th>币种</th>
+              <th>Bloomberg 名称 / 实盘 BQL ID</th>
+              <th class="right">规模 ($B)</th>
+              <th class="right">票息</th>
+              <th class="right">Z-Spread</th>
+              <th class="right">OAS</th>
+              <th class="right">YTM</th>
+              <th class="right">1M / 3M 变动 (bps)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>CRWV_30</strong></td>
+              <td><span class="badge badge-blue">USD</span></td>
+              <td class="mono">CRWV 9 1/4 06/01/30 <span class="muted">· US21873SAB43 Corp</span></td>
+              <td class="right mono">2.00</td>
+              <td class="right mono">9.25%</td>
+              <td class="right mono"><strong>937.7</strong></td>
+              <td class="right mono">937.5</td>
+              <td class="right mono">13.94%</td>
+              <td class="right mono"><span class="neg">-325.0</span> / <span class="pos">+278.4</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>CRWV_31_FEB</strong></td>
+              <td><span class="badge badge-blue">USD</span></td>
+              <td class="mono">CRWV 9 02/01/31 <span class="muted">· US21873SAC26 Corp</span></td>
+              <td class="right mono">1.75</td>
+              <td class="right mono">9.00%</td>
+              <td class="right mono"><strong>1,030.4</strong></td>
+              <td class="right mono">1,029.1</td>
+              <td class="right mono">14.98%</td>
+              <td class="right mono"><span class="neg">-233.5</span> / <span class="pos">+269.9</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>CRWV_31_OCT</strong></td>
+              <td><span class="badge badge-blue">USD</span></td>
+              <td class="mono">CRWV 9 3/4 10/01/31 <span class="muted">· US21873SAG30 Corp</span></td>
+              <td class="right mono">2.75</td>
+              <td class="right mono">9.75%</td>
+              <td class="right mono"><strong>1,056.3</strong></td>
+              <td class="right mono">1,056.2</td>
+              <td class="right mono">15.12%</td>
+              <td class="right mono"><span class="neg">-283.1</span> / <span class="pos">+210.8</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>CRWV_32_USD</strong></td>
+              <td><span class="badge badge-blue">USD</span></td>
+              <td class="mono">CRWV 9 5/8 07/15/32 <span class="muted">· DL798763 Corp (锚点)</span></td>
+              <td class="right mono">1.25</td>
+              <td class="right mono">9.625%</td>
+              <td class="right mono"><strong>1,021.8</strong></td>
+              <td class="right mono">1,021.8</td>
+              <td class="right mono">14.88%</td>
+              <td class="right mono"><span class="neg">-265.6</span> / <span class="pos">+183.1</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>CRWV_32_EUR</strong></td>
+              <td><span class="badge badge-amber">EUR</span></td>
+              <td class="mono">CRWV 8 1/2 07/15/32 <span class="muted">· XS3333139288 Corp</span></td>
+              <td class="right mono">2.293*</td>
+              <td class="right mono">8.50%</td>
+              <td class="right mono"><strong>1,169.4</strong></td>
+              <td class="right mono">1,170.2</td>
+              <td class="right mono">15.04%</td>
+              <td class="right mono"><span class="neg">-100.8</span> / <span class="pos">+302.9</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Oracle Private Loans Memo -->
+    <div id="tab-memo" class="tab-panel">
+      <div class="memo-grid">
+        <div class="memo-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div>
+              <span class="badge badge-rose">ORCL</span>
+              <span class="badge">无公开 CUSIP</span>
+              <h3 style="font-size:15px;margin-top:6px">Vantage Texas &amp; Wisconsin Package</h3>
+            </div>
+            <div class="memo-size mono">$38.0B</div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-item"><span class="kv-k">结构类型</span><span class="kv-v">两笔高级抵押私募银团建设贷（德州 Shackelford $23.25B + 威斯康星 $14.75B）</span></div>
+            <div class="kv-item"><span class="kv-k">关联方</span><span class="kv-v">Sponsor/Operator：Vantage（Silver Lake / DigitalBridge）；租户：Oracle / OpenAI (Stargate)</span></div>
+            <div class="kv-item"><span class="kv-k">贷款行</span><span class="kv-v">JPMorgan, MUFG 牵头（20+ 银行）；Ares（$1.6B 私募信贷）</span></div>
+            <div class="kv-item"><span class="kv-k">最新进展</span><span class="kv-v">2026 全年持续银团分销、土建推进中；二级市场存在折价转让压力。</span></div>
+          </div>
+        </div>
+
+        <div class="memo-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div>
+              <span class="badge badge-rose">ORCL</span>
+              <span class="badge badge-amber">延期/不可抗力</span>
+              <h3 style="font-size:15px;margin-top:6px">Project Jupiter (Doña Ana, NM)</h3>
+            </div>
+            <div class="memo-size mono">$18.0B</div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-item"><span class="kv-k">结构类型</span><span class="kv-v">私募银团建设贷 + 地方 $165B IRB 税优回租框架（注：IRB 非公开流通信用债）</span></div>
+            <div class="kv-item"><span class="kv-k">关联方</span><span class="kv-v">BorderPlex Digital Assets / Blue Owl (STACK Infrastructure)；租户：Oracle AI 超算园区</span></div>
+            <div class="kv-item"><span class="kv-k">贷款行</span><span class="kv-v">SMBC, BNP Paribas, Goldman Sachs, MUFG（约 20 家银行）</span></div>
+            <div class="kv-item"><span class="kv-k">最新进展</span><span class="kv-v">首批楼栋封顶，但燃气管道延至 2027-05-17；环保诉讼与 El Paso Electric 并网争议致 Oracle 发不可抗力通知、贷款二级折价。</span></div>
+          </div>
+        </div>
+
+        <div class="memo-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div>
+              <span class="badge badge-rose">ORCL</span>
+              <span class="badge badge-green">一期已交付</span>
+              <h3 style="font-size:15px;margin-top:6px">Abilene AI Campus (1.2GW Stargate)</h3>
+            </div>
+            <div class="memo-size mono">$9.4B</div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-item"><span class="kv-k">结构类型</span><span class="kv-v">表外 JV 银行贷款 + 私募信贷（一期 $2.3B + 二期 $7.1B），无公开 144A 单项目债</span></div>
+            <div class="kv-item"><span class="kv-k">关联方</span><span class="kv-v">Crusoe / Blue Owl Capital / Primary Digital ($15B JV)；租户：Oracle 100% 长期整租</span></div>
+            <div class="kv-item"><span class="kv-k">贷款行</span><span class="kv-v">JPMorgan（一期牵头）+ 国际银行与私募信贷团（二期）</span></div>
+            <div class="kv-item"><span class="kv-k">最新进展</span><span class="kv-v">Stargate 首批标志性液冷 GPU 园区，一期已交付投运，二期 $7.1B 扩建推进中。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Financial Methodology & BQNT Engineering Guardrails -->
+  <section id="methodology">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">四、金融定价机理与 BQNT / BQL 工程防坑沉淀</h2>
+        <div class="sec-desc">本轮研发过程中验证确立的信用分析框架与彭博 BQL 实盘数据治理规则</div>
+      </div>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <h3><span class="badge badge-blue">机理 01</span> 为何表外 SPV 没有独立 CDS，须用 Z-Spread 对标？</h3>
+        <ul>
+          <li><strong>SPV 无独立 CDS：</strong>表外数据中心 SPV 属于单一资产破产隔离载体（144A 私募发行），不具备标准 ISDA 信用事件协议与双边做市深度，因此不存在以 SPV 为参考实体的 CDS 合约。</li>
+          <li><strong>Z-Spread 标尺作用：</strong>Z-Spread 是债券全现金流在无风险零息曲线上平移的恒定信用利差。拿 <code>SPV Z-Spread − 母公司基准长债 Z-Spread</code>，能剥离利率曲线与久期差异，纯化出“表外结构、租约驳回上限、建设期完工风险”的真实溢价；同时保留 <code>vs 5Y CDS</code> 与 <code>5Y-matched</code>（<code>APLD_2</code>/<code>APLD_4</code>）做跨公司流动性对标。</li>
+        </ul>
+      </div>
+
+      <div class="method-card">
+        <h3><span class="badge badge-amber">机理 02</span> CMA/CMAN 权限差异与 Upfront 反推原理</h3>
+        <ul>
+          <li><strong>权限壁垒实测：</strong>彭博终端 GP 页面默认 <code>CMAN</code>（CMA/ICE DataVision 聚合报价）在 BQNT 中需独立 API 授权；实测 <code>CBIN</code> 在当前账号仅返回 <code>MSFT</code>（42.9）与 <code>AMZN</code>（83.2），其余三家 <code>px_last</code> 跨 10 个报价源均为 <code>NaN</code>。</li>
+          <li><strong>ISDA 反推机制：</strong>标准北美 IG 5Y CDS 固定年化票息 100 bps，市场交易首期预付款 <code>upfront_last</code>（如 ORCL <code>+10.32%</code>）。通过 ISDA 风险年金（RPV01）可将公开的实时 <code>upfront_last</code> 精确反推为平价利差（ORCL 反推 <strong>359.8 bps</strong> vs 终端 CMAN <strong>358.8 bps</strong>，误差仅 ~1 bp）。注：<code>upfront_last</code> 仅支持最新截面，不支持历史区间。</li>
+        </ul>
+      </div>
+
+      <div class="method-card">
+        <h3><span class="badge badge-rose">工程 03</span> BQL 实盘四大防坑铁律（已固化入代码）</h3>
+        <ul>
+          <li><strong>严禁误用模型/空字段：</strong>CDS 必须取 <code>px_last(pricing_source='CBIN')</code> + <code>upfront_last</code> 兜底；禁用 <code>cds_spread</code>（Curncy 返回空）与 <code>rsk_bb_implied_cds_spread</code>（模型隐含值会严重低估风险，如 ORCL 仅 ~177 vs 实盘 359 bps）。</li>
+          <li><strong>反字母序错位绑定：</strong>BQL 返回行按 ID 字母重排，曾引发 3 只债行错位；现已在同一 <code>get()</code> 内同步拉取 <code>name, id_isin, maturity</code> 并严格按 <code>id_isin / resolved_bql_id</code> 键值 merge。</li>
+          <li><strong>未填充真实交易日对齐：</strong>SPV 与基准债计算 <code>Basis</code> 及 <code>1M/3M_Chg</code> 时，强制基于<strong>未前向填充的原始日度序列做 inner join</strong>，杜绝拿 12-29 SPV 减 12-30 填充 CDS。</li>
+          <li><strong>新发债不伪造历史：</strong>如 <code>WULF_RAYLAN</code>（2026-12-17 起）与 <code>APLD_4</code>（2026-12-09 起）不足窗口期时输出 <code>N/A (since 日期)</code>，图表从真实首日绘起。</li>
+        </ul>
+      </div>
+
+      <div class="method-card">
+        <h3><span class="badge badge-green">工程 04</span> 可持续维护的 BQNT 生产架构</h3>
+        <ul>
+          <li><strong>双模运行与零代码扩容：</strong><code>IS_BQNT</code> 自动探测环境（BQNT 走实盘 BQL，本地走校准至 2026-12-29 的 Mock 数据）；后续新增 SPV 债或私募贷只需向 <code>deals_registry.json</code> 追加条目。</li>
+          <li><strong>可赎回债与跨币种风控：</strong>新增 <code>z_minus_oas_bps</code> 自动标红高于面值交易的可赎回债（如 <code>APLD_1</code> +35.2 bps、<code>APLD_4</code> +16.9 bps）；<code>CRWV_32_EUR</code> 独立标注 <code>EUR</code> 不混入 USD 利差对比。</li>
+          <li><strong>部署一致性保障：</strong>Notebook Cell 2 已内置 <code>importlib.reload</code> 杜绝 Jupyter 模块缓存；本地 <code>pytest</code>（7 项）与 BQNT 远端 <code>nbconvert</code> + 全 7 租户 UI 切换均已实盘通过。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Watchlist -->
+  <section id="watchlist">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">五、后续重点风险监测清单（Watchlist）</h2>
+        <div class="sec-desc">建议通过 US CDS Monitor 看板持续追踪的 4 个关键信用催化节点</div>
+      </div>
+    </div>
+
+    <div class="watch-list">
+      <div class="watch-item high">
+        <div class="watch-head">
+          <span>Oracle 表外信用链条与评级下调压力</span>
+          <span class="badge badge-rose">高优先级</span>
+        </div>
+        <p>紧盯 <code>RDMICH</code>（KBRA Negative 展望、指数剔除后的被动卖压及 550 bps 阻力位）、<code>APLD_2</code>（5Y 匹配基差是否突破 +150 bps）以及 <code>Project Jupiter</code>（2027-05 燃气管道延期与不可抗力谈判进展）。</p>
+      </div>
+      <div class="watch-item med">
+        <div class="watch-head">
+          <span>完工节点与背书触发窗口（2027 年底前）</span>
+          <span class="badge badge-amber">关键里程碑</span>
+        </div>
+        <p>追踪 <code>WULF_RAYLAN</code>（$5.25B，EPC 完工触发 Google 背书前存在 +267 bps 压缩空间或延期走阔风险）与 <code>APLD_4</code>（高盛 $989M 托管资金放款条件满足进度）。</p>
+      </div>
+      <div class="watch-item med">
+        <div class="watch-head">
+          <span>CoreWeave 高息再融资压力向 SPV 传导</span>
+          <span class="badge badge-amber">租户信用跟踪</span>
+        </div>
+        <p>CoreWeave 直融债 YTM 位于 14%–15% 高位，虽目前 <code>APLD_1 / APLD_3</code> 凭借 1st-Lien 资产抵押享有 -537 ~ -651 bps 负基差保护，但需防范母体流动性压力引发的租约重谈或 ELN-04 交付延误。</p>
+      </div>
+      <div class="watch-item info">
+        <div class="watch-head">
+          <span>表外新发行扩容（Amazon / Microsoft / 新项目）</span>
+          <span class="badge badge-blue">覆盖扩容</span>
+        </div>
+        <p>目前 Microsoft（$364.6B 未起租租约行业第一）与 Amazon（Rowan 等数据中心 ABS）尚未出现大规模公开 144A 单项目 SPV 债；后续若新发 144A 标的，直接写入 <code>deals_registry.json</code> 即可零代码接入监控。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>数据来源：Bloomberg BQL (<code>BVAL</code> / <code>CBIN</code> / <code>upfront_last</code>) · 实盘快照日期：2026-12-29 · 项目路径：<code>d:\Python\projects\ai-credit-monitor</code></span>
+    <span>部署环境：BQuant Enterprise · <code>US CDS Monitor</code> (v2.1)</span>
+  </footer>
+</main>
+
+<script>
+  const SPV_DATA = [
+    {
+      deal_id: "META_BEIGNET", anchor: "META", project: "Hyperion Data Center (LA)",
+      legal_issuer: "Beignet Investor LLC", ult_legal: "Blue Owl Capital Inc",
+      rating: "A+ (S&P)", size: 27.29, coupon: 6.581, maturity: "2049-05-30",
+      z: 295.1, oas: 297.7, z_oas: -2.7, chg1m: -6.1, chg3m: 40.9,
+      basis: 24.0, vs_cds: 184.5, cds_star: true, mm: "", hist_start: "2025-12-30",
+      tier: "ig", bql: "USU06930AA60 Corp (YJ291379)",
+      sponsor: "Blue Owl (80%) / Meta (20%)", operator: "Blue Owl / Meta JV",
+      tenant: "Meta Platforms", arrangers: "Morgan Stanley / PIMCO (Anchor)",
+      support: "Meta 残值担保（Residual Value Guarantee）；PIMCO 锚定投资",
+      progress: "建设中；2026Q4 债券二级市场显著走阔（251→295 bps），深度折价反映超长久期+表外结构溢价。"
+    },
+    {
+      deal_id: "META_SOPAIPILLA", anchor: "META", project: "Project Sopaipilla (El Paso, TX)",
+      legal_issuer: "Sopaipilla Investor, LLC", ult_legal: "Sopaipilla Investor LLC",
+      rating: "A+ (S&P)", size: 12.55, coupon: 7.534, maturity: "2048-11-30",
+      z: 312.2, oas: 315.9, z_oas: -3.8, chg1m: 2.3, chg3m: 39.9,
+      basis: 41.1, vs_cds: 201.6, cds_star: true, mm: "", hist_start: "2026-07-29",
+      tier: "ig", bql: "US83577VAA89 Corp (DN655300)",
+      sponsor: "BlackRock GIP & HPS (80%) / Meta (20%)", operator: "Project Sopaipilla Holdings",
+      tenant: "Meta Platforms", arrangers: "JPMorgan, Morgan Stanley",
+      support: "Meta 长期租约及残值担保（无直接资产抵押，比母公司低一档）",
+      progress: "2026年7月完成发债交割，复制 Hyperion 20% 持股表外结构，德州园区土建推进中。"
+    },
+    {
+      deal_id: "APLD_4", anchor: "META", project: "Delta Forge 1 (Boyce, LA)",
+      legal_issuer: "APLD COMPUTECO 4 LLC", ult_legal: "Applied Digital Corp (APLD)",
+      rating: "BB-(EXP) / Stable", size: 1.489, coupon: 8.5, maturity: "2031-12-15",
+      z: 381.5, oas: 364.6, z_oas: 16.9, chg1m: null, chg3m: null,
+      basis: 110.4, vs_cds: 270.9, cds_star: true, mm: "5Y-matched", hist_start: "2026-12-09",
+      tier: "hy", bql: "US03772LAA17 Corp (YG819066)",
+      sponsor: "Applied Digital (APLD AEX Holdings)", operator: "Applied Digital",
+      tenant: "Meta Platforms", arrangers: "Goldman Sachs (Escrow) / Syndicate",
+      support: "1st-lien 高级抵押项目债；$989M 托管于高盛银行待满足放款条件",
+      progress: "2026年12月新发交割（14个交易日样本，12-14高点543.8→12-29收窄至381.5 bps）。"
+    },
+    {
+      deal_id: "ORCL_RD_MICHIGAN", anchor: "ORCL", project: "Saline Township AI Campus ('The Barn', 1GW+)",
+      legal_issuer: "RD Michigan Property Owner I LLC", ult_legal: "RD Michigan Property Owner I L",
+      rating: "BBB (Fitch / KBRA Neg)", size: 14.0, coupon: 7.5, maturity: "2045-03-30",
+      z: 507.7, oas: 512.4, z_oas: -4.7, chg1m: 22.2, chg3m: 141.7,
+      basis: 77.7, vs_cds: 147.9, cds_star: true, mm: "", hist_start: "2026-04-27",
+      tier: "hy", bql: "US74941YAA01 Corp (DJ571662)",
+      sponsor: "Related Digital / Blackstone (~$2B Equity)", operator: "Related Digital (GC: Walbridge)",
+      tenant: "Oracle America Cloud Services (支撑 OpenAI)", arrangers: "BofA, GS, WFC, CA-CIB; PIMCO ($10B)",
+      support: "CTL 结构项目级高级抵押债（Oracle Corp NNN 租约担保，非债券直接担保）；全额摊还+固定起租日",
+      progress: "2026年4月完成$16.3B融资闭环；KBRA 2026-12-21 下调展望至 Negative，已被彭博常规公司债指数剔除，12月曾触及552.4 bps。"
+    },
+    {
+      deal_id: "APLD_2", anchor: "ORCL", project: "Polaris Forge 2 (Harwood, ND — 200MW)",
+      legal_issuer: "APLD COMPUTECO 2 LLC", ult_legal: "Applied Digital Corp (APLD)",
+      rating: "BB- / Stable (Fitch)", size: 2.15, coupon: 6.75, maturity: "2031-03-15",
+      z: 473.7, oas: 472.5, z_oas: 1.3, chg1m: 40.1, chg3m: 131.3,
+      basis: 43.7, vs_cds: 114.0, cds_star: true, mm: "5Y-matched", hist_start: "2026-03-05",
+      tier: "hy", bql: "US03772CAA18 Corp (DG078719)",
+      sponsor: "Applied Digital (APLD FAR Holdings)", operator: "Applied Digital",
+      tenant: "Oracle (~15Y 租约, ~$5B 合约收入)", arrangers: "144A / Reg S (USU0380CAA81)",
+      support: "1st-lien 项目资产/股权抵押及子公司担保，绑定 Oracle 200MW IT 租约",
+      progress: "首个 25MW 机房于 2026年11月 RFS 交付；Oracle 5Y CDS 最匹配表外 SPV，12-15 曾触及 600.8 bps 高点。"
+    },
+    {
+      deal_id: "HUT8_RIVER_BEND", anchor: "GOOGL", project: "River Bend (West Feliciana, LA — 245MW)",
+      legal_issuer: "HUT 8 DC LLC", ult_legal: "Hut 8 Corp (HUT)",
+      rating: "BBB- / Stable (Fitch)", size: 3.25, coupon: 6.192, maturity: "2042-11-15",
+      z: 276.0, oas: 269.9, z_oas: 6.1, chg1m: 0.6, chg3m: 55.1,
+      basis: 71.6, vs_cds: 188.0, cds_star: true, mm: "", hist_start: "2026-04-29",
+      tier: "ig", bql: "US44813DAA46 Corp (DJ724056)",
+      sponsor: "Hut 8 Corp (EPC: Jacobs Engineering)", operator: "Hut 8 DC LLC",
+      tenant: "Fluidstack USA IV (15Y $7.0B) + Google 背书", arrangers: "144A / Reg S (USU43898AA06)",
+      support: "1st-lien 无追索全额摊还 IG 项目债；Day-1 Google 财务背书 + 触发式 Alphabet 担保",
+      progress: "2026年5月获 BBB-/Stable 发行交割，Jacobs EPC 施工中；较 Raylan 紧 267 bps 凸显 Day-1 背书价值。"
+    },
+    {
+      deal_id: "WULF_RAYLAN", anchor: "GOOGL", project: "Justified Data Campus (Hawesville, KY — 401MW)",
+      legal_issuer: "Raylan Finance LLC", ult_legal: "TeraWulf Inc",
+      rating: "Ba3 / BB- / BB", size: 5.25, coupon: 10.25, maturity: "2031-12-15",
+      z: 543.2, oas: 530.3, z_oas: 12.9, chg1m: null, chg3m: null,
+      basis: 338.8, vs_cds: 455.3, cds_star: true, mm: "", hist_start: "2026-12-17",
+      tier: "hy", bql: "USU7532KAA26 Corp (DV150297)",
+      sponsor: "TeraWulf", operator: "TeraWulf (EPC: Fluor)",
+      tenant: "Anthropic (20年 $19B 租约)", arrangers: "MS, BofA, Citi, GS, Santander, TD",
+      support: "Justified DataPower 担保；Anthropic 补贴 1.6875% 票息；Google 信用背书（仅完工后生效）",
+      progress: "2026年12月28日发债交割；2027年底 EPC 完工前存在裸完工风险敞口。"
+    },
+    {
+      deal_id: "APLD_1", anchor: "COREWEAVE", project: "Polaris Forge 1 (Ellendale, ND — ELN-02/03)",
+      legal_issuer: "APLD COMPUTECO LLC", ult_legal: "Applied Digital Corp (APLD)",
+      rating: "HY (Secured)", size: 2.35, coupon: 9.25, maturity: "2030-12-15",
+      z: 370.7, oas: 335.5, z_oas: 35.2, chg1m: -32.9, chg3m: 67.5,
+      basis: -651.1, vs_cds: null, cds_star: false, mm: "", hist_start: "2025-12-30",
+      tier: "ig", bql: "US00202DAA54 Corp (DA273173)",
+      sponsor: "Applied Digital", operator: "Applied Digital",
+      tenant: "CoreWeave", arrangers: "144A / Reg S (USU0379NAA73)",
+      support: "高级抵押项目债；已投运资产（施工风险极低）",
+      progress: "已投运资产（ELN-02/03）稳步运营；因高于面值交易（YTM 8.44% < 9.25%），OAS 比 Z-Spread 低 35.2 bps。"
+    },
+    {
+      deal_id: "APLD_3", anchor: "COREWEAVE", project: "Polaris Forge 1 (Ellendale, ND — ELN-04, 150MW)",
+      legal_issuer: "APLD COMPUTECO 3 LLC", ult_legal: "Applied Digital Corp (APLD)",
+      rating: "BB- / Positive (Fitch)", size: 1.59, coupon: 7.0, maturity: "2031-06-15",
+      z: 484.8, oas: 483.1, z_oas: 1.8, chg1m: -3.2, chg3m: 84.0,
+      basis: -537.0, vs_cds: null, cds_star: false, mm: "", hist_start: "2026-06-16",
+      tier: "hy", bql: "US03790NAA54 Corp (DL702503)",
+      sponsor: "Applied Digital", operator: "Applied Digital",
+      tenant: "CoreWeave (ELN-04)", arrangers: "144A / Reg S (USU0380KAA08)",
+      support: "1st-lien 抵押 ELN-04 资产/股权 + Applied Digital 完工担保",
+      progress: "2026年6月发行（规模修正为 $1.59B），处于起租前建设期，较同园区已投运 APLD_1 宽出 +114.1 bps。"
+    }
+  ];
+
+  const CHART_ITEMS = [
+    // ORCL
+    { anchor: "ORCL", label: "ORCL 5Y CDS*", sub: "upfront_last (+10.32%) ISDA 反推", val: 359.8, type: "cds", note: "表内 5Y CDS" },
+    { anchor: "ORCL", label: "ORCL 6.55% '46 (基准债)", sub: "YI663397 Corp · 3M +116.9 bps", val: 430.0, type: "bench", note: "表内基准长债" },
+    { anchor: "ORCL", label: "APLD_2 · Polaris Forge 2", sub: "5Y-matched · vs CDS +114.0* bps", val: 473.7, type: "spv-hy", note: "Basis +43.7" },
+    { anchor: "ORCL", label: "ORCL_RD_MICHIGAN · 'The Barn'", sub: "$14B · CTL · KBRA Neg · 3M +141.7", val: 507.7, type: "spv-hy", note: "Basis +77.7" },
+    // META
+    { anchor: "META", label: "META 5Y CDS*", sub: "upfront_last (+0.46%) ISDA 反推", val: 110.6, type: "cds", note: "表内 5Y CDS" },
+    { anchor: "META", label: "META 5.75% '63 (基准债)", sub: "表内长债 · 3M +16.3 bps", val: 271.1, type: "bench", note: "表内基准长债" },
+    { anchor: "META", label: "META_BEIGNET · Hyperion", sub: "$27.29B · Blue Owl 80% · RVG", val: 295.1, type: "spv-ig", note: "Basis +24.0" },
+    { anchor: "META", label: "META_SOPAIPILLA · El Paso", sub: "$12.55B · BlackRock GIP · RVG", val: 312.2, type: "spv-ig", note: "Basis +41.1" },
+    { anchor: "META", label: "APLD_4 · Delta Forge 1", sub: "5Y-matched · $989M 高盛托管 · Z-OAS +16.9", val: 381.5, type: "spv-hy", note: "Basis +110.4" },
+    // GOOGL
+    { anchor: "GOOGL", label: "GOOGL 5Y CDS*", sub: "upfront_last (-0.53%) ISDA 反推", val: 88.0, type: "cds", note: "表内 5Y CDS" },
+    { anchor: "GOOGL", label: "GOOGL 6.5% '66 (基准债)", sub: "表内长债 · 3M +7.6 bps", val: 204.4, type: "bench", note: "表内基准长债" },
+    { anchor: "GOOGL", label: "HUT8_RIVER_BEND · LA 245MW", sub: "$3.25B · Day-1 Google 背书 · BBB-", val: 276.0, type: "spv-ig", note: "Basis +71.6" },
+    { anchor: "GOOGL", label: "WULF_RAYLAN · KY 401MW", sub: "$5.25B · 完工后背书 · Anthropic 租约", val: 543.2, type: "spv-hy", note: "Basis +338.8" },
+    // COREWEAVE
+    { anchor: "COREWEAVE", label: "APLD_1 · Polaris Forge 1 (投运)", sub: "$2.35B · 1st-Lien · Z-OAS +35.2 bps", val: 370.7, type: "spv-ig", note: "Basis -651.1" },
+    { anchor: "COREWEAVE", label: "APLD_3 · ELN-04 (建设期)", sub: "$1.59B · 1st-Lien · 较 APLD_1 宽 +114 bps", val: 484.8, type: "spv-hy", note: "Basis -537.0" },
+    { anchor: "COREWEAVE", label: "CRWV 9 5/8% '32 USD (直融锚)", sub: "DL798763 Corp · 无担保 HY · YTM 14.88%", val: 1021.8, type: "bench", note: "母体直融锚" },
+    // MSFT & AMZN
+    { anchor: "MSFT", label: "MSFT 5Y CDS (CBIN)", sub: "实盘直连 · Aaa / AAA", val: 42.9, type: "cds", note: "表内 5Y CDS" },
+    { anchor: "MSFT", label: "MSFT 6.35% '66 (基准债)", sub: "未起租租约 $364.6B（行业第一）", val: 160.3, type: "bench", note: "表内基准长债" },
+    { anchor: "AMZN", label: "AMZN 5Y CDS (CBIN)", sub: "实盘直连 · A1 / AA", val: 83.2, type: "cds", note: "表内 5Y CDS" },
+    { anchor: "AMZN", label: "AMZN 6.05% '76 (基准债)", sub: "未起租租约 $164.9B", val: 229.5, type: "bench", note: "表内基准长债" }
+  ];
+
+  const TYPE_COLORS = {
+    "cds": "#18181b",
+    "bench": "#2563eb",
+    "spv-ig": "#7c3aed",
+    "spv-hy": "#e11d48"
+  };
+
+  let currentTenant = "ALL";
+  let sortKey = null;
+  let sortDir = -1;
+  const expandedSet = new Set(["ORCL_RD_MICHIGAN"]);
+
+  function fmtSigned(v, dec = 1) {
+    if (v === null || v === undefined || Number.isNaN(v)) return '<span class="muted">N/A</span>';
+    const cls = v > 0 ? "pos" : (v < 0 ? "neg" : "");
+    const sign = v > 0 ? "+" : "";
+    return `<span class="${cls}">${sign}${v.toFixed(dec)}</span>`;
+  }
+
+  function renderChart() {
+    const items = currentTenant === "ALL"
+      ? CHART_ITEMS
+      : CHART_ITEMS.filter(d => d.anchor === currentTenant);
+    const maxVal = Math.max(...items.map(d => d.val), 100);
+    const el = document.getElementById("spreadChart");
+    el.innerHTML = items.map(d => {
+      const pct = Math.max(4, (d.val / maxVal) * 100).toFixed(1);
+      const color = TYPE_COLORS[d.type];
+      return `
+        <div class="bar-row">
+          <div class="bar-label">
+            <div class="bar-label-main">
+              <span class="badge">${d.anchor}</span>
+              <span>${d.label}</span>
+            </div>
+            <div class="bar-label-sub">${d.sub}</div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill mono" style="width:${pct}%;background:${color}">
+              ${d.val >= maxVal * 0.18 ? d.val.toFixed(1) : ""}
+            </div>
+          </div>
+          <div class="bar-val mono">
+            ${d.val.toFixed(1)} bps
+            <small>${d.note}</small>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderSpvTable() {
+    let rows = currentTenant === "ALL"
+      ? [...SPV_DATA]
+      : SPV_DATA.filter(d => d.anchor === currentTenant);
+
+    if (sortKey) {
+      rows.sort((a, b) => {
+        const av = a[sortKey] === null ? -Infinity : a[sortKey];
+        const bv = b[sortKey] === null ? -Infinity : b[sortKey];
+        return (av - bv) * sortDir;
+      });
+    }
+
+    const tbody = document.getElementById("spvTbody");
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--text-muted)">当前筛选租户（${currentTenant}）暂无已公开 144A 表外 SPV 债，请查看“基准锚”标签页或切换至全部。</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows.map(r => {
+      const isExp = expandedSet.has(r.deal_id);
+      const chgHtml = (r.chg1m === null && r.chg3m === null)
+        ? `<span class="muted">n/a<br><small>since ${r.hist_start}</small></span>`
+        : `${fmtSigned(r.chg1m)} / ${fmtSigned(r.chg3m)}`;
+      const zOasHtml = r.z_oas >= 5
+        ? `<span class="badge badge-amber mono">+${r.z_oas.toFixed(1)}</span>`
+        : `<span class="mono muted">${r.z_oas > 0 ? "+" : ""}${r.z_oas.toFixed(1)}</span>`;
+      const vsCdsHtml = r.vs_cds === null
+        ? `<span class="muted">N/A</span>`
+        : `<span class="mono">${r.vs_cds > 0 ? "+" : ""}${r.vs_cds.toFixed(1)}${r.cds_star ? "*" : ""}</span>`;
+      const tags = [
+        r.mm ? `<span class="badge badge-green">${r.mm}</span>` : "",
+        `<span class="muted mono" style="font-size:11px">${r.hist_start}</span>`
+      ].filter(Boolean).join(" ");
+
+      const mainRow = `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="badge ${r.anchor === 'ORCL' ? 'badge-rose' : r.anchor === 'COREWEAVE' ? 'badge-violet' : 'badge-blue'}">${r.anchor}</span>
+              <strong class="mono">${r.deal_id}</strong>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px">${r.project}</div>
+          </td>
+          <td>
+            <div style="font-weight:600;color:var(--text)">${r.ult_legal}</div>
+            <div style="font-size:11.5px;color:var(--text-muted)">${r.rating} · ${r.coupon}% '${r.maturity.slice(2,4)}</div>
+          </td>
+          <td class="right mono">${r.size.toFixed(2)}</td>
+          <td class="right mono"><strong>${r.z.toFixed(1)}</strong><div style="font-size:11px;color:var(--text-muted)">OAS ${r.oas.toFixed(1)}</div></td>
+          <td class="right">${zOasHtml}</td>
+          <td class="right mono">${chgHtml}</td>
+          <td class="right mono">${fmtSigned(r.basis)}</td>
+          <td class="right">${vsCdsHtml}</td>
+          <td>${tags}</td>
+          <td><button class="row-btn" onclick="toggleRow('${r.deal_id}')">${isExp ? "收起" : "穿透"}</button></td>
+        </tr>
+      `;
+
+      const detailRow = isExp ? `
+        <tr class="expand-row">
+          <td colspan="10">
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:8px;font-size:12px">
+              <div><span class="muted">法律发行人 / 最终母体</span><br><strong>${r.legal_issuer}</strong> / ${r.ult_legal}</div>
+              <div><span class="muted">经济租户锚 (Tenant)</span><br><strong>${r.tenant}</strong></div>
+              <div><span class="muted">发起人 / 运营方</span><br>${r.sponsor} · ${r.operator}</div>
+              <div><span class="muted">承销行 / BQL 代码</span><br>${r.arrangers}<br><code style="font-size:11px">${r.bql}</code></div>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px">
+              <div><strong>信用支持：</strong>${r.support}</div>
+              <div><strong>进展与风险：</strong>${r.progress}</div>
+            </div>
+          </td>
+        </tr>
+      ` : "";
+
+      return mainRow + detailRow;
+    }).join("");
+  }
+
+  window.toggleRow = function(id) {
+    if (expandedSet.has(id)) expandedSet.delete(id);
+    else expandedSet.add(id);
+    renderSpvTable();
+  };
+
+  // Tenant Filter Events
+  document.querySelectorAll("#tenantFilter .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#tenantFilter .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTenant = btn.dataset.tenant;
+      renderChart();
+      renderSpvTable();
+    });
+  });
+
+  // Tab Events
+  document.querySelectorAll("#dataTabs .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#dataTabs .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Sort Events
+  document.querySelectorAll("#spvTable th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (sortKey === k) sortDir *= -1;
+      else { sortKey = k; sortDir = -1; }
+      renderSpvTable();
+    });
+  });
+
+  renderChart();
+  renderSpvTable();
+</script>
+<script src="/reports/report-tracker.js"></script>
+</body>
+</html>
